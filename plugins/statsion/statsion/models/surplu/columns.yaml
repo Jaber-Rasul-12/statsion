@@ -1,0 +1,37 @@
+columns:
+    id:
+        label: 'statsion.statsion::lang.model.surplu.id'
+        type: number
+    tank_from:
+        label: 'statsion.statsion::lang.model.surplu.tank_from'
+        relation: tank_from
+        select: name
+    tank_to:
+        label: 'statsion.statsion::lang.model.surplu.tank_to'
+        relation: tank_to
+        select: name
+    selling_price:
+        label: 'statsion.statsion::lang.model.surplu.selling_price'
+        type: number
+    product:
+        label: 'statsion.statsion::lang.model.surplu.product'
+        relation: product
+        select: name
+    status:
+        label: 'statsion.statsion::lang.model.surplu.status'
+        type: jaber-list-switch
+        icon: true
+        text-color: true
+        font-size: 20
+    currency_lists:
+        label: 'statsion.statsion::lang.model.surplu.currency'
+        type: text
+    qt:
+        label: 'statsion.statsion::lang.model.surplu.qt'
+        type: text
+    created_at:
+        label: 'statsion.statsion::lang.model.surplu.created_at'
+        type: datetime
+    updated_at:
+        label: 'statsion.statsion::lang.model.surplu.updated_at'
+        type: datetime

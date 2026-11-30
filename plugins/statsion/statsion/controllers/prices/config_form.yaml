@@ -1,0 +1,10 @@
+name: 'statsion.statsion::lang.controller.prices.prices'
+form: $/statsion/statsion/models/price/fields.yaml
+modelClass: Statsion\Statsion\Models\Price
+defaultRedirect: statsion/statsion/prices
+create:
+    redirect: 'statsion/statsion/prices/update/:id'
+    redirectClose: statsion/statsion/prices
+update:
+    redirect: statsion/statsion/prices
+    redirectClose: statsion/statsion/prices

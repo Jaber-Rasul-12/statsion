@@ -4,6 +4,8 @@ columns:
         type: number
     input[FullQualityName]:
         label: 'statsion.statsion::lang.model.point.input'
+    surplu[FullQualityName]:
+        label: 'statsion.statsion::lang.model.point.surplu'
     qt:
         label: 'statsion.statsion::lang.model.point.qt'
         type: text

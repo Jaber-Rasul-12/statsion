@@ -11,13 +11,18 @@ class BuilderTableCreateStatsionStatsionPoints extends Migration
         {
             $table->engine = 'InnoDB';
             $table->increments('id')->unsigned();
-            $table->integer('input_id')->unsigned();
-            $table->double('qt', 10, 0);
-            $table->double('price', 10, 0);
+            $table->integer('input_id')->unsigned()->nullable();
+            $table->integer('surplus_id')->unsigned()->nullable();
+            $table->bigInteger('qt')->default(0);
+            $table->bigInteger('price')->default(0);
             $table->string('currency');
             $table->integer('product_id')->unsigned();
             $table->timestamp('created_at')->nullable();
             $table->timestamp('updated_at')->nullable();
+            $table->foreign('surplus_id')
+                  ->references('id')
+                  ->on('statsion_statsion_surplus')
+                  ->onDelete('set null');
             $table->foreign('product_id')
                 ->references('id')
                 ->on('statsion_statsion_products')

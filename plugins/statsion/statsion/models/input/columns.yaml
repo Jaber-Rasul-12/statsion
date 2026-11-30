@@ -2,16 +2,22 @@ columns:
     id:
         label: 'statsion.statsion::lang.model.input.id'
         type: number
+    tank:
+        label: 'statsion.statsion::lang.model.input.tank'
+        relation: tank
+        select: name
     product:
         label: 'statsion.statsion::lang.model.input.product'
         relation: product
         select: name
-
+    status:
+        label: 'statsion.statsion::lang.model.input.status'
+        type: jaber-list-switch
+        icon: true
+        text-color: true
+        font-size: 20
     buying_price:
         label: 'statsion.statsion::lang.model.input.buying_price'
-        type: text
-    selling_price:
-        label: 'statsion.statsion::lang.model.input.selling_price'
         type: text
     qt:
         label: 'statsion.statsion::lang.model.input.qt'

@@ -1,4 +1,10 @@
 fields:
+    tank:
+        label: 'statsion.statsion::lang.model.input.tank'
+        span: auto
+        type: relation
+        select: name
+        placeholder: 'statsion.statsion::lang.plugin.select'
     product:
         label: 'statsion.statsion::lang.model.input.product'
         span: auto
@@ -13,6 +19,7 @@ fields:
     selling_price:
         label: 'statsion.statsion::lang.model.input.selling_price'
         span: auto
+        context: 'create'
         type: number
     qt:
         label: 'statsion.statsion::lang.model.input.qt'
@@ -26,11 +33,19 @@ fields:
         options:
             USD: 'statsion.statsion::lang.model.input.USD'
             SYR: 'statsion.statsion::lang.model.input.SYR'
-        _logbook@update:
-            type: jacob_logbook_log
-            limitPerPage: 10 
-            startPage: 1 
-            tab: 'statsion.statsion::lang.plugin.log_changes_statsion'
-            permissions: log_changes_statsion
-            showUndoChangesButton: true 
-            refreshFormAfterUndo: true  
+    status:
+        label: 'statsion.statsion::lang.model.input.status'
+        span: auto
+        type: switch
+        default: 1
+    prices:
+        label: 'statsion.statsion::lang.model.input.prices'
+        type: relationmanager
+        context: ['update', 'preview']
+    _logbook@update:
+        type: jacob_logbook_log
+        limitPerPage: 10 
+        startPage: 1 
+        permissions: log_changes_statsion
+        showUndoChangesButton: true 
+        refreshFormAfterUndo: true  

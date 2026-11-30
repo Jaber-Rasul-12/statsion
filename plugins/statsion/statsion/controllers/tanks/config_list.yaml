@@ -1,0 +1,12 @@
+list: $/statsion/statsion/models/tank/columns.yaml
+modelClass: Statsion\Statsion\Models\Tank
+title: 'statsion.statsion::lang.controller.tanks.tanks'
+noRecordsMessage: 'backend::lang.list.no_records'
+showSetup: true
+showCheckboxes: true
+recordsPerPage: 20
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'backend::lang.list.search_prompt'
+recordUrl: 'statsion/statsion/tanks/update/:id'

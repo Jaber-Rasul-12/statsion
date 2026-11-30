@@ -1,0 +1,16 @@
+columns:
+    id:
+        label: 'statsion.statsion::lang.model.price.id'
+        type: number
+    selling_price:
+        label: 'statsion.statsion::lang.model.price.selling_price'
+        type: text
+    status:
+        label: 'statsion.statsion::lang.model.price.status'
+        type: text
+    created_at:
+        label: 'statsion.statsion::lang.model.price.created_at'
+        type: datetime
+    updated_at:
+        label: 'statsion.statsion::lang.model.price.updated_at'
+        type: datetime

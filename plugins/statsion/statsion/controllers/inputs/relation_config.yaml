@@ -1,0 +1,12 @@
+# ===================================
+#  Relation Behavior Config
+# ===================================
+
+prices:
+    label: 'statsion.statsion::lang.plugin.prices'
+    view:
+        list: $/statsion/statsion/models/price/columns.yaml
+        toolbarButtons: create|remove
+    manage:
+        list: $/statsion/statsion/models/price/columns.yaml
+        form: $/statsion/statsion/models/price/fields.yaml

@@ -1,0 +1,17 @@
+columns:
+    id:
+        label: 'statsion.statsion::lang.model.tank.id'
+        type: number
+    name:
+        label: 'statsion.statsion::lang.model.tank.name'
+        type: text
+        searchable: true
+    capacity:
+        label: 'statsion.statsion::lang.model.tank.capacity'
+        type: number
+    created_at:
+        label: 'statsion.statsion::lang.model.tank.created_at'
+        type: datetime
+    updated_at:
+        label: 'statsion.statsion::lang.model.tank.updated_at'
+        type: datetime

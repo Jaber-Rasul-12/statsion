@@ -1,0 +1,45 @@
+fields:
+
+    tank_from:
+        label: 'statsion.statsion::lang.model.surplu.tank_from'
+        span: auto
+        type: relation
+        select: name
+    tank_to:
+        label: 'statsion.statsion::lang.model.surplu.tank_to'
+        span: auto
+        type: relation
+        select: name
+    status:
+        label: 'statsion.statsion::lang.model.surplu.status'
+        span: auto
+        type: switch
+    product:
+        label: 'statsion.statsion::lang.model.surplu.product'
+        span: auto
+        type: relation
+        select: name
+        placeholder: 'statsion.statsion::lang.plugin.select'
+    qt:
+        label: 'statsion.statsion::lang.model.surplu.qt'
+        span: auto
+        type: number
+    currency:
+        label: 'statsion.statsion::lang.model.surplu.currency'
+        span: auto
+        type: dropdown
+        placeholder: 'statsion.statsion::lang.plugin.select'
+        options:
+            USD: 'statsion.statsion::lang.model.surplu.USD'
+            SYR: 'statsion.statsion::lang.model.surplu.SYR'
+    selling_price:
+        label: 'statsion.statsion::lang.model.surplu.selling_price'
+        span: auto
+        type: number
+    _logbook@update:
+        type: jacob_logbook_log
+        limitPerPage: 10 
+        startPage: 1 
+        permissions: log_changes_statsion
+        showUndoChangesButton: true 
+        refreshFormAfterUndo: true 

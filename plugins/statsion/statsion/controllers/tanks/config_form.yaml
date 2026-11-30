@@ -1,0 +1,10 @@
+name: 'statsion.statsion::lang.controller.tanks.tanks'
+form: $/statsion/statsion/models/tank/fields.yaml
+modelClass: Statsion\Statsion\Models\Tank
+defaultRedirect: statsion/statsion/tanks
+create:
+    redirect: 'statsion/statsion/tanks/update/:id'
+    redirectClose: statsion/statsion/tanks
+update:
+    redirect: statsion/statsion/tanks
+    redirectClose: statsion/statsion/tanks

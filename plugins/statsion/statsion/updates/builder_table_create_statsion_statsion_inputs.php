@@ -11,16 +11,22 @@ class BuilderTableCreateStatsionStatsionInputs extends Migration
         {
             $table->engine = 'InnoDB';
             $table->increments('id')->unsigned();
+            $table->integer('tank_id')->unsigned();
             $table->integer('product_id')->unsigned();
-            $table->double('buying_price', 10, 0);
-            $table->double('selling_price', 10, 0);
-            $table->double('qt', 10, 0);
+            $table->bigInteger('buying_price')->default(0);
+            $table->bigInteger('qt')->default(0);
+            $table->boolean('status');
             $table->string('currency');
             $table->timestamp('created_at')->nullable();
             $table->timestamp('updated_at')->nullable();
             $table->foreign('product_id')
                 ->references('id')
                 ->on('statsion_statsion_products')
+                ->onDelete('cascade')
+                ->onUpdate('cascade');
+            $table->foreign('tank_id')
+                ->references('id')
+                ->on('statsion_statsion_tanks')
                 ->onDelete('cascade')
                 ->onUpdate('cascade');
         });

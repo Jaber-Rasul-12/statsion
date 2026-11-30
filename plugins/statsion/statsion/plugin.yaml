@@ -25,6 +25,15 @@ permissions:
     log_changes_statsion:
         tab: 'statsion.statsion::lang.plugin.statsion'
         label: 'statsion.statsion::lang.plugin.log_changes_statsion'
+    surplus:
+        tab: 'statsion.statsion::lang.plugin.statsion'
+        label: 'statsion.statsion::lang.plugin.surplus'
+    prices:
+        tab: 'statsion.statsion::lang.plugin.statsion'
+        label: 'statsion.statsion::lang.plugin.prices'
+    tanks:
+        tab: 'statsion.statsion::lang.plugin.statsion'
+        label: 'statsion.statsion::lang.plugin.tanks'
 navigation:
     menu:
         label: 'statsion.statsion::lang.plugin.menu'
@@ -33,22 +42,34 @@ navigation:
         permissions:
             - menu
         sideMenu:
+            tanks:
+                label: 'statsion.statsion::lang.plugin.tanks'
+                url: statsion/statsion/tanks
+                icon: icon-tint
+                permissions:
+                    - tanks
             products:
                 label: 'statsion.statsion::lang.plugin.products'
                 url: statsion/statsion/products
-                icon: icon-boxes
+                icon: icon-cube
                 permissions:
                     - products
             inputs:
                 label: 'statsion.statsion::lang.plugin.inputs'
                 url: statsion/statsion/inputs
-                icon: icon-edit
+                icon: icon-sign-in
                 permissions:
                     - inputs
+            surplus:
+                label: 'statsion.statsion::lang.plugin.surplus'
+                url: statsion/statsion/surplus
+                icon: icon-plus-square
+                permissions:
+                    - surplus
             points:
                 label: 'statsion.statsion::lang.plugin.points'
                 url: statsion/statsion/points
-                icon: icon-star
+                icon: icon-map-marker
                 permissions:
                     - points
             quick_sale:
@@ -60,6 +81,7 @@ navigation:
             reports:
                 label: 'statsion.statsion::lang.plugin.reports'
                 url: Statsion/Statsion/reports
-                icon: icon-chart-bar
-                permissions: 
+                icon: icon-bar-chart
+                permissions:
                     - reports
+

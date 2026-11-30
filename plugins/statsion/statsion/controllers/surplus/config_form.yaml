@@ -1,0 +1,10 @@
+name: 'statsion.statsion::lang.controller.surplus.surplus'
+form: $/statsion/statsion/models/surplu/fields.yaml
+modelClass: Statsion\Statsion\Models\Surplu
+defaultRedirect: statsion/statsion/surplus
+create:
+    redirect: 'statsion/statsion/surplus/update/:id'
+    redirectClose: statsion/statsion/surplus
+update:
+    redirect: statsion/statsion/surplus
+    redirectClose: statsion/statsion/surplus

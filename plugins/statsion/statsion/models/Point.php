@@ -29,15 +29,19 @@ class Point extends Model
     /**
      * @var array Validation rules
      */
-   public $rules = [
-        'input_id' => 'required|integer|exists:statsion_statsion_inputs,id',
-        'product_id' => 'required|integer|exists:statsion_statsion_products,id',
-        'qt' => 'required|numeric|min:0.01|max:999999.99',
-        'price' => 'required|numeric|min:0|max:99999999.99',
-        'currency' => 'required|string|max:3|in:USD,SYR',
+public $rules = [
+    'input_id'   => 'nullable|integer|exists:statsion_statsion_inputs,id',
+    'surplus_id'   => 'nullable|integer|exists:statsion_statsion_inputs,id',
+    'product_id' => 'required|integer|exists:statsion_statsion_products,id',
 
-    ];
+    // ✅ الكمية: عدد صحيح موجب
+    'qt'    => 'required|integer|min:1|max:18446744073709551615',
 
+    // ✅ السعر: عدد صحيح، سقف bigInteger
+    'price' => 'required|integer|min:0|max:9223372036854775807',
+
+    'currency' => 'required|string|max:10|in:USD,SYR',
+];
         /**
      * @var array Relations
      */
@@ -49,7 +53,11 @@ class Point extends Model
         'product' => [
             'Statsion\Statsion\Models\Product',
             'key' => 'product_id'
-        ]
+        ],
+        'surplu' => [
+            'Statsion\Statsion\Models\Surplu',
+            'key' => 'surplus_id'
+        ],
     ];
 
              public function getCurrencyListsAttribute()
@@ -76,12 +84,12 @@ class Point extends Model
             $fields->input_id->options = Input::where('product_id', $fields->product->value)->get()->lists('FullQualityName', 'id');
             if (isset($fields->input_id) && !empty($fields->input_id->value)) {
             $fields->avilable_qy->value = Input::find($fields->input_id->value)->residual_lists;
-            $fields->avilable_selling_price->value = Input::find($fields->input_id->value)->selling_price; ;
+            $fields->avilable_selling_price->value = Input::find($fields->input_id->value)->prices()->where('status', 1)->first()->selling_price;
             $fields->currency->options = [Input::find($fields->input_id->value)->currency => trans('statsion.statsion::lang.model.input.' . Input::find($fields->input_id->value)->currency)];
              
 
             if (isset($fields->qt) && !empty($fields->qt->value)) {
-              $fields->price->value = Input::find($fields->input_id->value)->selling_price * $fields->qt->value;
+              $fields->price->value = Input::find($fields->input_id->value)->prices()->where('status', 1)->first()->selling_price * $fields->qt->value;
             }else{
                 $fields->price->value = 0;
             }

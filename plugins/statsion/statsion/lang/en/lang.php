@@ -24,7 +24,12 @@ return [
         'date' => 'Date',
         'no_history' => 'No previous sales',
         'load_more' => 'Load More',
-
+        'transfers' => 'Transfers',
+        'surplus' => 'Surplus',
+        'prices' => 'Prices',
+        'tanks' => 'Tanks',
+        'selling_price_require' => 'Selling price is required',
+        'error_status_save' => 'Cannot save because there is another active element',
     ],
     'model' => [
         'point' => [
@@ -33,8 +38,9 @@ return [
             'qt' => 'Qt',
             'price' => 'Price',
             'product' => 'Product',
-            'USD'=>"Dollar",
-            'SYR'=>"Syrian Pound",
+            'USD' => 'Dollar',
+            'SYR' => 'Syrian Pound',
+            'surplu' => 'Surplu',
             'avilable_qy' => 'Avilable qy',
             'avilable_selling_price' => 'selling price',
             'currency' => 'Currency',
@@ -50,14 +56,52 @@ return [
         ],
         'input' => [
             'id' => 'Id',
+            'status'=>'Status',
             'product' => 'Product',
             'buying_price' => 'Buying price',
             'selling_price' => 'Selling price',
             'qt' => 'Qt',
             'residual' => 'Residual',
-            'USD'=>"Dollar",
-            'SYR'=>"Syrian Pound",
+            'USD' => 'Dollar',
+            'tank' => 'Tank',
+            'SYR' => 'Syrian Pound',
             'currency' => 'Currency',
+            'created_at' => 'Created at',
+            'updated_at' => 'Updated at',
+        ],
+        'tank' => [
+            'id' => 'Id',
+            'name' => 'Name',
+            'capacity' => 'Capacity',
+            'created_at' => 'Created at',
+            'updated_at' => 'Updated at',
+        ],
+        'surplu' => [
+            'id' => 'Id',
+            'tank_from' => 'Tank from',
+            'tank_to' => 'Tank to',
+            'qt' => 'Qt',
+            'product'=>'Product',
+            'currency'=>'Currency',
+            'USD'=>'USD',
+            'SYR'=>'SYR',
+            'selling_price'=>'Selling Price',
+            'created_at' => 'Created at',
+            'updated_at' => 'Updated at',
+        ],
+        'transfer' => [
+            'id' => 'Id',
+            'tank_from' => 'Tank from',
+            'tank_to' => 'Tank to',
+            'qt' => 'Qt',
+            'created_at' => 'Created at',
+            'updated_at' => 'Updated at',
+        ],
+        'price' => [
+            'id' => 'Id',
+            'input' => 'Input',
+            'selling_price' => 'Selling price',
+            'status' => 'Status',
             'created_at' => 'Created at',
             'updated_at' => 'Updated at',
         ],
@@ -69,8 +113,20 @@ return [
         'inputs' => [
             'inputs' => 'Inputs',
         ],
-                'points' => [
+        'points' => [
             'points' => 'Points',
+        ],
+        'transfers' => [
+            'transfers' => 'Transfers',
+        ],
+        'surplus' => [
+            'surplus' => 'Surplus',
+        ],
+        'prices' => [
+            'prices' => 'Prices',
+        ],
+        'tanks' => [
+            'tanks' => 'Tanks',
         ],
     ],
 ];

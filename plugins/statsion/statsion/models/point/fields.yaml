@@ -13,6 +13,13 @@ fields:
         # nameFrom: FullQualityName
         dependsOn: product
         placeholder: 'statsion.statsion::lang.plugin.select'
+    surplus_id:
+        label: 'statsion.statsion::lang.model.point.surplus'
+        span: auto
+        type: dropdown
+        # nameFrom: FullQualityName
+        dependsOn: product
+        placeholder: 'statsion.statsion::lang.plugin.select'
     avilable_qy:
         label: 'statsion.statsion::lang.model.point.avilable_qy'
         span: auto
@@ -52,3 +59,10 @@ fields:
             - product
             - input_id
             - qt
+    _logbook@update:
+        type: jacob_logbook_log
+        limitPerPage: 10 
+        startPage: 1 
+        permissions: log_changes_statsion
+        showUndoChangesButton: true 
+        refreshFormAfterUndo: true 
