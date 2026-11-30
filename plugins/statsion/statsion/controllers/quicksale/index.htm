@@ -9,12 +9,14 @@
 
 <div class="quick-sale-wrapper">
 
-    <!-- ========== قسم الخزانات ========== -->
+    <!-- ============================================================ -->
+    <!--  الخزانات                                                     -->
+    <!-- ============================================================ -->
     <div class="tanks-section">
         <div class="section-head">
-            <h3><i class="icon-beaker"></i> الكميات المتبقية في الخزانات</h3>
-            <button class="btn btn-refresh" id="refreshProducts">
-                <i class="icon-sync-alt"></i>
+            <h3><i class="icon icon-database"></i> الكميات المتبقية في الخزانات</h3>
+            <button class="icon icon-refresh" id="refreshProducts">
+                <i class="icon icon-sync-alt"></i>
             </button>
         </div>
 
@@ -27,66 +29,91 @@
                             <span class="tank-capacity">السعة: <?= number_format($tank['capacity']) ?></span>
                         </div>
                         <div class="tank-card-body">
-                            <div class="tank-residual">
-                                <?= number_format($tank['residual'], 2) ?>
-                            </div>
+                            <div class="tank-residual"><?= number_format($tank['residual'], 2) ?></div>
                             <div class="tank-progress">
                                 <div class="tank-progress-bar" style="width: <?= max(0, min(100, $tank['percent'])) ?>%"></div>
                             </div>
-                            <div class="tank-details">
-                                <span>مدخلات: <?= number_format($tank['inputs_qt']) ?></span>
-                                <span>مستهلك: <?= number_format($tank['consumed']) ?></span>
-                                <span class="surplus-in">وارد: +<?= number_format($tank['surplus_in']) ?></span>
-                                <span class="surplus-out">صادر: -<?= number_format($tank['surplus_out']) ?></span>
+                             <div class="tank-details">
+                                <span><i class="icon icon-arrow-down"></i> مدخلات: <?= number_format($tank['inputs_qt']) ?></span>
+                                <span><i class="icon icon-shopping-cart"></i> مستهلك: <?= number_format($tank['consumed']) ?></span>
+                                <span class="surplus-in"><i class="icon icon-plus"></i> وارد: <?= number_format($tank['surplus_in']) ?></span>
+                                <?php if ($tank['surplus_sold'] > 0): ?>
+                                    <span class="surplus-sold">
+                                        <i class="icon icon-cash-register"></i> مبيع فوائض: <?= number_format($tank['surplus_sold']) ?>
+                                    </span>
+                                <?php endif; ?>
+                                <span class="surplus-out" title="لا يؤثر على المتبقي">
+                                    <i class="icon icon-minus"></i> صادر: <?= number_format($tank['surplus_out']) ?>
+                                </span>
                             </div>
                         </div>
                     </div>
                 <?php endforeach; ?>
             <?php else: ?>
                 <div class="empty-products">
-                    <i class="icon-inbox fa-3x"></i>
+                    <i class="icon icon-inbox icon-3x"></i>
                     <p>لا توجد خزانات</p>
                 </div>
             <?php endif; ?>
         </div>
     </div>
 
-    <!-- ========== قسم الفوائض ========== -->
+    <!-- ============================================================ -->
+    <!--  الفوائض                                                      -->
+    <!-- ============================================================ -->
     <?php if (!empty($surplus)): ?>
         <div class="surplus-section">
             <div class="section-head">
-                <h3><i class="icon-exchange"></i> الفوائض المتاحة للبيع</h3>
+                <h3><i class="icon icon-exchange-alt"></i> الفوائض المتاحة للبيع</h3>
             </div>
             <div class="surplus-grid">
                 <?php foreach ($surplus as $s): ?>
                     <div class="surplus-card"
                          data-surplus-id="<?= $s['surplus_id'] ?>"
-                         data-available-qt="<?= $s['residual'] ?>">
+                         data-available-qt="<?= $s['residual'] ?>"
+                         data-selling-price="<?= $s['selling_price'] ?>"
+                         data-currency="<?= $s['currency'] ?>"
+                         data-currency-label="<?= $s['currency_label'] ?>"
+                         data-product-name="<?= e($s['product_name']) ?>"
+                         data-label="<?= e($s['from_tank'] . ' → ' . $s['to_tank']) ?>"
+                         onclick="quickSale.selectSurplus(this)">
                         <div class="surplus-head">
                             <span class="surplus-route">
-                                <?= e($s['from_tank']) ?> → <?= e($s['to_tank']) ?>
+                                <?= e($s['from_tank']) ?> <i class="icon icon-arrow-right"></i> <?= e($s['to_tank']) ?>
                             </span>
                         </div>
                         <div class="surplus-body">
+                            <div class="surplus-product"><?= e($s['product_name']) ?></div>
+                            <div class="surplus-price">
+                                <?= number_format($s['selling_price'], 2) ?> <?= $s['currency_label'] ?>
+                            </div>
                             <div class="surplus-qt"><?= number_format($s['residual'], 2) ?></div>
-                            <div class="surplus-meta"><?= e($s['created_at']) ?></div>
+                            <div class="surplus-meta">
+                                <i class="icon icon-clock"></i> <?= e($s['created_at']) ?>
+                            </div>
                         </div>
+                        <button class="btn btn-select" type="button"
+                                onclick="event.stopPropagation(); quickSale.selectSurplus(this.closest('.surplus-card'))">
+                            <i class="icon icon-plus-circle"></i> اختر
+                        </button>
                     </div>
                 <?php endforeach; ?>
             </div>
         </div>
     <?php endif; ?>
 
-    <!-- منطقة البيع -->
+    <!-- ============================================================ -->
+    <!--  منطقة البيع                                                  -->
+    <!-- ============================================================ -->
     <div class="sale-area">
 
-        <!-- عمود المنتجات -->
+        <!-- المنتجات -->
         <div class="products-column">
             <div class="products-panel">
                 <div class="panel-head">
-                    <h3><i class="icon-cubes"></i> المنتجات المتاحة</h3>
-                    <button class="btn btn-refresh" id="refreshProducts">
-                        <i class="icon-sync-alt"></i>
+                    <h3><i class="icon icon-cubes"></i> المنتجات المتاحة</h3>
+                    <button class="btn btn-refresh" id="refreshProducts2">
+                        <i class="icon icon-sync-alt"></i>
                     </button>
                 </div>
                 <div class="panel-body">
@@ -102,12 +129,10 @@
                                      data-currency-label="<?= $product['currency_label'] ?>">
 
                                     <div class="product-card-icon">
-                                        <i class="icon-tint"></i>
+                                        <i class="icon icon-fill-drip"></i>
                                     </div>
 
-                                    <div class="product-card-name">
-                                        <?= e($product['product_name']) ?>
-                                    </div>
+                                    <div class="product-card-name"><?= e($product['product_name']) ?></div>
 
                                     <div class="product-card-price">
                                         <?= number_format($product['selling_price'], 2) ?>
@@ -115,19 +140,18 @@
                                     </div>
 
                                     <div class="product-card-stock">
-                                        <i class="icon-archive"></i>
+                                        <i class="icon icon-archive"></i>
                                         <span>المتبقي: <strong><?= $product['available_qt'] ?></strong></span>
                                     </div>
 
                                     <button class="btn btn-select" onclick="quickSale.selectProduct(this)">
-                                        <i class="icon-plus-circle"></i>
-                                        اختر
+                                        <i class="icon icon-plus-circle"></i> اختر
                                     </button>
                                 </div>
                             <?php endforeach; ?>
                         <?php else: ?>
                             <div class="empty-products">
-                                <i class="icon-inbox fa-3x"></i>
+                                <i class="icon icon-inbox icon-3x"></i>
                                 <p>لا توجد منتجات متاحة حالياً</p>
                             </div>
                         <?php endif; ?>
@@ -136,19 +160,19 @@
             </div>
         </div>
 
-        <!-- عمود البيع -->
+        <!-- لوحة البيع -->
         <div class="sale-column">
             <div class="sale-panel">
                 <div class="panel-head">
-                    <h3><i class="icon-bolt"></i> عملية البيع</h3>
+                    <h3><i class="icon icon-bolt"></i> عملية البيع</h3>
                 </div>
 
                 <div class="panel-body">
 
                     <div class="selected-product" id="selectedProduct">
-                        <div class="selected-product-label">المنتج المختار</div>
+                        <div class="selected-product-label">العنصر المختار</div>
                         <div class="selected-product-name" id="selectedProductName">
-                            <i class="icon-cube"></i>
+                            <i class="icon icon-cube"></i>
                             <span>لم يتم الاختيار</span>
                         </div>
                     </div>
@@ -167,21 +191,18 @@
                         </div>
                     </div>
 
+                    <!-- حقول مخفية -->
                     <input type="hidden" id="selectedInputId" value="" />
+                    <input type="hidden" id="selectedSurplusId" value="" />
+                    <input type="hidden" id="saleMode" value="input" />
 
                     <div class="form-group">
-                        <label><i class="icon-cubes"></i> الكمية المطلوبة</label>
+                        <label><i class="icon icon-cubes"></i> الكمية المطلوبة</label>
                         <div class="quantity-input-group">
-                            <button class="btn-quantity" onclick="quickSale.adjustQuantity(-1)">-</button>
-                            <input
-                                type="number"
-                                id="saleQuantity"
-                                class="form-control quantity-input"
-                                value="1"
-                                min="0.01"
-                                step="0.01"
-                            />
-                            <button class="btn-quantity" onclick="quickSale.adjustQuantity(1)">+</button>
+                            <button class="btn-quantity" type="button" onclick="quickSale.adjustQuantity(-1)">-</button>
+                            <input type="number" id="saleQuantity" class="form-control quantity-input"
+                                   value="1" min="0.01" step="0.01" />
+                            <button class="btn-quantity" type="button" onclick="quickSale.adjustQuantity(1)">+</button>
                         </div>
                     </div>
 
@@ -193,11 +214,11 @@
 
                     <div class="form-actions">
                         <button type="button" class="btn btn-sale" id="processSaleBtn" disabled>
-                            <i class="icon-check-circle"></i>
+                            <i class="icon icon-check-circle"></i>
                             تأكيد البيع
                         </button>
                         <button type="button" class="btn btn-reset" id="resetSaleBtn">
-                            <i class="icon-undo"></i>
+                            <i class="icon icon-undo"></i>
                             إلغاء
                         </button>
                     </div>
@@ -210,9 +231,9 @@
             <!-- سجل العمليات -->
             <div class="history-panel">
                 <div class="panel-head">
-                    <h3><i class="icon-history"></i> آخر العمليات</h3>
+                    <h3><i class="icon icon-history"></i> آخر العمليات</h3>
                     <button class="icon-refresh" id="refreshHistory">
-                        <i class="icon-sync-alt"></i>
+                        <i class="icon icon-sync-alt"></i>
                     </button>
                 </div>
                 <div class="panel-body">
@@ -226,8 +247,18 @@
     </div>
 </div>
 
-<!-- ========== CSS للخزانات والفوائض والموبايل ========== -->
+<!-- ================================================================ -->
+<!--  CSS                                                              -->
+<!-- ================================================================ -->
 <style>
+.quick-sale-wrapper { padding: 16px; }
+
+
+.tank-details .surplus-sold {
+    background: #fff4e6;
+    color: #c2410c;
+}
+/* ===== الأقسام ===== */
 .tanks-section, .surplus-section {
     margin: 0 0 20px;
     padding: 16px;
@@ -241,18 +272,16 @@
     align-items: center;
     margin-bottom: 14px;
 }
-.section-head h3 {
-    margin: 0;
-    font-size: 16px;
-    color: #2c3e50;
-}
+.section-head h3 { margin: 0; font-size: 16px; color: #2c3e50; }
 
+/* ===== شبكات ===== */
 .tanks-grid, .surplus-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 12px;
 }
 
+/* ===== بطاقة خزان ===== */
 .tank-card {
     background: linear-gradient(135deg, #f8fbff 0%, #eef4ff 100%);
     border: 1px solid #dbe6f5;
@@ -260,15 +289,8 @@
     padding: 12px;
     transition: transform .2s, box-shadow .2s;
 }
-.tank-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0,80,200,.08);
-}
-.tank-card.tank-empty {
-    background: #fafafa;
-    border-color: #eee;
-    opacity: .75;
-}
+.tank-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,80,200,.08); }
+.tank-card.tank-empty { background: #fafafa; border-color: #eee; opacity: .75; }
 
 .tank-card-head {
     display: flex;
@@ -310,41 +332,224 @@
     color: #666;
     margin-top: 6px;
 }
-.tank-details span {
-    background: #f2f6ff;
-    padding: 2px 6px;
-    border-radius: 4px;
-}
+.tank-details span { background: #f2f6ff; padding: 2px 6px; border-radius: 4px; }
 .tank-details .surplus-in  { background: #e8f7ec; color: #147a3a; }
 .tank-details .surplus-out { background: #fdeaea; color: #a02323; }
 
+/* ===== بطاقة فائض ===== */
 .surplus-card {
     background: linear-gradient(135deg, #fff8e6 0%, #fff1cc 100%);
     border: 1px solid #f5d98b;
     border-radius: 10px;
     padding: 12px;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
 }
+.surplus-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(180,140,0,.15); }
 .surplus-head {
     font-size: 13px;
     font-weight: 700;
     color: #8a6d00;
     margin-bottom: 6px;
 }
+.surplus-product { font-size: 12px; color: #666; margin-bottom: 4px; }
+.surplus-price { font-size: 12px; color: #b8860b; margin-bottom: 6px; }
 .surplus-qt {
     font-size: 22px;
     font-weight: 800;
     color: #b8860b;
     text-align: center;
 }
-.surplus-meta {
-    font-size: 11px;
-    color: #999;
-    text-align: center;
-    margin-top: 4px;
+.surplus-meta { font-size: 11px; color: #999; text-align: center; margin-top: 4px; }
+
+/* ===== منطقة البيع ===== */
+.sale-area { display: flex; gap: 16px; align-items: flex-start; }
+.products-column { flex: 1; }
+.sale-column { flex: 1; }
+
+.products-panel, .sale-panel, .history-panel {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: #f8fafc;
+    border-bottom: 1px solid #eef2f7;
+}
+.panel-head h3 { margin: 0; font-size: 15px; color: #2c3e50; }
+.panel-body { padding: 16px; }
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
 }
 
-/* ========== تحسينات الموبايل ========== */
+.product-card {
+    background: #fff;
+    border: 1px solid #e5ecf5;
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+    transition: transform .2s, box-shadow .2s;
+}
+.product-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,80,200,.08); }
+.product-card-icon { font-size: 28px; color: #0d6efd; margin-bottom: 8px; }
+.product-card-name { font-weight: 700; color: #2c3e50; margin-bottom: 6px; }
+.product-card-price { color: #0d6efd; font-weight: 600; margin-bottom: 6px; }
+.product-card-stock { font-size: 12px; color: #666; margin-bottom: 10px; }
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background .2s;
+}
+.btn-select { background: #0d6efd; color: #fff; width: 100%; }
+.btn-select:hover { background: #0b5ed7; }
+.btn-refresh { background: #eef2f7; color: #2c3e50; padding: 6px 10px; }
+.btn-refresh:hover { background: #dde5ee; }
+
+/* ===== لوحة البيع ===== */
+.selected-product {
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 14px;
+}
+.selected-product-label { font-size: 12px; color: #888; margin-bottom: 4px; }
+.selected-product-name { font-weight: 700; color: #2c3e50; display: flex; align-items: center; gap: 6px; }
+
+.product-details {
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 14px;
+}
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    font-size: 13px;
+}
+.detail-label { color: #666; }
+.detail-value { font-weight: 700; color: #2c3e50; }
+
+.form-group { margin-bottom: 14px; }
+.form-group label { display: block; font-size: 13px; color: #555; margin-bottom: 6px; }
+
+.quantity-input-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.quantity-input { flex: 1; text-align: center; }
+.btn-quantity {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #dbe6f5;
+    background: #f8fafc;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #0d6efd;
+    cursor: pointer;
+}
+.btn-quantity:hover { background: #eef4ff; }
+
+.form-control {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #dbe6f5;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.total-price-display {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #0d6efd, #4f9cf9);
+    color: #fff;
+    padding: 14px 16px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+}
+.total-label { font-size: 13px; opacity: .9; }
+.total-value { font-size: 22px; font-weight: 800; }
+.total-currency { font-size: 14px; margin-left: 6px; }
+
+.form-actions { display: flex; gap: 8px; }
+.btn-sale { flex: 1; background: #16a34a; color: #fff; }
+.btn-sale:hover:not(:disabled) { background: #15803d; }
+.btn-sale:disabled { background: #cbd5e1; cursor: not-allowed; }
+.btn-reset { background: #eef2f7; color: #2c3e50; }
+
+.sale-result {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+.sale-result.success { background: #e8f7ec; color: #147a3a; }
+.sale-result.error   { background: #fdeaea; color: #a02323; }
+
+/* ===== سجل العمليات ===== */
+.history-items { display: flex; flex-direction: column; gap: 8px; }
+.history-item {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    background: #f8fafc;
+    border-radius: 8px;
+}
+.history-icon { color: #0d6efd; font-size: 16px; margin-top: 2px; }
+.history-content { flex: 1; }
+.history-product { font-weight: 600; color: #2c3e50; font-size: 13px; }
+.history-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #888;
+    margin-top: 4px;
+}
+.history-type {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    margin-right: 4px;
+}
+.history-type.input   { background: #e0ecff; color: #0d6efd; }
+.history-type.surplus { background: #fff4d6; color: #b8860b; }
+
+.empty-products {
+    text-align: center;
+    color: #999;
+    padding: 30px 10px;
+    grid-column: 1 / -1;
+}
+
+/* ================================================================ */
+/*  تحسينات الموبايل                                                 */
+/* ================================================================ */
 @media (max-width: 768px) {
+    .quick-sale-wrapper { padding: 8px; }
+
     .tanks-grid, .surplus-grid {
         grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
         gap: 8px;
@@ -354,16 +559,10 @@
     .section-head h3 { font-size: 14px; }
     .tanks-section, .surplus-section { padding: 10px; }
 
-    .sale-area {
-        display: block !important;
-    }
-    .products-column, .sale-column {
-        width: 100% !important;
-        margin-bottom: 16px;
-    }
-    .products-grid {
-        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)) !important;
-    }
+    .sale-area { display: block !important; }
+    .products-column, .sale-column { width: 100% !important; margin-bottom: 16px; }
+
+    .products-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)) !important; }
     .product-card { padding: 10px; }
     .product-card-name { font-size: 13px; }
     .product-card-price { font-size: 12px; }
@@ -371,12 +570,8 @@
 }
 
 @media (max-width: 480px) {
-    .tanks-grid, .surplus-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-    .products-grid {
-        grid-template-columns: 1fr 1fr !important;
-    }
+    .tanks-grid, .surplus-grid { grid-template-columns: 1fr 1fr; }
+    .products-grid { grid-template-columns: 1fr 1fr !important; }
     .tank-details { font-size: 10px; }
     .quantity-input-group { flex-wrap: nowrap; }
 }

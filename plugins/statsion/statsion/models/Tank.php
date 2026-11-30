@@ -35,8 +35,24 @@ class Tank extends Model
 
 
 
-    public $hasMany = [
-        'surplusFrom' => [\Statsion\Statsion\Models\Surplus::class, 'key' => 'tank_from_id'],
-        'surplusTo'   => [\Statsion\Statsion\Models\Surplus::class, 'key' => 'tank_to_id'],
-    ];
+public $hasMany = [
+    'surplusFrom' => [\Statsion\Statsion\Models\Surplu::class, 'key' => 'tank_from_id'],
+    'inputs' => [Input::class, 'key' => 'tank_id'],
+
+    'surplusTo'   => [\Statsion\Statsion\Models\Surplu::class, 'key' => 'tank_to_id'],
+];
+
+           /**
+     * Perform actions before deleting 
+     *
+     * @throws \ValidationException
+     */
+    public function beforeDelete()
+    {
+        foreach ($this->hasMany as $relation => $details) {
+            if ($this->{$relation}->count() > 0) {
+                throw new \ValidationException(['name' => trans('statsion.statsion::lang.plugin.message_delete')]);
+            }
+        }
+    }
 }

@@ -35,6 +35,7 @@ return [
         'point' => [
             'id' => 'Id',
             'input' => 'Input',
+            'checked_input_surplu' => 'Checked Input Surplu',
             'qt' => 'Qt',
             'price' => 'Price',
             'product' => 'Product',
@@ -85,6 +86,7 @@ return [
             'currency'=>'Currency',
             'USD'=>'USD',
             'SYR'=>'SYR',
+            'status'=>'Status',
             'selling_price'=>'Selling Price',
             'created_at' => 'Created at',
             'updated_at' => 'Updated at',

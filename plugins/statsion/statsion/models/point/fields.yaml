@@ -1,4 +1,14 @@
 fields:
+
+    checked_input_surplu:
+        label: 'statsion.statsion::lang.model.point.checked_input_surplu'
+        span: auto
+        type: dropdown
+        placeholder: 'statsion.statsion::lang.plugin.select'
+        options:
+            input: 'statsion.statsion::lang.model.point.input'
+            surplu: 'statsion.statsion::lang.model.point.surplu'
+
     product:
         label: 'statsion.statsion::lang.model.point.product'
         span: auto
@@ -10,59 +20,69 @@ fields:
         label: 'statsion.statsion::lang.model.point.input'
         span: auto
         type: dropdown
-        # nameFrom: FullQualityName
         dependsOn: product
         placeholder: 'statsion.statsion::lang.plugin.select'
+
     surplus_id:
-        label: 'statsion.statsion::lang.model.point.surplus'
+        label: 'statsion.statsion::lang.model.point.surplu'
         span: auto
         type: dropdown
-        # nameFrom: FullQualityName
-        dependsOn: product
+        dependsOn: checked_input_surplu
         placeholder: 'statsion.statsion::lang.plugin.select'
+
     avilable_qy:
         label: 'statsion.statsion::lang.model.point.avilable_qy'
         span: auto
         type: number
         readOnly: true
-        dependsOn: 
+        dependsOn:
+            - checked_input_surplu
             - product
             - input_id
+            - surplus_id
+
     avilable_selling_price:
         label: 'statsion.statsion::lang.model.point.avilable_selling_price'
         span: auto
         type: number
         readOnly: true
-        dependsOn: 
+        dependsOn:
+            - checked_input_surplu
             - product
             - input_id
+            - surplus_id
+
     currency:
         label: 'statsion.statsion::lang.model.point.currency'
         span: auto
         type: dropdown
-        dependsOn: 
+        dependsOn:
+            - checked_input_surplu
             - product
             - input_id
+            - surplus_id
         placeholder: 'statsion.statsion::lang.plugin.select'
-        # options:
-        #     USD: 'statsion.statsion::lang.model.point.USD'
-        #     SYR: 'statsion.statsion::lang.model.point.SYR'
+
     qt:
         label: 'statsion.statsion::lang.model.point.qt'
         span: auto
         type: number
+
     price:
         label: 'statsion.statsion::lang.model.point.price'
         span: auto
         type: number
-        dependsOn: 
+        dependsOn:
+            - checked_input_surplu
             - product
             - input_id
+            - surplus_id
             - qt
+
     _logbook@update:
         type: jacob_logbook_log
-        limitPerPage: 10 
-        startPage: 1 
+        limitPerPage: 10
+        startPage: 1
         permissions: log_changes_statsion
-        showUndoChangesButton: true 
-        refreshFormAfterUndo: true 
+        showUndoChangesButton: true
+        refreshFormAfterUndo: true

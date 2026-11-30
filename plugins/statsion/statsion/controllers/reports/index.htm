@@ -1,201 +1,255 @@
 <?php
 /**
- * @var array $products
+ * @var array  $products
  * @var string $today
  * @var string $firstDayOfMonth
+ * @var string $currentMonth
+ * @var string $currentYear
  */
 ?>
 
-<div class="reports-wrapper">
-    
-    <!-- رأس الصفحة -->
-    <div class="reports-header">
-        <h2><i class="fa fa-chart-bar"></i> نظام التقارير</h2>
-        <div class="header-actions">
-            <button class="btn btn-print" onclick="reports.printReport()">
-                <i class="fa fa-print"></i> طباعة
+<div class="rpt-app">
+
+    <!-- ============ Header ============ -->
+    <header class="rpt-header">
+        <div class="rpt-header-left">
+            <div class="rpt-header-icon"><i class="icon icon-chart-pie"></i></div>
+            <div>
+                <h1>التقارير</h1>
+                <p>تحليل شامل لمبيعات الكازية والأرباح</p>
+            </div>
+        </div>
+        <div class="rpt-header-actions">
+            <button class="rpt-btn rpt-btn-ghost" onclick="reports.printReport()">
+                <i class="icon icon-print"></i><span>طباعة</span>
             </button>
-            <button class="btn btn-export" onclick="reports.exportExcel()">
-                <i class="fa fa-file-excel"></i> تصدير Excel
+            <button class="rpt-btn rpt-btn-accent" onclick="reports.exportExcel()">
+                <i class="icon icon-download"></i><span>تصدير</span>
             </button>
         </div>
-    </div>
-    
-    <!-- لوحة التحكم -->
-    <div class="reports-controls">
-        <div class="controls-row">
-            <div class="control-group">
-                <label>نوع التقرير</label>
-                <select id="reportType" class="form-control">
-                    <option value="daily">يومي</option>
-                    <option value="monthly" selected>شهري</option>
-                    <option value="yearly">سنوي</option>
-                    <option value="custom">مخصص</option>
-                </select>
-            </div>
-            
-            <div class="control-group" id="dateControl">
-                <label>التاريخ</label>
-                <input type="date" id="reportDate" class="form-control" value="<?= $today ?>">
-            </div>
-            
-            <div class="control-group" id="monthControl" style="display:none;">
-                <label>الشهر</label>
-                <input type="month" id="reportMonth" class="form-control" value="<?= date('Y-m') ?>">
-            </div>
-            
-            <div class="control-group" id="yearControl" style="display:none;">
-                <label>السنة</label>
-                <input type="number" id="reportYear" class="form-control" value="<?= date('Y') ?>" min="2020" max="<?= date('Y') ?>">
-            </div>
-            
-            <div class="control-group" id="customDateControl" style="display:none;">
-                <div class="date-range">
-                    <div>
-                        <label>من</label>
-                        <input type="date" id="startDate" class="form-control" value="<?= $firstDayOfMonth ?>">
-                    </div>
-                    <div>
-                        <label>إلى</label>
-                        <input type="date" id="endDate" class="form-control" value="<?= $today ?>">
-                    </div>
-                </div>
-            </div>
-            
-            <div class="control-group">
-                <label>المنتج</label>
-                <select id="productFilter" class="form-control">
-                    <option value="">جميع المنتجات</option>
-                    <?php foreach ($products as $product): ?>
-                        <option value="<?= $product->id ?>"><?= e($product->name) ?></option>
-                    <?php endforeach; ?>
-                </select>
-            </div>
-            
-            <div class="control-group">
-                <label>&nbsp;</label>
-                <button class="btn btn-primary" id="generateReportBtn">
-                    <i class="fa fa-search"></i> عرض التقرير
-                </button>
+    </header>
+
+    <!-- ============ Filters ============ -->
+    <section class="rpt-filters">
+        <div class="rpt-filter">
+            <label>نوع التقرير</label>
+            <select id="reportType" class="rpt-input">
+                <option value="daily">يومي</option>
+                <option value="monthly" selected>شهري</option>
+                <option value="yearly">سنوي</option>
+                <option value="custom">مخصص</option>
+            </select>
+        </div>
+
+        <div class="rpt-filter" id="dateControl" style="display:none;">
+            <label>التاريخ</label>
+            <input type="date" id="reportDate" class="rpt-input" value="<?= $today ?>">
+        </div>
+
+        <div class="rpt-filter" id="monthControl">
+            <label>الشهر</label>
+            <input type="month" id="reportMonth" class="rpt-input" value="<?= $currentMonth ?>">
+        </div>
+
+        <div class="rpt-filter" id="yearControl" style="display:none;">
+            <label>السنة</label>
+            <input type="number" id="reportYear" class="rpt-input" value="<?= $currentYear ?>" min="2020" max="<?= $currentYear ?>">
+        </div>
+
+        <div class="rpt-filter rpt-filter-wide" id="customDateControl" style="display:none;">
+            <label>الفترة</label>
+            <div class="rpt-range">
+                <input type="date" id="startDate" class="rpt-input" value="<?= $firstDayOfMonth ?>">
+                <span>→</span>
+                <input type="date" id="endDate" class="rpt-input" value="<?= $today ?>">
             </div>
         </div>
-    </div>
-    
-    <!-- محتوى التقرير -->
-    <div id="reportContent">
-        
-        <!-- الإحصائيات السريعة -->
-        <div class="summary-cards" id="summaryCards">
-            <div class="summary-card">
-                <div class="summary-icon" style="background: #e8f0fe;">
-                    <i class="fa fa-money" style="color: #1a73e8;"></i>
-                </div>
-                <div class="summary-info">
-                    <span class="summary-label">إجمالي المبيعات</span>
-                    <span class="summary-value" id="totalSales">0.00</span>
-                    <span class="summary-currency" id="totalCurrency">$</span>
-                </div>
-            </div>
-            
-            <div class="summary-card">
-                <div class="summary-icon" style="background: #e6f4ea;">
-                    <i class="fa fa-cubes" style="color: #34a853;"></i>
-                </div>
-                <div class="summary-info">
-                    <span class="summary-label">إجمالي الكمية</span>
-                    <span class="summary-value" id="totalQuantity">0</span>
-                </div>
-            </div>
-            
-            <div class="summary-card">
-                <div class="summary-icon" style="background: #fef7e0;">
-                    <i class="fa fa-shopping-cart" style="color: #f9ab00;"></i>
-                </div>
-                <div class="summary-info">
-                    <span class="summary-label">عدد العمليات</span>
-                    <span class="summary-value" id="totalTransactions">0</span>
-                </div>
-            </div>
-            
-            <div class="summary-card">
-                <div class="summary-icon" style="background: #fce8e6;">
-                    <i class="fa fa-calculator" style="color: #ea4335;"></i>
-                </div>
-                <div class="summary-info">
-                    <span class="summary-label">متوسط البيع</span>
-                    <span class="summary-value" id="averageSale">0.00</span>
-                    <span class="summary-currency" id="avgCurrency">$</span>
-                </div>
-            </div>
+
+        <div class="rpt-filter">
+            <label>المنتج</label>
+            <select id="productFilter" class="rpt-input">
+                <option value="">جميع المنتجات</option>
+                <?php foreach ($products as $product): ?>
+                    <option value="<?= $product->id ?>"><?= e($product->name) ?></option>
+                <?php endforeach; ?>
+            </select>
         </div>
-        
-        <!-- الرسم البياني -->
-        <div class="chart-container">
-            <div class="chart-header">
-                <h4><i class="fa fa-line-chart"></i> تحليل المبيعات</h4>
+
+        <div class="rpt-filter rpt-filter-btn">
+            <button class="rpt-btn rpt-btn-primary" id="generateReportBtn">
+                <i class="icon icon-bolt"></i><span>تحديث</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ============ KPIs (المبيعات) ============ -->
+    <section class="rpt-kpis">
+        <div class="rpt-kpi">
+            <div class="rpt-kpi-top">
+                <span class="rpt-kpi-label">إجمالي المبيعات</span>
+                <span class="rpt-kpi-icon rpt-blue"><i class="icon icon-coins"></i></span>
             </div>
-            <div class="chart-body">
+            <div class="rpt-kpi-value" id="totalSales">0.00</div>
+            <div class="rpt-kpi-hint">مجموع كل العمليات</div>
+        </div>
+
+        <div class="rpt-kpi">
+            <div class="rpt-kpi-top">
+                <span class="rpt-kpi-label">الكمية المباعة</span>
+                <span class="rpt-kpi-icon rpt-green"><i class="icon icon-cubes"></i></span>
+            </div>
+            <div class="rpt-kpi-value" id="totalQuantity">0</div>
+            <div class="rpt-kpi-hint">إجمالي الوحدات</div>
+        </div>
+
+        <div class="rpt-kpi">
+            <div class="rpt-kpi-top">
+                <span class="rpt-kpi-label">عدد العمليات</span>
+                <span class="rpt-kpi-icon rpt-amber"><i class="icon icon-receipt"></i></span>
+            </div>
+            <div class="rpt-kpi-value" id="totalTransactions">0</div>
+            <div class="rpt-kpi-hint">عمليات مسجلة</div>
+        </div>
+
+        <div class="rpt-kpi">
+            <div class="rpt-kpi-top">
+                <span class="rpt-kpi-label">متوسط البيع</span>
+                <span class="rpt-kpi-icon rpt-red"><i class="icon icon-chart-line"></i></span>
+            </div>
+            <div class="rpt-kpi-value" id="averageSale">0.00</div>
+            <div class="rpt-kpi-hint">متوسط العملية</div>
+        </div>
+    </section>
+
+    <!-- ============ KPIs (الربح) ============ -->
+    <section class="rpt-kpis rpt-kpis-profit">
+        <div class="rpt-kpi rpt-kpi-profit">
+            <div class="rpt-kpi-top">
+                <span class="rpt-kpi-label">التكلفة الإجمالية</span>
+                <span class="rpt-kpi-icon rpt-rose"><i class="icon icon-shopping-bag"></i></span>
+            </div>
+            <div class="rpt-kpi-value" id="totalCost">0.00</div>
+            <div class="rpt-kpi-hint">تكلفة الشراء</div>
+        </div>
+
+        <div class="rpt-kpi rpt-kpi-profit">
+            <div class="rpt-kpi-top">
+                <span class="rpt-kpi-label">صافي الربح</span>
+                <span class="rpt-kpi-icon rpt-emerald"><i class="icon icon-arrow-trend-up"></i></span>
+            </div>
+            <div class="rpt-kpi-value" id="totalProfit">0.00</div>
+            <div class="rpt-kpi-hint">الربح الصافي</div>
+        </div>
+
+        <div class="rpt-kpi rpt-kpi-profit">
+            <div class="rpt-kpi-top">
+                <span class="rpt-kpi-label">هامش الربح</span>
+                <span class="rpt-kpi-icon rpt-violet"><i class="icon icon-percent"></i></span>
+            </div>
+            <div class="rpt-kpi-value" id="profitMargin">0</div>
+            <div class="rpt-kpi-hint">نسبة الربح من التكلفة</div>
+        </div>
+    </section>
+
+    <!-- ============ Split: Chart + Type breakdown ============ -->
+    <section class="rpt-grid">
+        <div class="rpt-card rpt-card-chart">
+            <div class="rpt-card-head">
+                <h3><i class="icon icon-chart-bar"></i> تطور المبيعات</h3>
+            </div>
+            <div class="rpt-card-body">
                 <canvas id="salesChart"></canvas>
             </div>
         </div>
-        
-        <!-- جدول المبيعات -->
-        <div class="table-container">
-            <div class="table-header">
-                <h4><i class="fa fa-table"></i> تفاصيل المبيعات</h4>
-                <span class="table-count" id="recordCount">0 سجل</span>
+
+        <div class="rpt-card rpt-card-types">
+            <div class="rpt-card-head">
+                <h3><i class="icon icon-layer-group"></i> حسب النوع</h3>
             </div>
-            <div class="table-body">
-                <table class="reports-table" id="salesTable">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>المنتج</th>
-                            <th>الكمية</th>
-                            <th>السعر</th>
-                            <th>العملة</th>
-                            <th>التاريخ</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tableBody">
-                        <tr>
-                            <td colspan="6" class="text-center">لا توجد بيانات</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-        
-        <!-- تحليل المنتجات -->
-        <div class="product-analysis" id="productAnalysis" style="display:none;">
-            <div class="analysis-header">
-                <h4><i class="fa fa-pie-chart"></i> تحليل المنتجات</h4>
-            </div>
-            <div class="analysis-body" id="analysisBody">
-                <!-- يتم التحميل عبر AJAX -->
+            <div class="rpt-card-body">
+                <div class="rpt-type-block rpt-type-input">
+                    <div class="rpt-type-head">
+                        <span class="rpt-type-dot"></span>
+                        <span>من المدخلات</span>
+                    </div>
+                    <div class="rpt-type-value" id="inputTotal">0.00</div>
+                    <div class="rpt-type-meta">
+                        <span><strong id="inputCount">0</strong> عملية</span>
+                        <span><strong id="inputQt">0</strong> كمية</span>
+                        <span>ربح: <strong id="inputProfit">0.00</strong></span>
+                    </div>
+                </div>
+
+                <div class="rpt-type-block rpt-type-surplus">
+                    <div class="rpt-type-head">
+                        <span class="rpt-type-dot"></span>
+                        <span>من الفوائض</span>
+                    </div>
+                    <div class="rpt-type-value" id="surplusTotal">0.00</div>
+                    <div class="rpt-type-meta">
+                        <span><strong id="surplusCount">0</strong> عملية</span>
+                        <span><strong id="surplusQt">0</strong> كمية</span>
+                        <span>ربح: <strong id="surplusProfit">0.00</strong></span>
+                    </div>
+                </div>
             </div>
         </div>
-        
-    </div>
+    </section>
+
+    <!-- ============ Table ============ -->
+    <section class="rpt-card rpt-card-table">
+        <div class="rpt-card-head">
+            <h3><i class="icon icon-list-ul"></i> تفاصيل العمليات</h3>
+            <span class="rpt-pill" id="recordCount">0 سجل</span>
+        </div>
+        <div class="rpt-table-wrap">
+            <table class="rpt-table" id="salesTable">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>النوع</th>
+                        <th>العنصر</th>
+                        <th>المنتج</th>
+                        <th>الكمية</th>
+                        <th>السعر</th>
+                        <th>التكلفة</th>
+                        <th>الربح</th>
+                        <th>التاريخ</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr><td colspan="9" class="rpt-empty">لا توجد بيانات</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ============ Products analysis ============ -->
+    <section class="rpt-card" id="productAnalysis" style="display:none;">
+        <div class="rpt-card-head">
+            <h3><i class="icon icon-trophy"></i> أفضل المنتجات</h3>
+        </div>
+        <div class="rpt-card-body">
+            <div class="rpt-analysis-grid" id="analysisBody"></div>
+        </div>
+    </section>
+
 </div>
 
-<!-- نافذة الطباعة -->
-<div class="print-modal" id="printModal" style="display:none;">
-    <div class="print-content">
-        <div class="print-header">
-            <h2><i class="fa fa-print"></i> تقرير المبيعات</h2>
-            <button class="print-close" onclick="reports.closePrint()">×</button>
+<!-- ============ Print modal ============ -->
+<div class="rpt-print-modal" id="printModal">
+    <div class="rpt-print-box">
+        <div class="rpt-print-bar">
+            <h3><i class="icon icon-file-invoice"></i> معاينة التقرير</h3>
+            <div class="rpt-print-btns">
+                <button class="rpt-btn rpt-btn-primary" onclick="window.print()">
+                    <i class="icon icon-print"></i> طباعة
+                </button>
+                <button class="rpt-btn rpt-btn-ghost" onclick="reports.closePrint()">
+                    <i class="icon icon-times"></i> إغلاق
+                </button>
+            </div>
         </div>
-        <div class="print-body" id="printBody">
-            <!-- يتم ملء البيانات هنا -->
-        </div>
-        <div class="print-footer">
-            <button class="btn btn-primary" onclick="window.print()">
-                <i class="fa fa-print"></i> طباعة
-            </button>
-            <button class="btn btn-secondary" onclick="reports.closePrint()">
-                <i class="fa fa-times"></i> إغلاق
-            </button>
-        </div>
+        <div class="rpt-print-body" id="printBody"></div>
     </div>
 </div>

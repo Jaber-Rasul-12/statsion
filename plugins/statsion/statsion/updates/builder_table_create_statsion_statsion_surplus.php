@@ -25,6 +25,16 @@ class BuilderTableCreateStatsionStatsionSurplus extends Migration
                 ->on('statsion_statsion_products')
                 ->onDelete('cascade')
                 ->onUpdate('cascade');
+            $table->foreign('tank_from_id')
+                ->references('id')
+                ->on('statsion_statsion_tanks')
+                ->onDelete('cascade')
+                ->onUpdate('cascade');
+            $table->foreign('tank_to_id')
+                ->references('id')
+                ->on('statsion_statsion_tanks')
+                ->onDelete('cascade')
+                ->onUpdate('cascade');
         });
     }
     

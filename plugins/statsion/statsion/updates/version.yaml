@@ -10,11 +10,11 @@
     - 'Created table statsion_statsion_inputs'
     - builder_table_create_statsion_statsion_inputs.php
 1.0.5:
-    - 'Created table statsion_statsion_points'
-    - builder_table_create_statsion_statsion_points.php
-1.0.6:
-    - 'Created table statsion_statsion_prices'
-    - builder_table_create_statsion_statsion_prices.php
-1.0.7:
     - 'Created table statsion_statsion_surplus'
     - builder_table_create_statsion_statsion_surplus.php
+1.0.6:
+    - 'Created table statsion_statsion_points'
+    - builder_table_create_statsion_statsion_points.php
+1.0.7:
+    - 'Created table statsion_statsion_prices'
+    - builder_table_create_statsion_statsion_prices.php

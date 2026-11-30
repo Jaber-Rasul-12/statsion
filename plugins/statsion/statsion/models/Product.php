@@ -30,6 +30,7 @@ class Product extends Model
     public $hasMany = [
         'points' => [Point::class, 'key' => 'product_id'],
         'inputs' => [Input::class, 'key' => 'product_id'],
+        'surplus' => [Surplu::class, 'key' => 'product_id'],
 
     ];
 

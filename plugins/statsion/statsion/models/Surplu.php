@@ -59,7 +59,26 @@ class Surplu extends Model
     public $belongsTo = [
         'tank_from' => [\Statsion\Statsion\Models\Tank::class, 'key' => 'tank_from_id'],
         'tank_to'   => [\Statsion\Statsion\Models\Tank::class, 'key' => 'tank_to_id'],
+        'product'   => [\Statsion\Statsion\Models\Product::class, 'key' => 'product_id'],
     ];
+
+       public $hasMany = [
+        'points' => [Point::class, 'key' => 'surplus_id'],
+    ];
+
+               /**
+     * Perform actions before deleting 
+     *
+     * @throws \ValidationException
+     */
+    public function beforeDelete()
+    {
+        foreach ($this->hasMany as $relation => $details) {
+            if ($this->{$relation}->count() > 0) {
+                throw new \ValidationException(['name' => trans('statsion.statsion::lang.plugin.message_delete')]);
+            }
+        }
+    }
 
 
 }

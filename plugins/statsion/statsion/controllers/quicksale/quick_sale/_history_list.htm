@@ -2,26 +2,45 @@
 
     <?php foreach ($points as $point): ?>
         <?php
-            // ✅ السعر الصحيح من جدول prices وليس من input
-            $activePrice = $point->input
-                ? $point->input->prices()->where('status', 1)->first()
-                : null;
-            $sellingPrice = $activePrice ? $activePrice->selling_price : 0;
-            $total = ($point->qt ?? 0) * $sellingPrice;
+            // تحديد النوع والسعر
+            $isSurplus = !empty($point->surplus_id);
+            $sellingPrice = 0;
+            $itemLabel = 'غير معروف';
+            $currencyLabel = '';
+
+            if ($isSurplus && $point->surplu) {
+                $sellingPrice = $point->surplu->selling_price;
+                $itemLabel = ($point->surplu->tank_from ? $point->surplu->tank_from->name : '—')
+                           . ' → '
+                           . ($point->surplu->tank_to ? $point->surplu->tank_to->name : '—');
+                $currencyLabel = trans('statsion.statsion::lang.model.surplu.' . $point->surplu->currency);
+            } elseif ($point->input) {
+                $activePrice = $point->input->prices()->where('status', 1)->first();
+                $sellingPrice = $activePrice ? $activePrice->selling_price : 0;
+                $itemLabel = $point->input->FullQualityName ?? 'غير معروف';
+                $currencyLabel = trans('statsion.statsion::lang.model.input.' . $point->input->currency);
+            }
+
+            $qt = $point->qt ?? 0;
+            $total = $qt * $sellingPrice;
         ?>
         <div class="history-item">
             <div class="history-icon">
-                <i class="icon-circle"></i>
+                <i class="fas <?= $isSurplus ? 'fa-exchange-alt' : 'fa-circle' ?>"></i>
             </div>
             <div class="history-content">
                 <div class="history-product">
-                    <?= e($point->input->FullQualityName ?? 'غير معروف') ?>
+                    <span class="history-type <?= $isSurplus ? 'surplus' : 'input' ?>">
+                        <?= $isSurplus ? 'فائض' : 'مدخل' ?>
+                    </span>
+                    <?= e($itemLabel) ?>
                 </div>
                 <div class="history-meta">
                     <span class="history-details">
-                        <?= e($point->qt ?? 0) ?> ×
+                        <?= e($qt) ?> ×
                         <?= number_format($sellingPrice, 2) ?> =
                         <?= number_format($total, 2) ?>
+                        <?= e($currencyLabel) ?>
                     </span>
                     <span class="history-time">
                         <?= e($point->created_at ?? '') ?>
@@ -33,7 +52,7 @@
 
     <?php if (count($points) === 0): ?>
         <div class="empty-products">
-            <i class="icon-inbox fa-3x"></i>
+            <i class="fas fa-inbox fa-3x"></i>
             <p>لا توجد عمليات بعد</p>
         </div>
     <?php endif; ?>

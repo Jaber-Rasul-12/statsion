@@ -1,323 +1,498 @@
 /**
  * نظام البيع السريع - الكازية
+ * يدعم البيع من المدخلات (Input) والفوائض (Surplu)
  */
 
-$(document).ready(function() {
-    
+$(document).ready(function () {
+
     'use strict';
-    
+
     // =============================================
     // كائن QuickSale الرئيسي
     // =============================================
     window.quickSale = {
+
+        // حالة الاختيار
+        mode: 'input',            // 'input' | 'surplus'
         selectedInputId: null,
+        selectedSurplusId: null,
         selectedProductName: null,
         sellingPrice: 0,
         availableQt: 0,
-        currency: '$',
+        currency: 'USD',
         currencyLabel: '$',
         isProcessing: false,
-        
-        /**
-         * اختيار منتج من البطاقات
-         */
-        selectProduct: function(button) {
+
+        // =============================================
+        // اختيار منتج (مدخل)
+        // =============================================
+        selectProduct: function (button) {
             var card = $(button).closest('.product-card');
-            
-            // إزالة التحديد السابق
-            $('.product-card').removeClass('active');
+
+            $('.product-card, .surplus-card').removeClass('active');
             card.addClass('active');
-            
-            // جلب البيانات
-            this.selectedInputId = card.data('input-id');
-            this.selectedProductName = card.data('product-name');
-            this.sellingPrice = parseFloat(card.data('selling-price')) || 0;
-            this.availableQt = parseFloat(card.data('available-qt')) || 0;
-            this.currency = card.data('currency') || 'USD';
-            this.currencyLabel = card.data('currency-label') || '$';
-            
-            // تحديث الواجهة
-            $('#selectedInputId').val(this.selectedInputId);
-            $('#selectedProductName').html('<i class="fa fa-cube"></i> <span>' + this.selectedProductName + '</span>');
-            
+
+            this.mode              = 'input';
+            this.selectedInputId   = card.data('input-id');
+            this.selectedSurplusId = null;
+            this.selectedProductName= card.data('product-name');
+            this.sellingPrice      = parseFloat(card.data('selling-price')) || 0;
+            this.availableQt       = parseFloat(card.data('available-qt')) || 0;
+            this.currency          = card.data('currency') || 'USD';
+            this.currencyLabel     = card.data('currency-label') || '$';
+
+            this.applySelectionToUI();
+            this.showResult('تم اختيار المنتج: ' + this.selectedProductName, 'success');
+        },
+
+        // =============================================
+        // اختيار فائض
+        // =============================================
+        selectSurplus: function (cardOrButton) {
+            var card = $(cardOrButton).hasClass('surplus-card')
+                ? $(cardOrButton)
+                : $(cardOrButton).closest('.surplus-card');
+
+            if (!card.length) return;
+
+            $('.product-card, .surplus-card').removeClass('active');
+            card.addClass('active');
+
+            this.mode              = 'surplus';
+            this.selectedInputId   = null;
+            this.selectedSurplusId = card.data('surplus-id');
+            this.selectedProductName= card.data('label') || card.data('product-name') || 'فائض';
+            this.sellingPrice      = parseFloat(card.data('selling-price')) || 0;
+            this.availableQt       = parseFloat(card.data('available-qt')) || 0;
+            this.currency          = card.data('currency') || 'USD';
+            this.currencyLabel     = card.data('currency-label') || '$';
+
+            this.applySelectionToUI();
+            this.showResult('تم اختيار الفائض: ' + this.selectedProductName, 'success');
+        },
+
+        // =============================================
+        // تحديث الواجهة بعد الاختيار
+        // =============================================
+        applySelectionToUI: function () {
+            $('#saleMode').val(this.mode);
+            $('#selectedInputId').val(this.selectedInputId || '');
+            $('#selectedSurplusId').val(this.selectedSurplusId || '');
+
+            $('#selectedProductName').html(
+                '<i class="icon icon-cube"></i> <span>' + (this.selectedProductName || 'لم يتم الاختيار') + '</span>'
+            );
+
             $('#detailPrice').text(this.sellingPrice.toFixed(2));
             $('#detailCurrency').text(this.currencyLabel);
             $('#detailAvailable').text(this.availableQt);
             $('#productDetails').show();
-            
-            // تمكين زر البيع
+
             $('#processSaleBtn').prop('disabled', false);
-            
-            // تحديث السعر
+
             this.updateTotal();
-            
-            // إظهار رسالة ترحيبية
-            this.showResult('تم اختيار المنتج: ' + this.selectedProductName, 'success');
         },
-        
-        /**
-         * تعديل الكمية
-         */
-        adjustQuantity: function(delta) {
+
+        // =============================================
+        // تعديل الكمية
+        // =============================================
+        adjustQuantity: function (delta) {
             var input = $('#saleQuantity');
             var current = parseFloat(input.val()) || 0;
             var newValue = current + delta;
-            
+
             if (newValue < 0.01) newValue = 0.01;
+
             if (this.availableQt > 0 && newValue > this.availableQt) {
-                this.showResult('الكمية المطلوبة تتجاوز الكمية المتاحة (' + this.availableQt + ')', 'error');
+                this.showResult(
+                    'الكمية المطلوبة تتجاوز الكمية المتاحة (' + this.availableQt + ')',
+                    'error'
+                );
                 return;
             }
-            
+
             input.val(newValue.toFixed(2));
             this.updateTotal();
         },
-        
-        /**
-         * تحديث السعر الإجمالي
-         */
-        updateTotal: function() {
+
+        // =============================================
+        // تحديث السعر الإجمالي
+        // =============================================
+        updateTotal: function () {
             var quantity = parseFloat($('#saleQuantity').val()) || 0;
             var total = quantity * this.sellingPrice;
-            
+
             $('#totalPriceDisplay').text(total.toFixed(2));
             $('#totalCurrency').text(this.currencyLabel);
+
+            // تعطيل الزر إذا كانت الكمية غير صالحة
+            var hasSelection = !!(this.selectedInputId || this.selectedSurplusId);
+            var validQty = quantity > 0 && quantity <= this.availableQt;
+            $('#processSaleBtn').prop('disabled', !(hasSelection && validQty));
         },
-        
-        /**
-         * تنفيذ عملية البيع
-         */
-        processSale: function() {
+
+        // =============================================
+        // تنفيذ عملية البيع (مدخل أو فائض)
+        // =============================================
+        processSale: function () {
             var self = this;
-            
+
             if (this.isProcessing) return;
-            
-            var inputId = $('#selectedInputId').val();
+
             var quantity = parseFloat($('#saleQuantity').val()) || 0;
-            
-            if (!inputId) {
-                this.showResult('الرجاء اختيار منتج أولاً', 'error');
+
+            if (!this.selectedInputId && !this.selectedSurplusId) {
+                this.showResult('الرجاء اختيار منتج أو فائض أولاً', 'error');
                 return;
             }
-            
+
             if (quantity <= 0) {
                 this.showResult('الرجاء إدخال كمية صحيحة', 'error');
                 return;
             }
-            
+
             if (quantity > this.availableQt) {
-                this.showResult('الكمية المطلوبة (' + quantity + ') تتجاوز الكمية المتاحة (' + this.availableQt + ')', 'error');
+                this.showResult(
+                    'الكمية المطلوبة (' + quantity + ') تتجاوز الكمية المتاحة (' + this.availableQt + ')',
+                    'error'
+                );
                 return;
             }
-            
+
             this.isProcessing = true;
+
             var btn = $('#processSaleBtn');
             var originalText = btn.html();
-            btn.html('<i class="fa fa-spinner fa-pulse"></i> جاري التنفيذ...').prop('disabled', true);
-            
-            $.request('onProcessSale', {
-                data: {
-                    input_id: inputId,
-                    qt: quantity
-                },
-                success: function(data) {
-                    if (data.success) {
+            btn.html('<i class="icon icon-spinner icon-pulse"></i> جاري التنفيذ...').prop('disabled', true);
+
+            var isSurplus = this.mode === 'surplus';
+            var handler = isSurplus ? 'onProcessSurplusSale' : 'onProcessSale';
+            var payload = isSurplus
+                ? { surplus_id: this.selectedSurplusId, qt: quantity }
+                : { input_id: this.selectedInputId, qt: quantity };
+
+            $.request(handler, {
+                data: payload,
+                success: function (data) {
+                    if (data && data.success) {
                         var details = '';
                         if (data.data) {
-                            details = `
-                                <div class="result-details">
-                                    <span>المنتج: <strong>${data.data.product_name}</strong></span>
-                                    <span>الكمية: <strong>${data.data.qt}</strong></span>
-                                    <span>السعر: <strong>${data.data.price} ${data.data.currency_label}</strong></span>
-                                    <span>المتبقي: <strong>${data.data.remaining_qt}</strong></span>
-                                </div>
-                            `;
+                            details =
+                                '<div class="result-details">' +
+                                    '<span>العنصر: <strong>' + (data.data.product_name || data.data.label || '') + '</strong></span>' +
+                                    '<span>الكمية: <strong>' + data.data.qt + '</strong></span>' +
+                                    '<span>السعر: <strong>' + data.data.price + ' ' + data.data.currency_label + '</strong></span>' +
+                                    '<span>المتبقي: <strong>' + data.data.remaining_qt + '</strong></span>' +
+                                '</div>';
                         }
                         self.showResult('✅ ' + data.message + details, 'success');
-                        
-                        // تحديث الكميات
-                        self.refreshProducts();
+
+                        // تحديث كل شيء
+                        self.refreshAll();
                         self.loadRecentSales();
-                        
-                        // إعادة تعيين بعد نجاح البيع
-                        setTimeout(function() {
+
+                        setTimeout(function () {
                             self.resetForm();
                         }, 2000);
-                        
                     } else {
-                        self.showResult('❌ ' + (data.message || 'حدث خطأ'), 'error');
+                        self.showResult('❌ ' + ((data && data.message) || 'حدث خطأ'), 'error');
                     }
                 },
-                error: function(xhr) {
+                error: function (xhr) {
                     var message = 'حدث خطأ أثناء معالجة الطلب';
                     if (xhr.responseJSON && xhr.responseJSON.message) {
                         message = xhr.responseJSON.message;
                     }
                     self.showResult('❌ ' + message, 'error');
                 },
-                complete: function() {
+                complete: function () {
                     self.isProcessing = false;
-                    btn.html(originalText).prop('disabled', false);
+                    btn.html(originalText);
+                    // لا نعيد تمكين الزر — updateTotal سيقرر
+                    self.updateTotal();
                 }
             });
         },
-        
-        /**
-         * عرض النتيجة
-         */
-        showResult: function(message, type) {
+
+        // =============================================
+        // عرض النتيجة
+        // =============================================
+        showResult: function (message, type) {
             var result = $('#saleResult');
             result
                 .removeClass('success error')
                 .addClass(type)
                 .html(message)
                 .show();
-            
+
             if (type === 'success') {
-                setTimeout(function() {
+                setTimeout(function () {
                     result.fadeOut(400);
-                }, 3000);
+                }, 3500);
             }
         },
-        
-        /**
-         * إعادة تعيين النموذج
-         */
-        resetForm: function() {
+
+        // =============================================
+        // إعادة تعيين النموذج
+        // =============================================
+        resetForm: function () {
+            $('#saleMode').val('input');
             $('#selectedInputId').val('');
-            $('#selectedProductName').html('<i class="fa fa-cube"></i> <span>لم يتم الاختيار</span>');
+            $('#selectedSurplusId').val('');
+            $('#selectedProductName').html('<i class="icon icon-cube"></i> <span>لم يتم الاختيار</span>');
             $('#productDetails').hide();
             $('#saleQuantity').val('1');
             $('#totalPriceDisplay').text('0.00');
             $('#processSaleBtn').prop('disabled', true);
-            $('#saleResult')
-                .removeClass('success error')
-                .html('')
-                .hide();
-            $('.product-card').removeClass('active');
+            $('#saleResult').removeClass('success error').html('').hide();
+            $('.product-card, .surplus-card').removeClass('active');
+
+            this.mode = 'input';
             this.selectedInputId = null;
+            this.selectedSurplusId = null;
             this.sellingPrice = 0;
             this.availableQt = 0;
         },
-        
-        /**
-         * تحديث المنتجات
-         */
-        refreshProducts: function() {
+
+        // =============================================
+        // تحديث كل شيء (منتجات + خزانات + فوائض)
+        // =============================================
+        refreshAll: function () {
             $.request('onRefreshProducts', {
-                success: function(data) {
-                    if (data.products) {
+                success: function (data) {
+
+                    // ---- المنتجات ----
+                    if (data && data.products) {
                         var grid = $('#productsGrid');
                         if (data.products.length > 0) {
                             var html = '';
-                            $.each(data.products, function(index, product) {
-                                html += `
-                                    <div class="product-card" 
-                                         data-input-id="${product.input_id}"
-                                         data-product-name="${product.product_name}"
-                                         data-selling-price="${product.selling_price}"
-                                         data-available-qt="${product.available_qt}"
-                                         data-currency="${product.currency}"
-                                         data-currency-label="${product.currency_label}">
-                                        <div class="product-card-icon">
-                                            <i class="fa fa-tint"></i>
-                                        </div>
-                                        <div class="product-card-name">${product.product_name}</div>
-                                        <div class="product-card-price">${parseFloat(product.selling_price).toFixed(2)} ${product.currency_label}</div>
-                                        <div class="product-card-stock">
-                                            <i class="fa fa-archive"></i>
-                                            <span>المتبقي: <strong>${product.available_qt}</strong></span>
-                                        </div>
-                                        <button class="btn btn-select" onclick="quickSale.selectProduct(this)">
-                                            <i class="fa fa-plus-circle"></i> اختر
-                                        </button>
-                                    </div>
-                                `;
+                            $.each(data.products, function (i, p) {
+                                html +=
+                                    '<div class="product-card" ' +
+                                        'data-input-id="' + p.input_id + '" ' +
+                                        'data-product-name="' + p.product_name + '" ' +
+                                        'data-selling-price="' + p.selling_price + '" ' +
+                                        'data-available-qt="' + p.available_qt + '" ' +
+                                        'data-currency="' + p.currency + '" ' +
+                                        'data-currency-label="' + p.currency_label + '">' +
+                                        '<div class="product-card-icon"><i class="icon icon-tint"></i></div>' +
+                                        '<div class="product-card-name">' + p.product_name + '</div>' +
+                                        '<div class="product-card-price">' +
+                                            parseFloat(p.selling_price).toFixed(2) + ' ' + p.currency_label +
+                                        '</div>' +
+                                        '<div class="product-card-stock">' +
+                                            '<i class="icon icon-archive"></i> ' +
+                                            '<span>المتبقي: <strong>' + p.available_qt + '</strong></span>' +
+                                        '</div>' +
+                                        '<button class="btn btn-select" onclick="quickSale.selectProduct(this)">' +
+                                            '<i class="icon icon-plus-circle"></i> اختر' +
+                                        '</button>' +
+                                    '</div>';
                             });
                             grid.html(html);
                         } else {
-                            grid.html(`
-                                <div class="empty-products">
-                                    <i class="fa fa-inbox fa-3x"></i>
-                                    <p>لا توجد منتجات متاحة حالياً</p>
-                                </div>
-                            `);
+                            grid.html(
+                                '<div class="empty-products">' +
+                                    '<i class="icon icon-inbox icon-3x"></i>' +
+                                    '<p>لا توجد منتجات متاحة حالياً</p>' +
+                                '</div>'
+                            );
+                        }
+                    }
+
+                    // ---- الخزانات ----
+// ---- الخزانات ----
+if (data && data.tanks) {
+    var tanksGrid = $('.tanks-grid');
+    if (tanksGrid.length) {
+        if (data.tanks.length > 0) {
+            var tHtml = '';
+            $.each(data.tanks, function (i, t) {
+                var emptyClass = t.residual <= 0 ? ' tank-empty' : '';
+                var pct = Math.max(0, Math.min(100, t.percent));
+
+                // ✅ سطر "مبيع فوائض" — يظهر فقط إذا > 0
+                var surplusSoldHtml = (t.surplus_sold && parseFloat(t.surplus_sold) > 0)
+                    ? '<span class="surplus-sold">' +
+                        '<i class="icon icon-cash-register"></i> مبيع فوائض: ' +
+                        parseFloat(t.surplus_sold).toFixed(2) +
+                      '</span>'
+                    : '';
+
+                tHtml +=
+                    '<div class="tank-card' + emptyClass + '">' +
+                        '<div class="tank-card-head">' +
+                            '<span class="tank-name">' + t.tank_name + '</span>' +
+                            '<span class="tank-capacity">السعة: ' + t.capacity + '</span>' +
+                        '</div>' +
+                        '<div class="tank-card-body">' +
+                            '<div class="tank-residual">' + parseFloat(t.residual).toFixed(2) + '</div>' +
+                            '<div class="tank-progress">' +
+                                '<div class="tank-progress-bar" style="width:' + pct + '%"></div>' +
+                            '</div>' +
+                            '<div class="tank-details">' +
+                                '<span><i class="icon icon-arrow-down"></i> مدخلات: ' + t.inputs_qt + '</span>' +
+                                '<span><i class="icon icon-shopping-cart"></i> مستهلك: ' + t.consumed + '</span>' +
+                                '<span class="surplus-in"><i class="icon icon-plus"></i> وارد: ' + t.surplus_in + '</span>' +
+                                surplusSoldHtml +
+                                '<span class="surplus-out" title="لا يؤثر على المتبقي">' +
+                                    '<i class="icon icon-minus"></i> صادر: ' + t.surplus_out +
+                                '</span>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>';
+            });
+            tanksGrid.html(tHtml);
+        } else {
+            tanksGrid.html(
+                '<div class="empty-products">' +
+                    '<i class="icon icon-inbox icon-3x"></i>' +
+                    '<p>لا توجد خزانات</p>' +
+                '</div>'
+            );
+        }
+    }
+}
+
+                    // ---- الفوائض ----
+                    if (data && data.surplus) {
+                        var surplusGrid = $('.surplus-grid');
+                        if (surplusGrid.length) {
+                            if (data.surplus.length > 0) {
+                                var sHtml = '';
+                                $.each(data.surplus, function (i, s) {
+                                    sHtml +=
+                                        '<div class="surplus-card" ' +
+                                            'data-surplus-id="' + s.surplus_id + '" ' +
+                                            'data-available-qt="' + s.residual + '" ' +
+                                            'data-selling-price="' + s.selling_price + '" ' +
+                                            'data-currency="' + s.currency + '" ' +
+                                            'data-currency-label="' + s.currency_label + '" ' +
+                                            'data-product-name="' + s.product_name + '" ' +
+                                            'data-label="' + s.from_tank + ' → ' + s.to_tank + '" ' +
+                                            'onclick="quickSale.selectSurplus(this)">' +
+                                            '<div class="surplus-head">' +
+                                                '<span class="surplus-route">' + s.from_tank +
+                                                    ' <i class="icon icon-arrow-right"></i> ' + s.to_tank +
+                                                '</span>' +
+                                            '</div>' +
+                                            '<div class="surplus-body">' +
+                                                '<div class="surplus-product">' + s.product_name + '</div>' +
+                                                '<div class="surplus-price">' +
+                                                    parseFloat(s.selling_price).toFixed(2) + ' ' + s.currency_label +
+                                                '</div>' +
+                                                '<div class="surplus-qt">' + parseFloat(s.residual).toFixed(2) + '</div>' +
+                                                '<div class="surplus-meta">' +
+                                                    '<i class="icon icon-clock"></i> ' + s.created_at +
+                                                '</div>' +
+                                            '</div>' +
+                                            '<button class="btn btn-select" type="button" ' +
+                                                'onclick="event.stopPropagation(); quickSale.selectSurplus(this.closest(\'.surplus-card\'))">' +
+                                                '<i class="icon icon-plus-circle"></i> اختر' +
+                                            '</button>' +
+                                        '</div>';
+                                });
+                                surplusGrid.html(sHtml);
+                            } else {
+                                surplusGrid.html(
+                                    '<div class="empty-products">' +
+                                        '<i class="icon icon-inbox icon-3x"></i>' +
+                                        '<p>لا توجد فوائض متاحة حالياً</p>' +
+                                    '</div>'
+                                );
+                            }
                         }
                     }
                 }
             });
         },
-        
-        /**
-         * تحميل آخر العمليات
-         */
-        loadRecentSales: function() {
+
+        // =============================================
+        // تحديث المنتجات فقط (للتوافق مع الكود القديم)
+        // =============================================
+        refreshProducts: function () {
+            this.refreshAll();
+        },
+
+        // =============================================
+        // تحميل آخر العمليات
+        // =============================================
+        loadRecentSales: function () {
             $.request('onGetRecentSales', {
-                update: { 'quick_sale/history_list': '#historyList' }
+                data: { limit: 6 },
+                success: function (data) {
+                    if (data && data.html) {
+                        $('#historyList').html(data.html);
+                    }
+                }
             });
         },
-        
-        /**
-         * تحميل المزيد من السجل
-         */
-        loadMoreHistory: function() {
-            var currentCount = $('.history-item').length;
+
+        // =============================================
+        // تحميل المزيد من السجل
+        // =============================================
+        loadMoreHistory: function () {
+            var currentCount = $('.history-item').length || 0;
             $.request('onGetRecentSales', {
                 data: { limit: currentCount + 20 },
-                update: { 'quick_sale/history_list': '#historyList' }
+                success: function (data) {
+                    if (data && data.html) {
+                        $('#historyList').html(data.html);
+                    }
+                }
             });
         }
     };
-    
+
     // =============================================
     // ربط الأحداث
     // =============================================
-    
-    // زر البيع
-    $('#processSaleBtn').on('click', function() {
+
+    $('#processSaleBtn').on('click', function () {
         quickSale.processSale();
     });
-    
-    // زر إعادة التعيين
-    $('#resetSaleBtn').on('click', function() {
+
+    $('#resetSaleBtn').on('click', function () {
         quickSale.resetForm();
     });
-    
-    // تحديث السعر عند تغيير الكمية
-    $('#saleQuantity').on('input', function() {
+
+    $('#saleQuantity').on('input', function () {
         quickSale.updateTotal();
     });
-    
-    // تحديث المنتجات
-    $('#refreshProducts').on('click', function() {
-        quickSale.refreshProducts();
+
+    $('#refreshProducts, #refreshProducts2').on('click', function () {
+        quickSale.refreshAll();
     });
-    
-    // تحديث السجل
-    $('#refreshHistory').on('click', function() {
+
+    $('#refreshHistory').on('click', function () {
         quickSale.loadRecentSales();
     });
-    
+
+    // =============================================
     // اختصارات لوحة المفاتيح
-    $(document).on('keydown', function(e) {
-        // Enter = بيع
+    // =============================================
+    $(document).on('keydown', function (e) {
+        var tag = (e.target && e.target.tagName) || '';
+
+        // Enter = بيع (فقط إذا لم يكن المستخدم في حقل نصي)
         if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey) {
-            var active = document.activeElement;
-            if (active && (active.id === 'saleQuantity' || active.tagName === 'BODY')) {
-                e.preventDefault();
-                $('#processSaleBtn').click();
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+                return;
             }
+            e.preventDefault();
+            $('#processSaleBtn').click();
         }
+
         // Escape = إعادة تعيين
         if (e.key === 'Escape') {
             quickSale.resetForm();
         }
     });
-    
+
     // =============================================
     // تحميل البيانات الأولية
     // =============================================
     quickSale.loadRecentSales();
-    
+
     console.log('✅ نظام البيع السريع - الكازية جاهز');
 });
