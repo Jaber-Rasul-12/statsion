@@ -71,40 +71,40 @@ class Payment extends \Faker\Provider\Payment
     ];
 
     /**
-     * List of finance companies sorted in alphabetical order.
+     * List of hr companies sorted in alphabetical order.
      *
      * @see https://en.wikipedia.org/wiki/List_of_banks_in_Nepal
      *
      * @var string[]
      */
-    protected static $financeCompanies = [
-        'Best Finance Company',
-        'Capital Merchant Banking & Finance',
-        'Central Finance',
-        'Goodwill Finance Company',
-        'Guheshwori Merchant Banking & Finance',
-        'Gurkhas Finance',
-        'ICFC Finance',
-        'Janaki Finance Company',
-        'Manjushree Finance',
-        'Multipurpose Finance Company',
-        'Nepal Finance',
+    protected static $hrCompanies = [
+        'Best Hr Company',
+        'Capital Merchant Banking & Hr',
+        'Central Hr',
+        'Goodwill Hr Company',
+        'Guheshwori Merchant Banking & Hr',
+        'Gurkhas Hr',
+        'ICFC Hr',
+        'Janaki Hr Company',
+        'Manjushree Hr',
+        'Multipurpose Hr Company',
+        'Nepal Hr',
         'Nepal Share Markets',
-        'Pokhara Finance',
-        'Progressive Finance',
-        'Reliance Finance',
-        'Samriddhi Finance Company',
-        'Shree Investment Finance Company',
+        'Pokhara Hr',
+        'Progressive Hr',
+        'Reliance Hr',
+        'Samriddhi Hr Company',
+        'Shree Investment Hr Company',
     ];
 
     /**
-     * List of microfinance companies sorted in alphabetical order.
+     * List of microhr companies sorted in alphabetical order.
      *
      * @see https://en.wikipedia.org/wiki/List_of_banks_in_Nepal
      *
      * @var string[]
      */
-    protected static $microFinances = [
+    protected static $microHrs = [
         'Aatmanirbhar',
         'Adarsha',
         'Adhikhola',
@@ -119,8 +119,8 @@ class Payment extends \Faker\Provider\Payment
         'Deprosc',
         'Deurali',
         'Dhaulagiri',
-        'First Microfinance',
-        'Forward Microfinance',
+        'First Microhr',
+        'Forward Microhr',
         'Ganapati',
         'Ghodighoda',
         'Global IME',
@@ -138,11 +138,11 @@ class Payment extends \Faker\Provider\Payment
         'Mahuli',
         'Manakamana Smart',
         'Manushi',
-        'Meromicrofinance',
+        'Meromicrohr',
         'Mirmire',
         'Mithila',
         'NADEP',
-        'National Microfinance',
+        'National Microhr',
         'Naya Sarathi',
         'Nepal Sewa',
         'Nerude',
@@ -271,21 +271,21 @@ class Payment extends \Faker\Provider\Payment
     }
 
     /**
-     * @example 'Gurkhas Finance'
+     * @example 'Gurkhas Hr'
      */
-    public function financeCompany(): string
+    public function hrCompany(): string
     {
-        return static::randomElement(static::$financeCompanies);
+        return static::randomElement(static::$hrCompanies);
     }
 
     /**
      * @example 'Adarsha Laghubitta Bittiya Sanstha'
      */
-    public function microFinance(): string
+    public function microHr(): string
     {
         $suffix = ' Laghubitta Bittiya Sanstha';
 
-        return static::randomElement(static::$microFinances) . $suffix;
+        return static::randomElement(static::$microHrs) . $suffix;
     }
 
     /**

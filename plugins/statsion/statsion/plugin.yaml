@@ -7,6 +7,9 @@ permissions:
     menu:
         tab: 'statsion.statsion::lang.plugin.statsion'
         label: 'statsion.statsion::lang.plugin.menu'
+    dashboard:
+        tab: 'statsion.statsion::lang.plugin.statsion'
+        label: 'statsion.statsion::lang.plugin.dashboard'
     products:
         tab: 'statsion.statsion::lang.plugin.statsion'
         label: 'statsion.statsion::lang.plugin.products'
@@ -42,6 +45,12 @@ navigation:
         permissions:
             - menu
         sideMenu:
+            dashboard:
+                label: 'statsion.statsion::lang.plugin.dashboard'
+                url: statsion/statsion/dashboard
+                icon: icon-gauge
+                permissions:
+                    - dashboard
             tanks:
                 label: 'statsion.statsion::lang.plugin.tanks'
                 url: statsion/statsion/tanks

@@ -9,7 +9,6 @@
 # Install Tailwind UI
 
 ```bash  
-cd plugins/ ; mkdir -p winter ; cd winter ; git clone git@dev.acornassociated.org:justice-project/tailwindui.git ; cd ../../; 
 
 ```
 ## Screenshots

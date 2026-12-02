@@ -36,7 +36,7 @@ class Payment extends \Faker\Provider\Payment
         '215' => 'mBank Hipoteczny Spółka Akcyjna',
         '216' => 'Toyota Bank Polska Spółka Akcyjna',
         '219' => 'DNB Bank Polska Spółka Akcyjna',
-        '224' => 'Banque PSA Finance Spółka Akcyjna Oddział w Polsce',
+        '224' => 'Banque PSA Hr Spółka Akcyjna Oddział w Polsce',
         '225' => 'Svenska Handelsbanken AB Spółka Akcyjna Oddział w Polsce',
         '235' => 'BNP Paribas S.A. Oddział w Polsce ',
         '236' => 'Danske Bank A/S Spółka Akcyjna Oddział w Polsce',

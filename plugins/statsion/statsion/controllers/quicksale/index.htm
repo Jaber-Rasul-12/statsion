@@ -10,17 +10,23 @@
 <div class="quick-sale-wrapper">
 
     <!-- ============================================================ -->
-    <!--  الخزانات                                                     -->
+    <!--  الخزانات (قابلة للطي + زر تحديث مستقل)                       -->
     <!-- ============================================================ -->
-    <div class="tanks-section">
+    <div class="tanks-section collapsed" id="tanksSection">
         <div class="section-head">
             <h3><i class="icon icon-database"></i> الكميات المتبقية في الخزانات</h3>
-            <button class="icon icon-refresh" id="refreshProducts">
-                <i class="icon icon-sync-alt"></i>
-            </button>
+            <div class="section-actions">
+                <button class="btn btn-toggle-tanks" type="button" id="toggleTanksBtn">
+                    <i class="icon icon-chevron-down"></i>
+                    <span>إظهار</span>
+                </button>
+                <button class="btn btn-refresh-tanks" type="button" id="refreshTanksBtn" title="تحديث الخزانات">
+                    <i class="icon icon-sync-alt"></i>
+                </button>
+            </div>
         </div>
 
-        <div class="tanks-grid">
+        <div class="tanks-grid" id="tanksGrid" style="display:none;">
             <?php if (!empty($tanks)): ?>
                 <?php foreach ($tanks as $tank): ?>
                     <div class="tank-card <?= $tank['residual'] <= 0 ? 'tank-empty' : '' ?>">
@@ -33,7 +39,7 @@
                             <div class="tank-progress">
                                 <div class="tank-progress-bar" style="width: <?= max(0, min(100, $tank['percent'])) ?>%"></div>
                             </div>
-                             <div class="tank-details">
+                            <div class="tank-details">
                                 <span><i class="icon icon-arrow-down"></i> مدخلات: <?= number_format($tank['inputs_qt']) ?></span>
                                 <span><i class="icon icon-shopping-cart"></i> مستهلك: <?= number_format($tank['consumed']) ?></span>
                                 <span class="surplus-in"><i class="icon icon-plus"></i> وارد: <?= number_format($tank['surplus_in']) ?></span>
@@ -191,7 +197,6 @@
                         </div>
                     </div>
 
-                    <!-- حقول مخفية -->
                     <input type="hidden" id="selectedInputId" value="" />
                     <input type="hidden" id="selectedSurplusId" value="" />
                     <input type="hidden" id="saleMode" value="input" />
@@ -253,11 +258,11 @@
 <style>
 .quick-sale-wrapper { padding: 16px; }
 
-
 .tank-details .surplus-sold {
     background: #fff4e6;
     color: #c2410c;
 }
+
 /* ===== الأقسام ===== */
 .tanks-section, .surplus-section {
     margin: 0 0 20px;
@@ -273,6 +278,46 @@
     margin-bottom: 14px;
 }
 .section-head h3 { margin: 0; font-size: 16px; color: #2c3e50; }
+
+/* أزرار رأس قسم الخزانات */
+.section-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.btn-toggle-tanks {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: #eef2f7;
+    color: #2c3e50;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background .2s;
+}
+.btn-toggle-tanks:hover { background: #dde5ee; }
+.btn-toggle-tanks i { transition: transform .2s; }
+
+.btn-refresh-tanks {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: #eef2f7;
+    color: #2c3e50;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .2s;
+}
+.btn-refresh-tanks:hover { background: #dde5ee; }
+.btn-refresh-tanks.spinning i { animation: spin 1s linear infinite; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
 /* ===== شبكات ===== */
 .tanks-grid, .surplus-grid {

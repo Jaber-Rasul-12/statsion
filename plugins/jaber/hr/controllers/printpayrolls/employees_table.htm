@@ -1,0 +1,41 @@
+{% if employees|length %}
+<div class="table-responsive">
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr class="bg-primary">
+                <th>#</th>
+                <th>الكود</th>
+                <th>اسم الموظف</th>
+                <th>الراتب الأساسي</th>
+                <th>المكافآت</th>
+                <th>الخصومات</th>
+                <th>صافي الراتب</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for emp in employees %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ emp.code }}</td>
+                <td>{{ emp.name }}</td>
+                <td>{{ emp.basic_salary }}</td>
+                <td class="text-success">{{ emp.total_reward }}</td>
+                <td class="text-danger">{{ emp.total_deduction }}</td>
+                <td><strong>{{ emp.net_salary }}</strong></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr class="bg-info">
+                <th colspan="3">المجموع الكلي</th>
+                <th>{{ totals.basic_salary }}</th>
+                <th class="text-success">{{ totals.total_reward }}</th>
+                <th class="text-danger">{{ totals.total_deduction }}</th>
+                <th><strong>{{ totals.net_salary }}</strong></th>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+{% else %}
+<div class="alert alert-info">لا يوجد موظفون مطابقون للبحث</div>
+{% endif %}

@@ -1,6 +1,9 @@
 /**
  * نظام البيع السريع - الكازية
  * يدعم البيع من المدخلات (Input) والفوائض (Surplu)
+ *
+ * ملاحظة: الخزانات لا تتحدث تلقائيًا بعد البيع.
+ * يتم تحديثها يدويًا عبر زر التحديث في رأس قسم الخزانات.
  */
 
 $(document).ready(function () {
@@ -12,8 +15,7 @@ $(document).ready(function () {
     // =============================================
     window.quickSale = {
 
-        // حالة الاختيار
-        mode: 'input',            // 'input' | 'surplus'
+        mode: 'input',
         selectedInputId: null,
         selectedSurplusId: null,
         selectedProductName: null,
@@ -125,14 +127,13 @@ $(document).ready(function () {
             $('#totalPriceDisplay').text(total.toFixed(2));
             $('#totalCurrency').text(this.currencyLabel);
 
-            // تعطيل الزر إذا كانت الكمية غير صالحة
             var hasSelection = !!(this.selectedInputId || this.selectedSurplusId);
             var validQty = quantity > 0 && quantity <= this.availableQt;
             $('#processSaleBtn').prop('disabled', !(hasSelection && validQty));
         },
 
         // =============================================
-        // تنفيذ عملية البيع (مدخل أو فائض)
+        // تنفيذ عملية البيع
         // =============================================
         processSale: function () {
             var self = this;
@@ -187,8 +188,9 @@ $(document).ready(function () {
                         }
                         self.showResult('✅ ' + data.message + details, 'success');
 
-                        // تحديث كل شيء
-                        self.refreshAll();
+                        // تحديث المنتجات + الفوائض + السجل فقط
+                        // (الخزانات لا تتحدث تلقائيًا — زر التحديث اليدوي)
+                        self.refreshProductsAndSurplus();
                         self.loadRecentSales();
 
                         setTimeout(function () {
@@ -208,7 +210,6 @@ $(document).ready(function () {
                 complete: function () {
                     self.isProcessing = false;
                     btn.html(originalText);
-                    // لا نعيد تمكين الزر — updateTotal سيقرر
                     self.updateTotal();
                 }
             });
@@ -255,9 +256,110 @@ $(document).ready(function () {
         },
 
         // =============================================
-        // تحديث كل شيء (منتجات + خزانات + فوائض)
+        // طي / فتح قسم الخزانات
         // =============================================
-        refreshAll: function () {
+        toggleTanks: function () {
+            var section = $('#tanksSection');
+            var grid    = $('#tanksGrid');
+            var btn     = $('#toggleTanksBtn');
+            var icon    = btn.find('i');
+            var label   = btn.find('span');
+
+            if (section.hasClass('collapsed')) {
+                section.removeClass('collapsed');
+                grid.slideDown(200);
+                icon.removeClass('icon-chevron-down').addClass('icon-chevron-up');
+                label.text('إخفاء');
+            } else {
+                section.addClass('collapsed');
+                grid.slideUp(200);
+                icon.removeClass('icon-chevron-up').addClass('icon-chevron-down');
+                label.text('إظهار');
+            }
+        },
+
+        // =============================================
+        // تحديث الخزانات يدويًا فقط
+        // =============================================
+        refreshTanksOnly: function () {
+            var self = this;
+            var btn = $('#refreshTanksBtn');
+
+            if (btn.hasClass('spinning')) return;
+            btn.addClass('spinning');
+
+            $.request('onRefreshTanksOnly', {
+                success: function (data) {
+                    if (data && data.tanks) {
+                        self.renderTanks(data.tanks);
+                    }
+                },
+                complete: function () {
+                    btn.removeClass('spinning');
+                }
+            });
+        },
+
+        // =============================================
+        // رسم بطاقات الخزانات
+        // =============================================
+        renderTanks: function (tanks) {
+            var grid = $('#tanksGrid');
+            if (!grid.length) return;
+
+            if (!tanks || tanks.length === 0) {
+                grid.html(
+                    '<div class="empty-products">' +
+                        '<i class="icon icon-inbox icon-3x"></i>' +
+                        '<p>لا توجد خزانات</p>' +
+                    '</div>'
+                );
+                return;
+            }
+
+            var html = '';
+            $.each(tanks, function (i, t) {
+                var emptyClass = t.residual <= 0 ? ' tank-empty' : '';
+                var pct = Math.max(0, Math.min(100, t.percent));
+
+                var surplusSoldHtml = (t.surplus_sold && parseFloat(t.surplus_sold) > 0)
+                    ? '<span class="surplus-sold">' +
+                        '<i class="icon icon-cash-register"></i> مبيع فوائض: ' +
+                        parseFloat(t.surplus_sold).toFixed(2) +
+                      '</span>'
+                    : '';
+
+                html +=
+                    '<div class="tank-card' + emptyClass + '">' +
+                        '<div class="tank-card-head">' +
+                            '<span class="tank-name">' + t.tank_name + '</span>' +
+                            '<span class="tank-capacity">السعة: ' + t.capacity + '</span>' +
+                        '</div>' +
+                        '<div class="tank-card-body">' +
+                            '<div class="tank-residual">' + parseFloat(t.residual).toFixed(2) + '</div>' +
+                            '<div class="tank-progress">' +
+                                '<div class="tank-progress-bar" style="width:' + pct + '%"></div>' +
+                            '</div>' +
+                            '<div class="tank-details">' +
+                                '<span><i class="icon icon-arrow-down"></i> مدخلات: ' + t.inputs_qt + '</span>' +
+                                '<span><i class="icon icon-shopping-cart"></i> مستهلك: ' + t.consumed + '</span>' +
+                                '<span class="surplus-in"><i class="icon icon-plus"></i> وارد: ' + t.surplus_in + '</span>' +
+                                surplusSoldHtml +
+                                '<span class="surplus-out" title="لا يؤثر على المتبقي">' +
+                                    '<i class="icon icon-minus"></i> صادر: ' + t.surplus_out +
+                                '</span>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>';
+            });
+
+            grid.html(html);
+        },
+
+        // =============================================
+        // تحديث المنتجات والفوائض فقط (بعد البيع)
+        // =============================================
+        refreshProductsAndSurplus: function () {
             $.request('onRefreshProducts', {
                 success: function (data) {
 
@@ -299,60 +401,6 @@ $(document).ready(function () {
                             );
                         }
                     }
-
-                    // ---- الخزانات ----
-// ---- الخزانات ----
-if (data && data.tanks) {
-    var tanksGrid = $('.tanks-grid');
-    if (tanksGrid.length) {
-        if (data.tanks.length > 0) {
-            var tHtml = '';
-            $.each(data.tanks, function (i, t) {
-                var emptyClass = t.residual <= 0 ? ' tank-empty' : '';
-                var pct = Math.max(0, Math.min(100, t.percent));
-
-                // ✅ سطر "مبيع فوائض" — يظهر فقط إذا > 0
-                var surplusSoldHtml = (t.surplus_sold && parseFloat(t.surplus_sold) > 0)
-                    ? '<span class="surplus-sold">' +
-                        '<i class="icon icon-cash-register"></i> مبيع فوائض: ' +
-                        parseFloat(t.surplus_sold).toFixed(2) +
-                      '</span>'
-                    : '';
-
-                tHtml +=
-                    '<div class="tank-card' + emptyClass + '">' +
-                        '<div class="tank-card-head">' +
-                            '<span class="tank-name">' + t.tank_name + '</span>' +
-                            '<span class="tank-capacity">السعة: ' + t.capacity + '</span>' +
-                        '</div>' +
-                        '<div class="tank-card-body">' +
-                            '<div class="tank-residual">' + parseFloat(t.residual).toFixed(2) + '</div>' +
-                            '<div class="tank-progress">' +
-                                '<div class="tank-progress-bar" style="width:' + pct + '%"></div>' +
-                            '</div>' +
-                            '<div class="tank-details">' +
-                                '<span><i class="icon icon-arrow-down"></i> مدخلات: ' + t.inputs_qt + '</span>' +
-                                '<span><i class="icon icon-shopping-cart"></i> مستهلك: ' + t.consumed + '</span>' +
-                                '<span class="surplus-in"><i class="icon icon-plus"></i> وارد: ' + t.surplus_in + '</span>' +
-                                surplusSoldHtml +
-                                '<span class="surplus-out" title="لا يؤثر على المتبقي">' +
-                                    '<i class="icon icon-minus"></i> صادر: ' + t.surplus_out +
-                                '</span>' +
-                            '</div>' +
-                        '</div>' +
-                    '</div>';
-            });
-            tanksGrid.html(tHtml);
-        } else {
-            tanksGrid.html(
-                '<div class="empty-products">' +
-                    '<i class="icon icon-inbox icon-3x"></i>' +
-                    '<p>لا توجد خزانات</p>' +
-                '</div>'
-            );
-        }
-    }
-}
 
                     // ---- الفوائض ----
                     if (data && data.surplus) {
@@ -408,10 +456,10 @@ if (data && data.tanks) {
         },
 
         // =============================================
-        // تحديث المنتجات فقط (للتوافق مع الكود القديم)
+        // توافق قديم: refreshProducts → refreshProductsAndSurplus
         // =============================================
         refreshProducts: function () {
-            this.refreshAll();
+            this.refreshProductsAndSurplus();
         },
 
         // =============================================
@@ -460,8 +508,19 @@ if (data && data.tanks) {
         quickSale.updateTotal();
     });
 
-    $('#refreshProducts, #refreshProducts2').on('click', function () {
-        quickSale.refreshAll();
+    // زر تحديث المنتجات (داخل لوحة البيع)
+    $('#refreshProducts2').on('click', function () {
+        quickSale.refreshProductsAndSurplus();
+    });
+
+    // زر طي/فتح الخزانات
+    $('#toggleTanksBtn').on('click', function () {
+        quickSale.toggleTanks();
+    });
+
+    // زر تحديث الخزانات يدويًا
+    $('#refreshTanksBtn').on('click', function () {
+        quickSale.refreshTanksOnly();
     });
 
     $('#refreshHistory').on('click', function () {
@@ -474,7 +533,6 @@ if (data && data.tanks) {
     $(document).on('keydown', function (e) {
         var tag = (e.target && e.target.tagName) || '';
 
-        // Enter = بيع (فقط إذا لم يكن المستخدم في حقل نصي)
         if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey) {
             if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
                 return;
@@ -483,7 +541,6 @@ if (data && data.tanks) {
             $('#processSaleBtn').click();
         }
 
-        // Escape = إعادة تعيين
         if (e.key === 'Escape') {
             quickSale.resetForm();
         }

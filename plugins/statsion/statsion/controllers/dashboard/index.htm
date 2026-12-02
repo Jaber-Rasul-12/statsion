@@ -1,0 +1,261 @@
+<?php
+/**
+ * @var array $stats
+ * @var array $tanks
+ * @var array $surplus
+ * @var array $recentPoints
+ * @var array $topProducts
+ * @var array $salesChart
+ * @var array $profitChart
+ */
+?>
+
+<div class="dash-app">
+
+    <!-- ============ Header ============ -->
+    <header class="dash-header">
+        <div class="dash-header-left">
+            <div class="dash-header-icon"><i class="icon icon-gauge-high"></i></div>
+            <div>
+                <h1>لوحة الإدارة</h1>
+                <p>نظرة شاملة على أداء الكازية</p>
+            </div>
+        </div>
+        <div class="dash-header-actions">
+            <button class="dash-btn dash-btn-ghost" id="refreshDashboard">
+                <i class="icon icon-sync-alt"></i><span>تحديث</span>
+            </button>
+            <a href="<?= Backend::url('statsion/statsion/quicksale') ?>" class="dash-btn dash-btn-primary">
+                <i class="icon icon-bolt"></i><span>بيع سريع</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ============ KPIs الصف الأول ============ -->
+    <section class="dash-kpis">
+        <div class="dash-kpi">
+            <div class="dash-kpi-top">
+                <span class="dash-kpi-label">مبيعات اليوم</span>
+                <span class="dash-kpi-icon dash-blue"><i class="icon icon-coins"></i></span>
+            </div>
+            <div class="dash-kpi-value" id="todaySales"><?= number_format($stats['today_sales'], 2) ?></div>
+            <div class="dash-kpi-hint"><i class="icon icon-receipt"></i> <?= $stats['today_count'] ?> عملية</div>
+        </div>
+
+        <div class="dash-kpi">
+            <div class="dash-kpi-top">
+                <span class="dash-kpi-label">ربح اليوم</span>
+                <span class="dash-kpi-icon dash-emerald"><i class="icon icon-arrow-trend-up"></i></span>
+            </div>
+            <div class="dash-kpi-value dash-text-emerald" id="todayProfit"><?= number_format($stats['today_profit'], 2) ?></div>
+            <div class="dash-kpi-hint">صافي ربح اليوم</div>
+        </div>
+
+        <div class="dash-kpi">
+            <div class="dash-kpi-top">
+                <span class="dash-kpi-label">مبيعات الشهر</span>
+                <span class="dash-kpi-icon dash-violet"><i class="icon icon-calendar"></i></span>
+            </div>
+            <div class="dash-kpi-value" id="monthSales"><?= number_format($stats['month_sales'], 2) ?></div>
+            <div class="dash-kpi-hint"><i class="icon icon-receipt"></i> <?= $stats['month_count'] ?> عملية</div>
+        </div>
+
+        <div class="dash-kpi">
+            <div class="dash-kpi-top">
+                <span class="dash-kpi-label">ربح الشهر</span>
+                <span class="dash-kpi-icon dash-green"><i class="icon icon-sack-dollar"></i></span>
+            </div>
+            <div class="dash-kpi-value dash-text-emerald" id="monthProfit"><?= number_format($stats['month_profit'], 2) ?></div>
+            <div class="dash-kpi-hint">صافي ربح الشهر</div>
+        </div>
+    </section>
+
+    <!-- ============ KPIs الصف الثاني ============ -->
+    <section class="dash-kpis dash-kpis-secondary">
+        <div class="dash-kpi-mini">
+            <div class="dash-kpi-mini-icon dash-amber"><i class="icon icon-cubes"></i></div>
+            <div>
+                <div class="dash-kpi-mini-label">المنتجات</div>
+                <div class="dash-kpi-mini-value"><?= $stats['total_products'] ?></div>
+            </div>
+        </div>
+
+        <div class="dash-kpi-mini">
+            <div class="dash-kpi-mini-icon dash-cyan"><i class="icon icon-database"></i></div>
+            <div>
+                <div class="dash-kpi-mini-label">الخزانات</div>
+                <div class="dash-kpi-mini-value"><?= $stats['total_tanks'] ?></div>
+            </div>
+        </div>
+
+        <div class="dash-kpi-mini">
+            <div class="dash-kpi-mini-icon dash-rose"><i class="icon icon-exchange-alt"></i></div>
+            <div>
+                <div class="dash-kpi-mini-label">الفوائض النشطة</div>
+                <div class="dash-kpi-mini-value"><?= $stats['total_surplus'] ?></div>
+            </div>
+        </div>
+
+        <div class="dash-kpi-mini">
+            <div class="dash-kpi-mini-icon dash-indigo"><i class="icon icon-chart-line"></i></div>
+            <div>
+                <div class="dash-kpi-mini-label">إجمالي العمليات</div>
+                <div class="dash-kpi-mini-value"><?= $stats['total_count'] ?></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ Grid: Chart + Tanks ============ -->
+    <section class="dash-grid">
+        <!-- Chart -->
+        <div class="dash-card dash-card-chart">
+            <div class="dash-card-head">
+                <h3><i class="icon icon-chart-bar"></i> مبيعات وأرباح آخر 7 أيام</h3>
+                <div class="dash-legend">
+                    <span><span class="dot dot-blue"></span> مبيعات</span>
+                    <span><span class="dot dot-green"></span> أرباح</span>
+                </div>
+            </div>
+            <div class="dash-card-body">
+                <canvas id="mainChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Tanks -->
+        <div class="dash-card">
+            <div class="dash-card-head">
+                <h3><i class="icon icon-database"></i> الخزانات</h3>
+            </div>
+            <div class="dash-card-body">
+                <div class="dash-tanks" id="dashTanks">
+                    <?php if (!empty($tanks)): ?>
+                        <?php foreach ($tanks as $tank): ?>
+                            <div class="dash-tank <?= $tank['residual'] <= 0 ? 'empty' : '' ?>">
+                                <div class="dash-tank-head">
+                                    <span class="dash-tank-name"><?= e($tank['tank_name']) ?></span>
+                                    <span class="dash-tank-cap"><?= number_format($tank['capacity']) ?></span>
+                                </div>
+                                <div class="dash-tank-value"><?= number_format($tank['residual'], 1) ?></div>
+                                <div class="dash-tank-bar">
+                                    <div class="dash-tank-fill" style="width: <?= max(0, min(100, $tank['percent'])) ?>%"></div>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <div class="dash-empty">لا توجد خزانات</div>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ Grid: Surplus + Top Products ============ -->
+    <section class="dash-grid">
+        <!-- Surplus -->
+        <div class="dash-card">
+            <div class="dash-card-head">
+                <h3><i class="icon icon-exchange-alt"></i> الفوائض المتاحة</h3>
+                <span class="dash-pill"><?= count($surplus) ?> فائض</span>
+            </div>
+            <div class="dash-card-body">
+                <div class="dash-surplus-list" id="dashSurplus">
+                    <?php if (!empty($surplus)): ?>
+                        <?php foreach ($surplus as $s): ?>
+                            <div class="dash-surplus-item">
+                                <div class="dash-surplus-info">
+                                    <div class="dash-surplus-route">
+                                        <?= e($s['from_tank']) ?> <i class="icon icon-arrow-left"></i> <?= e($s['to_tank']) ?>
+                                    </div>
+                                    <div class="dash-surplus-product"><?= e($s['product_name']) ?></div>
+                                </div>
+                                <div class="dash-surplus-qty">
+                                    <div class="dash-surplus-value"><?= number_format($s['residual'], 1) ?></div>
+                                    <div class="dash-surplus-price"><?= number_format($s['selling_price'], 0) ?></div>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <div class="dash-empty">لا توجد فوائض متاحة</div>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Products -->
+        <div class="dash-card">
+            <div class="dash-card-head">
+                <h3><i class="icon icon-trophy"></i> أفضل المنتجات</h3>
+            </div>
+            <div class="dash-card-body">
+                <div class="dash-top-products">
+                    <?php if (!empty($topProducts)): ?>
+                        <?php foreach ($topProducts as $i => $p): ?>
+                            <div class="dash-top-item">
+                                <div class="dash-top-rank"><?= $i + 1 ?></div>
+                                <div class="dash-top-info">
+                                    <div class="dash-top-name"><?= e($p['name']) ?></div>
+                                    <div class="dash-top-meta"><?= $p['count'] ?> عملية · <?= number_format($p['qty']) ?> كمية</div>
+                                </div>
+                                <div class="dash-top-value"><?= number_format($p['total'], 0) ?></div>
+                            </div>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <div class="dash-empty">لا توجد بيانات</div>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ Recent Points ============ -->
+    <section class="dash-card">
+        <div class="dash-card-head">
+            <h3><i class="icon icon-clock-rotate-left"></i> آخر العمليات</h3>
+            <a href="<?= Backend::url('statsion/statsion/reports') ?>" class="dash-link">
+                عرض الكل <i class="icon icon-arrow-left"></i>
+            </a>
+        </div>
+        <div class="dash-recent-table">
+            <table class="dash-table">
+                <thead>
+                    <tr>
+                        <th>النوع</th>
+                        <th>العنصر</th>
+                        <th>الكمية</th>
+                        <th>السعر</th>
+                        <th>التاريخ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if (!empty($recentPoints)): ?>
+                        <?php foreach ($recentPoints as $p): ?>
+                            <tr>
+                                <td>
+                                    <span class="dash-badge dash-badge-<?= $p['type'] ?>">
+                                        <?= e($p['type_label']) ?>
+                                    </span>
+                                </td>
+                                <td><?= e($p['label']) ?></td>
+                                <td><?= $p['qt'] ?></td>
+                                <td><?= number_format($p['price'], 2) ?></td>
+                                <td><?= $p['created_at']->format('d/m H:i') ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <tr><td colspan="5" class="dash-empty-cell">لا توجد عمليات</td></tr>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    // بيانات الرسم البياني (من PHP)
+    window.dashChartData = {
+        labels: <?= json_encode($salesChart['labels']) ?>,
+        sales:  <?= json_encode($salesChart['values']) ?>,
+        profit: <?= json_encode($profitChart['values']) ?>
+    };
+</script>

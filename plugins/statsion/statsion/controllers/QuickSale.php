@@ -52,7 +52,6 @@ class QuickSale extends Controller
 
         foreach ($products as $product) {
             foreach ($product->inputs as $input) {
-                // تجاهل المدخلات غير المفعّلة
                 if (!$input->status) {
                     continue;
                 }
@@ -103,63 +102,53 @@ class QuickSale extends Controller
 
     // ================================================================
     //  متبقي كل خزان
-    //  = مدخلات الخزان + فوائض واردة − فوائض صادرة − مستهلك من مدخلات الخزان
-    //  (البيع من فائض لا يُحسب هنا لأنه أصلاً لم يُدخل كمدخل)
     // ================================================================
     protected function getTanksWithResidual()
-{
-    $tanks = Tank::all();
-    $result = [];
+    {
+        $tanks = Tank::all();
+        $result = [];
 
-    foreach ($tanks as $tank) {
-        // 1) مجموع كميات المدخلات في هذا الخزان
-        $inputsQt = Input::where('tank_id', $tank->id)->sum('qt') ?? 0;
+        foreach ($tanks as $tank) {
+            $inputsQt = Input::where('tank_id', $tank->id)->sum('qt') ?? 0;
 
-        // 2) المستهلك من مدخلات هذا الخزان (نقاط مرتبطة بـ input_id)
-        $consumedQt = Point::whereNotNull('input_id')
-            ->whereHas('input', function ($q) use ($tank) {
-                $q->where('tank_id', $tank->id);
-            })->sum('qt') ?? 0;
+            $consumedQt = Point::whereNotNull('input_id')
+                ->whereHas('input', function ($q) use ($tank) {
+                    $q->where('tank_id', $tank->id);
+                })->sum('qt') ?? 0;
 
-        // 3) الفوائض الواردة إلى هذا الخزان (تزيد)
-        $surplusIn = Surplu::where('tank_to_id', $tank->id)->sum('qt') ?? 0;
+            $surplusIn = Surplu::where('tank_to_id', $tank->id)->sum('qt') ?? 0;
 
-        // 4) ✅ المبيع من الفوائض الواردة إلى هذا الخزان (ينقص)
-        //    أي: نقاط مرتبطة بفائض، حيث الفائض وارد إلى هذا الخزان
-        $surplusSold = Point::whereNotNull('surplus_id')
-            ->whereHas('surplu', function ($q) use ($tank) {
-                $q->where('tank_to_id', $tank->id);
-            })->sum('qt') ?? 0;
+            $surplusSold = Point::whereNotNull('surplus_id')
+                ->whereHas('surplu', function ($q) use ($tank) {
+                    $q->where('tank_to_id', $tank->id);
+                })->sum('qt') ?? 0;
 
-        // 5) الفوائض الصادرة من هذا الخزان (للعرض فقط — لا تؤثر على المتبقي)
-        $surplusOut = Surplu::where('tank_from_id', $tank->id)->sum('qt') ?? 0;
+            $surplusOut = Surplu::where('tank_from_id', $tank->id)->sum('qt') ?? 0;
 
-        // ✅ المعادلة الجديدة:
-        //    متبقي = مدخلات − مستهلك + فوائض واردة − مبيع من الفوائض الواردة
-        $residual = $inputsQt - $consumedQt + $surplusIn - $surplusSold;
+            $residual = $inputsQt - $consumedQt + $surplusIn - $surplusSold;
 
-        if ($residual < 0) {
-            $residual = 0;
+            if ($residual < 0) {
+                $residual = 0;
+            }
+
+            $result[] = [
+                'tank_id'      => $tank->id,
+                'tank_name'    => $tank->name,
+                'capacity'     => $tank->capacity,
+                'inputs_qt'    => $inputsQt,
+                'consumed'     => $consumedQt,
+                'surplus_in'   => $surplusIn,
+                'surplus_sold' => $surplusSold,
+                'surplus_out'  => $surplusOut,
+                'residual'     => $residual,
+                'percent'      => $tank->capacity > 0
+                    ? round(($residual / $tank->capacity) * 100, 1)
+                    : 0,
+            ];
         }
 
-        $result[] = [
-            'tank_id'      => $tank->id,
-            'tank_name'    => $tank->name,
-            'capacity'     => $tank->capacity,
-            'inputs_qt'    => $inputsQt,
-            'consumed'     => $consumedQt,
-            'surplus_in'   => $surplusIn,
-            'surplus_sold' => $surplusSold,   // ✅ جديد للعرض
-            'surplus_out'  => $surplusOut,
-            'residual'     => $residual,
-            'percent'      => $tank->capacity > 0
-                ? round(($residual / $tank->capacity) * 100, 1)
-                : 0,
-        ];
+        return $result;
     }
-
-    return $result;
-}
 
     // ================================================================
     //  الفوائض المتاحة (status = 1 وبها كمية متبقية)
@@ -340,7 +329,7 @@ class QuickSale extends Controller
     }
 
     // ================================================================
-    //  بيع من فائض (السعر والعملة والمنتج من Surplu)
+    //  بيع من فائض
     // ================================================================
     public function onProcessSurplusSale()
     {
@@ -427,14 +416,24 @@ class QuickSale extends Controller
     }
 
     // ================================================================
-    //  تحديث الكميات والفوائض (AJAX)
+    //  تحديث المنتجات والفوائض (بدون الخزانات)
+    //  يُستخدم بعد كل عملية بيع
     // ================================================================
     public function onRefreshProducts()
     {
         return [
             'products' => $this->buildAvailableProducts(),
-            'tanks'    => $this->getTanksWithResidual(),
             'surplus'  => $this->getSurplusWithResidual(),
+        ];
+    }
+
+    // ================================================================
+    //  تحديث الخزانات فقط (AJAX) — يُستدعى بزر التحديث
+    // ================================================================
+    public function onRefreshTanksOnly()
+    {
+        return [
+            'tanks' => $this->getTanksWithResidual(),
         ];
     }
 }

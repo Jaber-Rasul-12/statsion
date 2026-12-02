@@ -293,7 +293,7 @@ class Company extends \Faker\Provider\Company
         'Façadier-bardeur',
         'Façadier-ravaleur',
         'Feutier',
-        'Finance',
+        'Hr',
         'Flaconneur',
         'Foreur pétrole',
         'Formateur d\'italien',

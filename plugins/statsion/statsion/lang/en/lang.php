@@ -3,6 +3,7 @@
 return [
     'plugin' => [
         'name' => 'Statsion',
+        'dashboard' => 'Dashboard',
         'description' => '',
         'points' => 'Points',
         'products' => 'Products',

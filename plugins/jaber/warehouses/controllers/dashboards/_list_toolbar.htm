@@ -1,0 +1,38 @@
+<div class="toolbar-wrapper">
+    <button class="btn btn-success oc-icon-tree"
+        data-request="onRenderTreeList"
+        data-request-success="$('#Filter-listFilter,.control-pagination,.oc-icon-tree,.oc-icon-adn , #selectDashboard').hide();$('.wn-icon-refresh,#selectTree').show();"
+        data-stripe-load-indicator>
+        <?= e(trans('jaber.centersmanagement::lang.controllers.centers.show_tree')) ?>
+    </button>
+
+    <a href="javascript:;" onclick="window.location.reload()"
+        class="btn btn-primary wn-icon-refresh"
+        style="display: none;">
+        <?= e(trans('jaber.centersmanagement::lang.controllers.centers.reload')) ?>
+    </a>
+
+    <div style="flex:1; min-width: 240px;" id="selectDashboard">
+        <select
+            class="form-control custom-select select-no-search"
+            data-handler="onGetOptions"
+            data-ajax-delay="300"
+            data-request="<?php echo $dataRequest; ?>"
+            name="warhousesid"
+            data-request-success="$('.control-pagination').hide();$('.wn-icon-refresh').show();"
+            data-stripe-load-indicator>
+        </select>
+    </div>
+
+    <div style="display: none !important; flex:1; min-width: 240px;" id="selectTree">
+        <select
+            class="form-control custom-select select-no-search"
+            data-handler="onGetOptions"
+            data-ajax-delay="300"
+            data-request="onUpdateTreeList"
+            name="warhousesid"
+            data-request-success="$('.control-pagination').hide();$('.wn-icon-refresh').show();"
+            data-stripe-load-indicator>
+        </select>
+    </div>
+</div>
