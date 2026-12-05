@@ -29,10 +29,28 @@ return [
         'surplus' => 'Surplus',
         'prices' => 'Prices',
         'tanks' => 'Tanks',
+        'purchases' => 'Purchases',
         'selling_price_require' => 'Selling price is required',
         'error_status_save' => 'Cannot save because there is another active element',
     ],
     'model' => [
+
+            'purchase' => [
+            'id' => 'Id',
+            'material' => 'Material',
+            'unit' => 'Unit',
+            'photos' => 'Photos',
+            'supplier' => 'Supplier',
+            'purchase_date' => 'Purchase date',
+            'unit_price' => 'Unit price',
+            'total_price' => 'Total price',
+            'resion' => 'Resion',
+            'uuid' => 'Uuid',
+            'deleted_at' => 'Deleted at',
+            'created_at' => 'Created at',
+            'updated_at' => 'Updated at',
+            'quantity' => 'Quantity',
+        ],
         'point' => [
             'id' => 'Id',
             'input' => 'Input',
@@ -130,6 +148,10 @@ return [
         ],
         'tanks' => [
             'tanks' => 'Tanks',
+        ],
+
+                'purchases' => [
+            'purchases' => 'Purchases',
         ],
     ],
 ];

@@ -1,0 +1,12 @@
+list: $/statsion/statsion/models/purchase/columns.yaml
+modelClass: Statsion\Statsion\Models\Purchase
+title: 'statsion.statsion::lang.controller.purchases.purchases'
+noRecordsMessage: 'backend::lang.list.no_records'
+showSetup: true
+showCheckboxes: true
+recordsPerPage: 20
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'backend::lang.list.search_prompt'
+recordUrl: 'statsion/statsion/purchases/update/:id'

@@ -31,6 +31,9 @@ permissions:
     surplus:
         tab: 'statsion.statsion::lang.plugin.statsion'
         label: 'statsion.statsion::lang.plugin.surplus'
+    purchases:
+        tab: 'statsion.statsion::lang.plugin.statsion'
+        label: 'statsion.statsion::lang.plugin.purchases'
     prices:
         tab: 'statsion.statsion::lang.plugin.statsion'
         label: 'statsion.statsion::lang.plugin.prices'
@@ -81,6 +84,12 @@ navigation:
                 icon: icon-map-marker
                 permissions:
                     - points
+            purchases:
+                label: 'statsion.statsion::lang.plugin.purchases'
+                url: statsion/statsion/purchases
+                icon: icon-shopping-cart
+                permissions:
+                    - purchases
             quick_sale:
                 label: 'statsion.statsion::lang.plugin.quick_sale'
                 url: statsion/statsion/quicksale

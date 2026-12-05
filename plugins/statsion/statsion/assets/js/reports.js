@@ -1,6 +1,6 @@
 /**
  * نظام التقارير - Statsion
- * يشمل: المبيعات + التكلفة + الربح + الفوائض
+ * يشمل: المبيعات + التكلفة + الربح + الفوائض + الرواتب + المشتريات + المخزون
  */
 
 $(document).ready(function () {
@@ -66,6 +66,12 @@ $(document).ready(function () {
                 case 'yearly':  $('#yearControl').show();       break;
                 case 'custom':  $('#customDateControl').show(); break;
             }
+
+            if (type === 'monthly' || type === 'yearly') {
+                $('#expensesSection').show();
+            } else {
+                $('#expensesSection').hide();
+            }
         },
 
         // ============================================================
@@ -128,6 +134,17 @@ $(document).ready(function () {
             $('#totalProfit').text(data.summary.total_profit);
             $('#profitMargin').text(data.summary.profit_margin + '%');
 
+            // ---------- KPI المصروفات ----------
+            if (data.summary) {
+                $('#totalSalaries').text(data.summary.total_salaries || '0.00');
+                $('#totalPurchases').text(data.summary.total_purchases || '0.00');
+                $('#totalExpenses').text(data.summary.total_expenses || '0.00');
+                $('#netProfitAfterExpenses').text(data.summary.net_profit_after_expenses || '0.00');
+
+                var showExpenses = data.expenses && data.expenses.show;
+                $('#expensesSection').toggle(!!showExpenses);
+            }
+
             // ---------- حسب النوع ----------
             if (data.by_type) {
                 $('#inputCount').text(data.by_type.input.count);
@@ -153,10 +170,13 @@ $(document).ready(function () {
             // ---------- تحليل المنتجات ----------
             this.renderProductAnalysis(data.product_data);
             $('#productAnalysis').toggle(data.product_data && data.product_data.length > 0);
+
+            // ---------- المخزون ----------
+            this.renderInventory(data.inventory);
         },
 
         // ============================================================
-        //  الجدول (9 أعمدة مع التكلفة والربح)
+        //  الجدول
         // ============================================================
         renderTable: function (points) {
             var tbody = $('#tableBody');
@@ -182,6 +202,67 @@ $(document).ready(function () {
                         '<td>' + point.cost + '</td>' +
                         '<td class="' + profitClass + '"><strong>' + point.profit + '</strong></td>' +
                         '<td>' + reports.escapeHtml(point.created_at) + '</td>' +
+                    '</tr>';
+            });
+
+            tbody.html(html);
+        },
+
+        // ============================================================
+        //  المخزون المتبقي (مدخلات + فوائض)
+        // ============================================================
+        renderInventory: function (inventory) {
+            if (!inventory) {
+                $('#inventorySection').hide();
+                return;
+            }
+
+            $('#inventorySection').show();
+            $('#inventoryCount').text((inventory.items_count || 0) + ' عنصر');
+
+            $('#invTotalRemaining').text(inventory.total_remaining || '0.00');
+            $('#invValueSell').text(inventory.total_value_sell || '0.00');
+            $('#invValueCost').text(inventory.total_value_cost || '0.00');
+            $('#invPotentialProfit').text(inventory.potential_profit || '0.00');
+
+            // ملخص حسب المصدر
+            if (inventory.by_source) {
+                var src = inventory.by_source;
+
+                $('#invInputCount').text(src.input.count || 0);
+                $('#invInputRemaining').text(src.input.remaining || '0.00');
+                $('#invInputValueSell').text(src.input.value_sell || '0.00');
+
+                $('#invSurplusCount').text(src.surplus.count || 0);
+                $('#invSurplusRemaining').text(src.surplus.remaining || '0.00');
+                $('#invSurplusValueSell').text(src.surplus.value_sell || '0.00');
+            }
+
+            var tbody = $('#inventoryBody');
+
+            if (!inventory.rows || inventory.rows.length === 0) {
+                tbody.html('<tr><td colspan="10" class="rpt-empty">لا توجد كميات متبقية</td></tr>');
+                return;
+            }
+
+            var html = '';
+            $.each(inventory.rows, function (index, row) {
+                var badge = row.source === 'surplus'
+                    ? '<span class="rpt-badge rpt-badge-surplus">فائض</span>'
+                    : '<span class="rpt-badge rpt-badge-input">مدخل</span>';
+
+                html +=
+                    '<tr>' +
+                        '<td>' + (index + 1) + '</td>' +
+                        '<td>' + badge + '</td>' +
+                        '<td>' + reports.escapeHtml(row.product_name) + '</td>' +
+                        '<td>' + reports.escapeHtml(row.tank_name) + '</td>' +
+                        '<td>' + (row.tank_capacity || 0) + '</td>' +
+                        '<td><strong>' + row.remaining + '</strong></td>' +
+                        '<td>' + row.selling_price + '</td>' +
+                        '<td>' + row.buying_price + '</td>' +
+                        '<td style="color:#059669;"><strong>' + row.value_sell + '</strong></td>' +
+                        '<td style="color:#b45309;">' + row.value_cost + '</td>' +
                     '</tr>';
             });
 
@@ -298,7 +379,7 @@ $(document).ready(function () {
         },
 
         // ============================================================
-        //  تحليل المنتجات (مع الربح)
+        //  تحليل المنتجات
         // ============================================================
         renderProductAnalysis: function (productData) {
             var body = $('#analysisBody');
@@ -326,7 +407,7 @@ $(document).ready(function () {
         },
 
         // ============================================================
-        //  الطباعة (تشمل الربح والفوائض)
+        //  الطباعة
         // ============================================================
         printReport: function () {
             var data = this.currentData;
@@ -371,9 +452,21 @@ $(document).ready(function () {
                         '<div class="rpt-doc-summary-item"><div class="lbl">التكلفة الإجمالية</div><div class="val val-rose">' + data.summary.total_cost + '</div></div>' +
                         '<div class="rpt-doc-summary-item"><div class="lbl">صافي الربح</div><div class="val val-emerald">' + data.summary.total_profit + '</div></div>' +
                         '<div class="rpt-doc-summary-item"><div class="lbl">هامش الربح</div><div class="val val-violet">' + data.summary.profit_margin + '%</div></div>' +
-                    '</div>' +
+                    '</div>';
 
-                    // ----- تفصيل حسب النوع -----
+            // ----- المصروفات (شهري/سنوي فقط) -----
+            if (data.expenses && data.expenses.show) {
+                html +=
+                    '<div class="rpt-doc-summary rpt-doc-summary-expenses">' +
+                        '<div class="rpt-doc-summary-item"><div class="lbl">الرواتب المصروفة</div><div class="val">' + data.summary.total_salaries + '</div></div>' +
+                        '<div class="rpt-doc-summary-item"><div class="lbl">المشتريات</div><div class="val">' + data.summary.total_purchases + '</div></div>' +
+                        '<div class="rpt-doc-summary-item"><div class="lbl">إجمالي المصروفات</div><div class="val">' + data.summary.total_expenses + '</div></div>' +
+                        '<div class="rpt-doc-summary-item rpt-doc-net"><div class="lbl">صافي الربح النهائي</div><div class="val val-emerald">' + data.summary.net_profit_after_expenses + '</div></div>' +
+                    '</div>';
+            }
+
+            // ----- تفصيل حسب النوع -----
+            html +=
                     '<div class="rpt-doc-types">' +
                         '<div class="rpt-doc-type rpt-doc-type-input">' +
                             '<div class="type-title"><i class="icon icon-database"></i> مبيعات من المدخلات</div>' +
@@ -395,9 +488,60 @@ $(document).ready(function () {
                                 '<span>ربح: <strong style="color:#059669;">' + data.by_type.surplus.profit + '</strong></span>' +
                             '</div>' +
                         '</div>' +
-                    '</div>' +
+                    '</div>';
 
-                    // ----- الجدول -----
+            // ----- المخزون المتبقي -----
+            if (data.inventory && data.inventory.rows && data.inventory.rows.length > 0) {
+                html +=
+                    '<div class="rpt-doc-section">' +
+                        '<h4>المخزون المتبقي وقيمته</h4>' +
+                        '<div class="rpt-doc-summary">' +
+                            '<div class="rpt-doc-summary-item"><div class="lbl">إجمالي الكمية</div><div class="val">' + data.inventory.total_remaining + '</div></div>' +
+                            '<div class="rpt-doc-summary-item"><div class="lbl">قيمة البيع</div><div class="val val-emerald">' + data.inventory.total_value_sell + '</div></div>' +
+                            '<div class="rpt-doc-summary-item"><div class="lbl">قيمة التكلفة</div><div class="val">' + data.inventory.total_value_cost + '</div></div>' +
+                            '<div class="rpt-doc-summary-item"><div class="lbl">الربح المحتمل</div><div class="val val-violet">' + data.inventory.potential_profit + '</div></div>' +
+                        '</div>';
+
+                // ملخص حسب المصدر
+                if (data.inventory.by_source) {
+                    var src = data.inventory.by_source;
+                    html +=
+                        '<div class="rpt-doc-summary rpt-doc-summary-sources">' +
+                            '<div class="rpt-doc-summary-item"><div class="lbl">المدخلات (عدد)</div><div class="val">' + src.input.count + '</div></div>' +
+                            '<div class="rpt-doc-summary-item"><div class="lbl">المدخلات (كمية)</div><div class="val">' + src.input.remaining + '</div></div>' +
+                            '<div class="rpt-doc-summary-item"><div class="lbl">الفوائض (عدد)</div><div class="val">' + src.surplus.count + '</div></div>' +
+                            '<div class="rpt-doc-summary-item"><div class="lbl">الفوائض (كمية)</div><div class="val">' + src.surplus.remaining + '</div></div>' +
+                        '</div>';
+                }
+
+                html +=
+                        '<table class="rpt-doc-table">' +
+                            '<thead><tr>' +
+                                '<th>#</th><th>المصدر</th><th>المنتج</th><th>الخزان</th><th>السعة</th><th>الكمية</th>' +
+                                '<th>سعر البيع</th><th>سعر التكلفة</th><th>قيمة البيع</th><th>قيمة التكلفة</th>' +
+                            '</tr></thead><tbody>';
+
+                $.each(data.inventory.rows, function (i, row) {
+                    html +=
+                        '<tr>' +
+                            '<td>' + (i + 1) + '</td>' +
+                            '<td>' + reports.escapeHtml(row.source_label) + '</td>' +
+                            '<td>' + reports.escapeHtml(row.product_name) + '</td>' +
+                            '<td>' + reports.escapeHtml(row.tank_name) + '</td>' +
+                            '<td>' + (row.tank_capacity || 0) + '</td>' +
+                            '<td>' + row.remaining + '</td>' +
+                            '<td>' + row.selling_price + '</td>' +
+                            '<td>' + row.buying_price + '</td>' +
+                            '<td>' + row.value_sell + '</td>' +
+                            '<td>' + row.value_cost + '</td>' +
+                        '</tr>';
+                });
+
+                html += '</tbody></table></div>';
+            }
+
+            // ----- الجدول -----
+            html +=
                     '<table class="rpt-doc-table">' +
                         '<thead>' +
                             '<tr>' +
@@ -433,7 +577,6 @@ $(document).ready(function () {
                         '</tbody>' +
                     '</table>' +
 
-                    // ----- تذييل -----
                     '<div class="rpt-doc-foot">' +
                         '<span>تم إنشاء التقرير بواسطة نظام Statsion</span>' +
                         '<span>' + data.points.length + ' عملية</span>' +
@@ -469,7 +612,7 @@ $(document).ready(function () {
         },
 
         // ============================================================
-        //  تصدير CSV (مع التكلفة والربح)
+        //  تصدير CSV
         // ============================================================
         exportExcel: function () {
             var data = this.currentData;

@@ -79,9 +79,9 @@ class Month extends Model
     }
     if (($this->original['status'] == false) && ($this->status == true)) {
       $this->statusMonth();
-      $this->accounts()->update(['status' => true]);
+     
     } else if (($this->original['status'] == true) && ($this->status == false)) {
-      $this->accounts()->update(['status' => false]);
+     
     }
   }
 

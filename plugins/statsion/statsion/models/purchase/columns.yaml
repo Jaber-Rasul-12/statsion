@@ -1,0 +1,28 @@
+columns:
+    id:
+        label: 'statsion.statsion::lang.model.purchase.id'
+        type: number
+    resion:
+        label: 'statsion.statsion::lang.model.purchase.resion'
+        type: text
+    purchase_date:
+        label: 'statsion.statsion::lang.model.purchase.purchase_date'
+        type: text
+    unit_price:
+        label: 'statsion.statsion::lang.model.purchase.unit_price'
+        type: text
+    quantity:
+        label: 'statsion.statsion::lang.model.purchase.quantity'
+        type: text
+    total_price:
+        label: 'statsion.statsion::lang.model.purchase.total_price'
+        type: text
+    uuid:
+        label: 'statsion.statsion::lang.model.purchase.uuid'
+        type: text
+    created_at:
+        label: 'statsion.statsion::lang.model.purchase.created_at'
+        type: datetime
+    updated_at:
+        label: 'statsion.statsion::lang.model.purchase.updated_at'
+        type: datetime

@@ -89,7 +89,7 @@ class Year extends Model
             $this->statusYear();
         } else if (($this->original['status'] == true) && ($this->status == false)) {
             $this->months()->update(['status' => false]);
-            $this->accounts()->update(['status' => false]);
+          
 
         }
     }

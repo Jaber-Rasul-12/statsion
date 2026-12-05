@@ -1,0 +1,10 @@
+name: 'statsion.statsion::lang.controller.purchases.purchases'
+form: $/statsion/statsion/models/purchase/fields.yaml
+modelClass: Statsion\Statsion\Models\Purchase
+defaultRedirect: statsion/statsion/purchases
+create:
+    redirect: 'statsion/statsion/purchases/update/:id'
+    redirectClose: statsion/statsion/purchases
+update:
+    redirect: statsion/statsion/purchases
+    redirectClose: statsion/statsion/purchases

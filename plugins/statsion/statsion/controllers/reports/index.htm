@@ -151,6 +151,45 @@
         </div>
     </section>
 
+    <!-- ============ KPIs (المصروفات والأرباح النهائية) ============ -->
+    <section class="rpt-kpis rpt-kpis-expenses" id="expensesSection">
+        <div class="rpt-kpi rpt-kpi-expense">
+            <div class="rpt-kpi-top">
+                <span class="rpt-kpi-label">الرواتب المصروفة</span>
+                <span class="rpt-kpi-icon rpt-indigo"><i class="icon icon-users"></i></span>
+            </div>
+            <div class="rpt-kpi-value" id="totalSalaries">0.00</div>
+            <div class="rpt-kpi-hint">شهري / سنوي</div>
+        </div>
+
+        <div class="rpt-kpi rpt-kpi-expense">
+            <div class="rpt-kpi-top">
+                <span class="rpt-kpi-label">المشتريات (الفواتير)</span>
+                <span class="rpt-kpi-icon rpt-orange"><i class="icon icon-shopping-cart"></i></span>
+            </div>
+            <div class="rpt-kpi-value" id="totalPurchases">0.00</div>
+            <div class="rpt-kpi-hint">فواتير مصروفة</div>
+        </div>
+
+        <div class="rpt-kpi rpt-kpi-expense">
+            <div class="rpt-kpi-top">
+                <span class="rpt-kpi-label">إجمالي المصروفات</span>
+                <span class="rpt-kpi-icon rpt-rose"><i class="icon icon-wallet"></i></span>
+            </div>
+            <div class="rpt-kpi-value" id="totalExpenses">0.00</div>
+            <div class="rpt-kpi-hint">تكلفة + رواتب + مشتريات</div>
+        </div>
+
+        <div class="rpt-kpi rpt-kpi-net-profit">
+            <div class="rpt-kpi-top">
+                <span class="rpt-kpi-label">صافي الربح النهائي</span>
+                <span class="rpt-kpi-icon rpt-emerald"><i class="icon icon-trophy"></i></span>
+            </div>
+            <div class="rpt-kpi-value" id="netProfitAfterExpenses">0.00</div>
+            <div class="rpt-kpi-hint">بعد خصم كل المصروفات</div>
+        </div>
+    </section>
+
     <!-- ============ Split: Chart + Type breakdown ============ -->
     <section class="rpt-grid">
         <div class="rpt-card rpt-card-chart">
@@ -193,6 +232,76 @@
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- ============ المخزون المتبقي ============ -->
+    <section class="rpt-card" id="inventorySection">
+        <div class="rpt-card-head">
+            <h3><i class="icon icon-boxes-stacked"></i> المخزون المتبقي وقيمته</h3>
+            <span class="rpt-pill" id="inventoryCount">0 عنصر</span>
+        </div>
+
+        <!-- ملخص المخزون -->
+        <div class="rpt-inventory-summary">
+            <div class="rpt-inv-item">
+                <span>إجمالي الكمية المتبقية</span>
+                <strong id="invTotalRemaining">0.00</strong>
+            </div>
+            <div class="rpt-inv-item rpt-inv-sell">
+                <span>القيمة بسعر البيع</span>
+                <strong id="invValueSell">0.00</strong>
+            </div>
+            <div class="rpt-inv-item rpt-inv-cost">
+                <span>القيمة بسعر التكلفة</span>
+                <strong id="invValueCost">0.00</strong>
+            </div>
+            <div class="rpt-inv-item rpt-inv-profit">
+                <span>الربح المحتمل</span>
+                <strong id="invPotentialProfit">0.00</strong>
+            </div>
+        </div>
+
+        <!-- ملخص حسب المصدر -->
+        <div class="rpt-inventory-by-source">
+            <div class="rpt-inv-src rpt-inv-src-input">
+                <div class="src-head"><i class="icon icon-database"></i> المدخلات</div>
+                <div class="src-meta">
+                    <span>عدد: <strong id="invInputCount">0</strong></span>
+                    <span>كمية: <strong id="invInputRemaining">0.00</strong></span>
+                    <span>قيمة بيع: <strong id="invInputValueSell">0.00</strong></span>
+                </div>
+            </div>
+            <div class="rpt-inv-src rpt-inv-src-surplus">
+                <div class="src-head"><i class="icon icon-exchange-alt"></i> الفوائض</div>
+                <div class="src-meta">
+                    <span>عدد: <strong id="invSurplusCount">0</strong></span>
+                    <span>كمية: <strong id="invSurplusRemaining">0.00</strong></span>
+                    <span>قيمة بيع: <strong id="invSurplusValueSell">0.00</strong></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="rpt-table-wrap">
+            <table class="rpt-table" id="inventoryTable">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>المصدر</th>
+                        <th>المنتج</th>
+                        <th>الخزان</th>
+                        <th>السعة</th>
+                        <th>الكمية المتبقية</th>
+                        <th>سعر البيع</th>
+                        <th>سعر التكلفة</th>
+                        <th>قيمة البيع</th>
+                        <th>قيمة التكلفة</th>
+                    </tr>
+                </thead>
+                <tbody id="inventoryBody">
+                    <tr><td colspan="10" class="rpt-empty">لا توجد بيانات</td></tr>
+                </tbody>
+            </table>
         </div>
     </section>
 
