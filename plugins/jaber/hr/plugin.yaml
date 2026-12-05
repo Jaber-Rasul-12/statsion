@@ -5,10 +5,10 @@ plugin:
     icon: 'far icon-user-circle'
     replaces: {  }
 permissions:
-    setting_hr: 
+    setting_hr:
         tab: 'jaber.hr::lang.plugin.jaber_setting_hr'
         label: 'jaber.hr::lang.plugin.setting_hr'
-    old_changes_hr: 
+    old_changes_hr:
         tab: 'jaber.hr::lang.plugin.jaber_setting_hr'
         label: 'jaber.hr::lang.plugin.old_changes'
     departments:
@@ -62,7 +62,9 @@ permissions:
     printpayrolls:
         tab: 'jaber.hr::lang.plugin.jaber_hr'
         label: 'jaber.hr::lang.plugin.printpayrolls'
-
+    'jaber.hr::lang.plugin.employee_contracts':
+        tab: 'jaber.hr::lang.plugin.jaber_hr'
+        label: 'jaber.hr::lang.plugin.employee_contracts'
 navigation:
     setting_hr:
         label: 'jaber.hr::lang.plugin.setting_hr'
@@ -71,7 +73,7 @@ navigation:
         iconSvg: plugins/jaber/hr/assets/images/setting_hr.svg
         permissions:
             - setting_hr
-        sideMenu:    
+        sideMenu:
             departments:
                 label: 'jaber.hr::lang.plugin.departments'
                 url: jaber/hr/departments
@@ -140,6 +142,12 @@ navigation:
                 icon: icon-user-tie
                 permissions:
                     - employees
+            employee_contracts:
+                label: 'jaber.hr::lang.plugin.employee_contracts'
+                url: jaber/hr/employeecontracts
+                icon: icon-file
+                permissions:
+                    - 'jaber.hr::lang.plugin.employee_contracts'
             experiences:
                 label: 'jaber.hr::lang.plugin.experiences'
                 url: jaber/hr/experiences

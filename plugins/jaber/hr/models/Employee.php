@@ -120,8 +120,10 @@ class Employee extends Model
     'experiences' => ['Jaber\Hr\Models\Experience', 'key' => 'employee_id'],
     'payrolls' => ['Jaber\Hr\Models\Payroll', 'key' => 'employee_id'],
     'vacations'      => ['Jaber\Hr\Models\Vacation', 'key' => 'employee_id'],
-
+    'employee_contract'      => ['Jaber\Hr\Models\EmployeeContract', 'key' => 'employee_id'],
   ];
+
+
 
   
 

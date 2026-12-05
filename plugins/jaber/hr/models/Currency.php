@@ -73,6 +73,8 @@ class Currency extends Model
         'investment_project_items' => ['Jaber\Hr\Models\InvestmentProjectItem', 'key' => 'currency_id'],
         'investment_projects' => ['Jaber\Hr\Models\InvestmentProject', 'key' => 'currency_id'],
         'private_chests' => ['Jaber\Hr\Models\PrivateChest', 'key' => 'currency_id'],
+    'employee_contract'      => ['Jaber\Hr\Models\EmployeeContract', 'key' => 'currency_id'],
+
 
         
     ];

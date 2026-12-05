@@ -84,6 +84,7 @@ class EmployeeLevel extends Model
    */
   public $hasMany = [
     'employees' => ['Jaber\Hr\Models\Employee', 'key' => 'employee_level_id'],
+    'employee_contract'      => ['Jaber\Hr\Models\EmployeeContract', 'key' => 'employee_level_id'],
   ];
 
 

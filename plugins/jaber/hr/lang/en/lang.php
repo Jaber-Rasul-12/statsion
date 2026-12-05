@@ -7,7 +7,7 @@ return [
         'menu_hr' => 'hr',
         'departments' => 'Departments',
         'designations' => 'Designations',
-        'jaber_hr'=>'Hr',
+        'jaber_hr' => 'Hr',
         'branches' => 'Branches',
         'employee_levels' => 'Employee levels',
         'work_shifts' => 'Work shifts',
@@ -35,11 +35,14 @@ return [
         'budgets' => 'Budgets',
         'currencies' => 'Currencies',
         'filter_success' => 'Filter Success',
-        'message_payroll_delete'=>'Cannot be deleted. Please check the status of the month or the status of the salary statement.',
-        'export'=>'Export',
-        'total'=>'Total',
-        'code'=>'code',
-        'printpayrolls'=>'Print Payrolls',
+        'message_payroll_delete' => 'Cannot be deleted. Please check the status of the month or the status of the salary statement.',
+        'export' => 'Export',
+        'total' => 'Total',
+        'code' => 'code',
+        'printpayrolls' => 'Print Payrolls',
+        'employee_contracts' => 'Employee Contracts',
+'create_and_new'=>'Create and new',
+        'create_and_print'=>'Create and print',
     ],
     'tabs' => [
         'general' => 'General',
@@ -64,8 +67,7 @@ return [
             'created_at' => 'Created at',
             'updated_at' => 'Updated at',
         ],
-
-                'currency' => [
+        'currency' => [
             'id' => 'Id',
             'name' => 'Name',
             'contry' => 'Contry',
@@ -78,7 +80,7 @@ return [
             'comment_suffixfield' => 'Provide the currency symbol or abbreviation (e.g., USD, EUR).',
             'comment_statusfield' => 'Check this box if the currency is active.',
         ],
- 'year' => [
+        'year' => [
             'id' => 'Id',
             'name' => 'Name',
             'status' => 'Status',
@@ -319,7 +321,25 @@ return [
             'created_at' => 'Created at',
             'updated_at' => 'Updated at',
         ],
-       
+        'employeecontract' => [
+            'id' => 'Id',
+            'employee' => 'Employee',
+            'employee_level' => 'Employee level',
+            'currency' => 'Currency',
+            'center' => 'Center',
+          
+            'start_date' => 'Start date',
+            'end_date' => 'End date',
+            'probation_end_date' => 'Probation end date',
+            
+            'terms' => 'Terms',
+            'notes' => 'Notes',
+            'status' => 'Status',
+            'termination_date' => 'Termination date',
+            'termination_reason' => 'Termination reason',
+            'created_at' => 'Created at',
+            'updated_at' => 'Updated at',
+        ],
     ],
     'controller' => [
         'departments' => [
@@ -367,8 +387,11 @@ return [
         'months' => [
             'months' => 'Months',
         ],
-                        'currencies' => [
+        'currencies' => [
             'currencies' => 'Currencies',
+        ],
+        'employeecontracts' => [
+            'employeecontracts' => 'Employeecontracts',
         ],
     ],
 ];

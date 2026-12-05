@@ -51,6 +51,11 @@
 1.0.18:
     - 'Created table jaber_hr_payrolls'
     - builder_table_create_jaber_hr_payrolls.php
+
+    
 1.0.19:
     - 'seed table'
     - seed_table.php
+1.0.20:
+    - 'builder_table_create_jaber_hr_employee_contracts'
+    - builder_table_create_jaber_hr_employee_contracts.php
