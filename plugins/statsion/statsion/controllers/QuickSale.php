@@ -411,7 +411,7 @@ class QuickSale extends Controller
             ->get();
 
         return [
-            'html' => $this->makePartial('quick_sale/history_list', ['points' => $points])
+            'html' => $this->makePartial('quick_sale/history_list', ['points' => $points ?? []])
         ];
     }
 
