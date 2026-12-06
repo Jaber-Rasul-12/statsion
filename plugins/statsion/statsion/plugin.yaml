@@ -43,7 +43,7 @@ permissions:
 navigation:
     menu:
         label: 'statsion.statsion::lang.plugin.menu'
-        url: statsion/statsion/points
+        url: statsion/statsion/quicksale
         icon: icon-dashboard
         permissions:
             - menu
