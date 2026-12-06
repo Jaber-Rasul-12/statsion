@@ -30,13 +30,13 @@ class SeedCenterTable extends Seeder
         });
 
 
-        $country  = Country::where('name', 'Northeastern Syria')->with(['states'])->first();
+        $country  = Country::where('name', 'سوريا')->with(['states'])->first();
         $country_id = $country->id;
         $states_id = $country->states()->first()->id;
 
         $center = Center::create([
-            'name' => 'center1',
-            'email' => 'center1@gmail.com',
+            'name' => 'شركة Jir',
+            'email' => 'Jir@gmail.com',
             'country_id' => $country_id,
             'state_id' => $states_id,
             'status' => true,

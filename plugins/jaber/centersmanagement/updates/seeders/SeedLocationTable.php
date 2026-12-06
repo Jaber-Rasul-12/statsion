@@ -17,27 +17,12 @@ class SeedLocationTable extends Seeder
         
 
          Country::insert([
-            ['is_enabled' => 1, 'code' => 'NES', 'name' => 'Northeastern Syria']
+            ['is_enabled' => 1, 'code' => 'SY', 'name' => 'سوريا']
         ]);
-        $NES = Country::whereCode('NES')->first();
+        $NES = Country::whereCode('SY')->first();
         print("\t\t\tCity Syria\n");
         $NES->states()->createMany([
-            ['name' => 'Qamishli', 'code' => 'QSH'],
-            [ 'name' => 'Alabama' , 'code' => 'AL'],
-            ['name' => 'Şehba', 'code' => 'ŞEH'],
-            ['name' => 'Aleppo', 'code' => 'ALE'],
-            ['name' => 'Deir ez-Zor', 'code' => 'DEZ'],
-            ['name' => 'Al-Hasakah', 'code' => 'AHE'],
-            ['name' => 'Raqqa', 'code' => 'RQ'],
-            ['name' => 'Afrin', 'code' => 'AF'],
-            ['name' => 'Ayn al-Arab', 'code' => 'AYAL'],
-            ['name' => 'Azaz', 'code' => 'AZ'],
-            ['name' => 'Al-Bab', 'code' => 'AB'],
-            ['name' => 'Al-Malikiyah', 'code' => 'AM'],
-            ['name' => 'Manbij', 'code' => 'MJ'],
-            ['name' => 'Kobanî', 'code' => 'KOB'],
-            ['name' => 'Tell Brack', 'code' => 'TB'],
-            ['name' => 'Amouda', 'code' => 'AMD'],
+            ['name' => 'القامشلي', 'code' => 'QSH'],
         ]);
     }
 }
