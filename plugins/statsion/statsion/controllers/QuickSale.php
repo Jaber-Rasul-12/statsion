@@ -70,7 +70,7 @@ class QuickSale extends Controller
 
                 $availableProducts[] = [
                     'product_id'     => $product->id,
-                    'product_name'   => $product->name,
+                    'product_name'   => $product->name . ' (' . $input->tank->name . ')',
                     'input_id'       => $input->id,
                     'selling_price'  => $price->selling_price,
                     'available_qt'   => $availableQt,
