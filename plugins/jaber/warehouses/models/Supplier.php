@@ -19,9 +19,7 @@ class Supplier extends Model
     public $implement = ['Winter.Location.Behaviors.LocationModel'];
 
 
-    public $morphMany = [
-        'notes' => [\Winter\Notes\Models\Note::class, 'name' => 'target']
-    ];
+
 
     public $hasMany = [
         

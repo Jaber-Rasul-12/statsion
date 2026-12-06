@@ -2,7 +2,6 @@ tabs:
     icons:
       jaber.warehouses::lang.models.warehouse.contact: icon-envelope
       jaber.warehouses::lang.models.warehouse.status: icon-check
-      jaber.warehouses::lang.models.warehouse.notes: icon-pencil
       jaber.warehouses::lang.models.warehouse.general: icon-info
     fields:
         center_id:
@@ -57,11 +56,4 @@ tabs:
             comment: jaber.warehouses::lang.models.warehouse.comment_phone
         
 
-        
-        notes:
-            label: 'jaber.warehouses::lang.models.warehouse.notes'
-            type: notes
-            span: full
-            context: ['create','update']
-            tab: jaber.warehouses::lang.models.warehouse.notes
-            comment: jaber.warehouses::lang.models.warehouse.comment_notes
+

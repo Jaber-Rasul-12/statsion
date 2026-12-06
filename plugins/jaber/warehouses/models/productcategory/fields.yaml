@@ -1,6 +1,5 @@
 tabs:
     icons:
-      jaber.warehouses::lang.models.productcategory.notes: icon-pencil
       jaber.warehouses::lang.models.productcategory.general: icon-info
     fields:
         name:
@@ -9,10 +8,3 @@ tabs:
             type: text
             tab: jaber.warehouses::lang.models.productcategory.general
             comment: jaber.warehouses::lang.models.productcategory.comment_name
-        notes:
-            label: 'jaber.warehouses::lang.models.productcategory.notes'
-            type: notes
-            span: full
-            context: ['create','update']
-            tab: jaber.warehouses::lang.models.productcategory.notes
-            comment: jaber.warehouses::lang.models.productcategory.comment_notes

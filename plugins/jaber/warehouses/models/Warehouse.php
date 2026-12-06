@@ -81,7 +81,7 @@ class Warehouse extends Model
     ];
 
     public $hasMany = [
-        'zones' => [Zone::class, 'count' => true],
+        'zones' => [Zone::class],
         'card_products' => [CardProduct::class, 'count' => true],
         'input_details' => [InputDetail::class],
         'output_details' => [OutputDetail::class],
@@ -114,7 +114,7 @@ class Warehouse extends Model
 
 
     public $morphMany = [
-        'notes' => [\Winter\Notes\Models\Note::class, 'name' => 'target'],
+       
         'revision_history' => ['System\Models\Revision', 'name' => 'revisionable']
     ];
 

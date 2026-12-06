@@ -194,7 +194,7 @@ navigation:
                     - transfares
             dashboards:
                 label: jaber.warehouses::lang.plugin.dashboard
-                url: jaber/warehouses/dashboards
+                url: jaber/warehouses/inventory
                 icon: icon-dashboard
                 permissions:
                     - dashboards

@@ -3,7 +3,6 @@ tabs:
       jaber.warehouses::lang.models.supplier.contact: icon-envelope
       jaber.warehouses::lang.models.supplier.location: icon-map-marker
       jaber.warehouses::lang.models.supplier.media: icon-camera
-      jaber.warehouses::lang.models.supplier.notes: icon-pencil
       jaber.warehouses::lang.models.supplier.general: icon-info
     fields:
         name:
@@ -63,11 +62,5 @@ tabs:
             tab: jaber.warehouses::lang.models.supplier.media
             comment: jaber.warehouses::lang.models.supplier.comment_image
 
-        notes:
-            label: 'jaber.warehouses::lang.models.supplier.notes'
-            type: notes
-            span: full
-            context: ['create','update']
-            tab: jaber.warehouses::lang.models.supplier.notes
-            comment: jaber.warehouses::lang.models.supplier.comment_notes
+
 

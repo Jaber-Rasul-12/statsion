@@ -1,7 +1,7 @@
 tabs:
     icons:
       jaber.warehouses::lang.models.card_product.status: icon-check
-      jaber.warehouses::lang.models.card_product.notes: icon-pencil
+    
       jaber.warehouses::lang.models.card_product.general: icon-info
       jaber.warehouses::lang.models.card_product.unit: icon-cube
       jaber.warehouses::lang.models.card_product.information: icon-info
@@ -85,10 +85,3 @@ tabs:
                         type: text
             tab: jaber.warehouses::lang.models.card_product.information
             comment: 'jaber.warehouses::lang.models.card_product.comment_information'
-        notes:
-            label: 'jaber.warehouses::lang.models.card_product.notes'
-            type: notes
-            span: full
-            context: ['create','update']
-            tab: jaber.warehouses::lang.models.card_product.notes
-            comment: 'jaber.warehouses::lang.models.card_product.comment_notes'

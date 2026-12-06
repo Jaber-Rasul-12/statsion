@@ -41,7 +41,7 @@ class Product extends Model
     ];
 
     public $morphMany = [
-        'notes' => [\Winter\Notes\Models\Note::class, 'name' => 'target'],
+       
         'revision_history' => ['System\Models\Revision', 'name' => 'revisionable']
     ];
     

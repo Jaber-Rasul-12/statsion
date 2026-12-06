@@ -64,9 +64,7 @@ class CardProduct extends Model
         'product_category' => [ProductCategory::class],
     ];
     
-    public $morphMany = [
-        'notes' => [\Winter\Notes\Models\Note::class, 'name' => 'target']
-    ];
+  
 
     public $hasMany = [
         'units_card_products' => [UnitsCardProduct::class],

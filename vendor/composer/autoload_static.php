@@ -95,6 +95,7 @@ class ComposerStaticInit6c0d154127cb131fb923ba9f4e90536d
             'Symfony\\Component\\ErrorHandler\\' => 31,
             'Symfony\\Component\\CssSelector\\' => 30,
             'Symfony\\Component\\Console\\' => 26,
+            'SimpleSoftwareIO\\QrCode\\' => 24,
             'ScssPhp\\ScssPhp\\' => 16,
         ),
         'R' => 
@@ -169,6 +170,7 @@ class ComposerStaticInit6c0d154127cb131fb923ba9f4e90536d
             'Dflydev\\DotAccessData\\' => 22,
             'DeepCopy\\' => 9,
             'DMS\\PHPUnitExtensions\\ArraySubset\\' => 34,
+            'DASPRiD\\Enum\\' => 13,
         ),
         'C' => 
         array (
@@ -182,6 +184,7 @@ class ComposerStaticInit6c0d154127cb131fb923ba9f4e90536d
         'B' => 
         array (
             'Brick\\Math\\' => 11,
+            'BaconQrCode\\' => 12,
             'Backend\\' => 8,
         ),
     );
@@ -225,7 +228,7 @@ class ComposerStaticInit6c0d154127cb131fb923ba9f4e90536d
         ),
         'System\\' => 
         array (
-            0 => __DIR__ . '/..' . '/winter/wn-system-module',
+            0 => __DIR__ . '/../..' . '/modules/system',
         ),
         'Symfony\\Polyfill\\Uuid\\' => 
         array (
@@ -334,6 +337,10 @@ class ComposerStaticInit6c0d154127cb131fb923ba9f4e90536d
         'Symfony\\Component\\Console\\' => 
         array (
             0 => __DIR__ . '/..' . '/symfony/console',
+        ),
+        'SimpleSoftwareIO\\QrCode\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/simplesoftwareio/simple-qrcode/src',
         ),
         'ScssPhp\\ScssPhp\\' => 
         array (
@@ -502,6 +509,10 @@ class ComposerStaticInit6c0d154127cb131fb923ba9f4e90536d
         array (
             0 => __DIR__ . '/..' . '/dms/phpunit-arraysubset-asserts/src',
         ),
+        'DASPRiD\\Enum\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/dasprid/enum/src',
+        ),
         'Cron\\' => 
         array (
             0 => __DIR__ . '/..' . '/dragonmantank/cron-expression/src/Cron',
@@ -516,7 +527,7 @@ class ComposerStaticInit6c0d154127cb131fb923ba9f4e90536d
         ),
         'Cms\\' => 
         array (
-            0 => __DIR__ . '/..' . '/winter/wn-cms-module',
+            0 => __DIR__ . '/../..' . '/modules/cms',
         ),
         'Carbon\\Doctrine\\' => 
         array (
@@ -530,9 +541,13 @@ class ComposerStaticInit6c0d154127cb131fb923ba9f4e90536d
         array (
             0 => __DIR__ . '/..' . '/brick/math/src',
         ),
+        'BaconQrCode\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/bacon/bacon-qr-code/src',
+        ),
         'Backend\\' => 
         array (
-            0 => __DIR__ . '/..' . '/winter/wn-backend-module',
+            0 => __DIR__ . '/../..' . '/modules/backend',
         ),
     );
 
