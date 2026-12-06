@@ -21,7 +21,7 @@ class BuilderTableCreateJaberHrEmployeeContracts extends Migration
             $table->date('end_date')->nullable();          // null = عقد مفتوح
             $table->date('probation_end_date')->nullable(); // نهاية فترة التجربة
 
-            $table->double('basic_salary', 25, 2);
+        
             $table->integer('currency_id')->unsigned()->index('hr_employee_contracts_currency_id');
 
             $table->text('terms')->nullable();             // شروط العقد
