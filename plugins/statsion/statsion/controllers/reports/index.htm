@@ -362,3 +362,1098 @@
         <div class="rpt-print-body" id="printBody"></div>
     </div>
 </div>
+
+
+<style>
+    /* ================================================================
+   Reports Dashboard — Modern Design
+   ================================================================ */
+:root {
+    --rpt-bg: #f5f7fb;
+    --rpt-surface: #ffffff;
+    --rpt-border: #e8ecf1;
+    --rpt-text: #101828;
+    --rpt-muted: #667085;
+    --rpt-primary: #6366f1;
+    --rpt-primary-dark: #4f46e5;
+    --rpt-green: #10b981;
+    --rpt-amber: #f59e0b;
+    --rpt-red: #ef4444;
+    --rpt-blue: #3b82f6;
+    --rpt-shadow: 0 1px 3px rgba(16,24,40,.06), 0 1px 2px rgba(16,24,40,.04);
+    --rpt-shadow-lg: 0 12px 32px rgba(16,24,40,.12);
+    --rpt-radius: 14px;
+    --rpt-radius-sm: 10px;
+}
+
+.rpt-app {
+    padding: 24px;
+    background: var(--rpt-bg);
+    min-height: calc(100vh - 60px);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--rpt-text);
+    direction: rtl;
+}
+
+/* ================================================================
+   Header
+   ================================================================ */
+.rpt-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.rpt-header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.rpt-header-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--rpt-primary), #8b5cf6);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 8px 20px rgba(99,102,241,.35);
+}
+
+.rpt-header h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+}
+
+.rpt-header p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--rpt-muted);
+}
+
+.rpt-header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* ================================================================
+   Buttons
+   ================================================================ */
+.rpt-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: var(--rpt-radius-sm);
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .18s ease;
+    white-space: nowrap;
+}
+
+.rpt-btn-primary {
+    background: var(--rpt-primary);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(99,102,241,.3);
+}
+.rpt-btn-primary:hover { background: var(--rpt-primary-dark); transform: translateY(-1px); }
+
+.rpt-btn-accent {
+    background: #101828;
+    color: #fff;
+}
+.rpt-btn-accent:hover { background: #000; transform: translateY(-1px); }
+
+.rpt-btn-ghost {
+    background: #fff;
+    color: var(--rpt-text);
+    border-color: var(--rpt-border);
+}
+.rpt-btn-ghost:hover { background: #f9fafb; }
+
+/* ================================================================
+   Filters
+   ================================================================ */
+.rpt-filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    background: var(--rpt-surface);
+    padding: 18px 20px;
+    border-radius: var(--rpt-radius);
+    border: 1px solid var(--rpt-border);
+    box-shadow: var(--rpt-shadow);
+    margin-bottom: 24px;
+    align-items: end;
+}
+
+.rpt-filter label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--rpt-muted);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+
+.rpt-input {
+    width: 100%;
+    padding: 10px 12px;
+    background: #f9fafb;
+    border: 1.5px solid var(--rpt-border);
+    border-radius: var(--rpt-radius-sm);
+    font-size: 14px;
+    color: var(--rpt-text);
+    transition: all .15s;
+    font-family: inherit;
+}
+.rpt-input:focus {
+    outline: none;
+    border-color: var(--rpt-primary);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(99,102,241,.1);
+}
+
+.rpt-range {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.rpt-range span { color: var(--rpt-muted); font-size: 12px; }
+
+.rpt-filter-btn { display: flex; align-items: end; }
+.rpt-filter-btn .rpt-btn { width: 100%; justify-content: center; }
+
+/* ================================================================
+   KPIs
+   ================================================================ */
+.rpt-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.rpt-kpi {
+    background: var(--rpt-surface);
+    border: 1px solid var(--rpt-border);
+    border-radius: var(--rpt-radius);
+    padding: 18px 20px;
+    box-shadow: var(--rpt-shadow);
+    transition: transform .2s, box-shadow .2s;
+    position: relative;
+    overflow: hidden;
+}
+.rpt-kpi::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--rpt-primary), #8b5cf6);
+    opacity: 0;
+    transition: opacity .2s;
+}
+.rpt-kpi:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--rpt-shadow-lg);
+}
+.rpt-kpi:hover::before { opacity: 1; }
+
+.rpt-kpi-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.rpt-kpi-label {
+    font-size: 13px;
+    color: var(--rpt-muted);
+    font-weight: 500;
+}
+
+.rpt-kpi-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+.rpt-blue  { background: #e0ecff; color: var(--rpt-blue); }
+.rpt-green { background: #d1fae5; color: var(--rpt-green); }
+.rpt-amber { background: #fef3c7; color: var(--rpt-amber); }
+.rpt-red   { background: #fee2e2; color: var(--rpt-red); }
+
+.rpt-kpi-value {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--rpt-text);
+    letter-spacing: -.02em;
+    line-height: 1.1;
+}
+
+.rpt-kpi-hint {
+    font-size: 12px;
+    color: var(--rpt-muted);
+    margin-top: 4px;
+}
+
+/* ================================================================
+   Grid (chart + types)
+   ================================================================ */
+.rpt-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+/* ================================================================
+   Card
+   ================================================================ */
+.rpt-card {
+    background: var(--rpt-surface);
+    border: 1px solid var(--rpt-border);
+    border-radius: var(--rpt-radius);
+    box-shadow: var(--rpt-shadow);
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+.rpt-grid .rpt-card { margin-bottom: 0; }
+
+.rpt-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--rpt-border);
+}
+.rpt-card-head h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.rpt-card-head h3 i { color: var(--rpt-primary); }
+
+.rpt-card-body {
+    padding: 20px;
+}
+
+/* Chart */
+.rpt-card-chart .rpt-card-body {
+    height: 320px;
+    padding: 16px 20px 20px;
+    position: relative;
+}
+
+/* ================================================================
+   Type breakdown
+   ================================================================ */
+.rpt-card-types .rpt-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.rpt-type-block {
+    padding: 16px;
+    border-radius: var(--rpt-radius-sm);
+    border: 1px solid var(--rpt-border);
+}
+
+.rpt-type-input {
+    background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+    border-color: #c7d2fe;
+}
+.rpt-type-surplus {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border-color: #fde68a;
+}
+
+.rpt-type-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--rpt-text);
+    margin-bottom: 10px;
+}
+.rpt-type-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--rpt-primary);
+}
+.rpt-type-surplus .rpt-type-dot { background: var(--rpt-amber); }
+
+.rpt-type-value {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--rpt-text);
+    margin-bottom: 8px;
+}
+.rpt-type-meta {
+    display: flex;
+    gap: 14px;
+    font-size: 12px;
+    color: var(--rpt-muted);
+}
+.rpt-type-meta strong {
+    color: var(--rpt-text);
+    font-weight: 700;
+}
+
+/* ================================================================
+   Table
+   ================================================================ */
+.rpt-table-wrap {
+    overflow-x: auto;
+}
+
+.rpt-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+}
+
+.rpt-table thead {
+    background: #f9fafb;
+}
+.rpt-table th {
+    padding: 12px 16px;
+    text-align: right;
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--rpt-muted);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--rpt-border);
+}
+.rpt-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f3f5f8;
+    color: var(--rpt-text);
+    vertical-align: middle;
+}
+.rpt-table tbody tr:hover { background: #fafbfc; }
+.rpt-table tbody tr:last-child td { border-bottom: none; }
+.rpt-empty {
+    text-align: center !important;
+    padding: 40px !important;
+    color: var(--rpt-muted);
+}
+
+.rpt-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+}
+.rpt-badge-input {
+    background: #eef2ff;
+    color: var(--rpt-primary-dark);
+}
+.rpt-badge-surplus {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.rpt-pill {
+    background: #f1f5f9;
+    color: var(--rpt-muted);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ================================================================
+   Products analysis
+   ================================================================ */
+.rpt-analysis-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.rpt-analysis-item {
+    background: #f9fafb;
+    border: 1px solid var(--rpt-border);
+    border-radius: var(--rpt-radius-sm);
+    padding: 14px 16px;
+    transition: transform .15s, box-shadow .15s;
+}
+.rpt-analysis-item:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--rpt-shadow);
+    background: #fff;
+}
+.rpt-analysis-item .name {
+    font-weight: 700;
+    color: var(--rpt-text);
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+.rpt-analysis-item .row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--rpt-muted);
+    padding: 2px 0;
+}
+.rpt-analysis-item .row strong {
+    color: var(--rpt-text);
+    font-weight: 700;
+}
+
+/* ================================================================
+   Print modal
+   ================================================================ */
+.rpt-print-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(16,24,40,.65);
+    backdrop-filter: blur(3px);
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+.rpt-print-modal.active { display: flex; }
+
+.rpt-print-box {
+    background: #fff;
+    border-radius: 16px;
+    max-width: 1000px;
+    width: 100%;
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 32px 64px rgba(0,0,0,.25);
+    overflow: hidden;
+}
+
+.rpt-print-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--rpt-border);
+    background: #f9fafb;
+    flex-shrink: 0;
+}
+.rpt-print-bar h3 {
+    margin: 0;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.rpt-print-btns { display: flex; gap: 8px; }
+
+.rpt-print-body {
+    padding: 28px;
+    overflow-y: auto;
+    background: #f3f5f8;
+    flex: 1;
+}
+
+/* Print document */
+.rpt-doc {
+    background: #fff;
+    border-radius: 12px;
+    padding: 36px 32px;
+    box-shadow: 0 4px 20px rgba(16,24,40,.06);
+}
+
+.rpt-doc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 22px;
+    border-bottom: 2px solid var(--rpt-text);
+    margin-bottom: 26px;
+}
+.rpt-doc-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.rpt-doc-logo {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--rpt-primary), #8b5cf6);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+.rpt-doc-brand h2 { margin: 0; font-size: 20px; }
+.rpt-doc-brand p { margin: 2px 0 0; font-size: 12px; color: var(--rpt-muted); }
+.rpt-doc-head-right { text-align: left; }
+.rpt-doc-head-right h3 { margin: 0 0 4px; font-size: 16px; }
+.rpt-doc-head-right p { margin: 2px 0; font-size: 12px; color: var(--rpt-muted); }
+
+.rpt-doc-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 26px;
+}
+.rpt-doc-summary-item {
+    padding: 14px;
+    background: #f9fafb;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid var(--rpt-border);
+}
+.rpt-doc-summary-item .lbl {
+    font-size: 11px;
+    color: var(--rpt-muted);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    margin-bottom: 6px;
+}
+.rpt-doc-summary-item .val {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--rpt-text);
+}
+
+.rpt-doc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-bottom: 24px;
+}
+.rpt-doc-table thead { background: #101828; color: #fff; }
+.rpt-doc-table th {
+    padding: 10px 12px;
+    text-align: right;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+.rpt-doc-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #e8ecf1;
+    color: var(--rpt-text);
+}
+.rpt-doc-table tbody tr:nth-child(even) { background: #fafbfc; }
+
+.rpt-doc-foot {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid var(--rpt-border);
+    font-size: 11px;
+    color: var(--rpt-muted);
+}
+
+/* ================================================================
+   Print styles
+   ================================================================ */
+@media print {
+    @page { size: A4; margin: 12mm 10mm; }
+
+    body * { visibility: hidden; }
+    .rpt-print-modal, .rpt-print-modal * { visibility: visible; }
+    .rpt-print-modal {
+        position: absolute !important;
+        inset: 0 !important;
+        background: #fff !important;
+        display: block !important;
+        padding: 0 !important;
+        backdrop-filter: none !important;
+    }
+    .rpt-print-box {
+        max-height: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
+    }
+    .rpt-print-bar { display: none !important; }
+    .rpt-print-body { padding: 0 !important; background: #fff !important; overflow: visible !important; }
+    .rpt-doc { box-shadow: none !important; padding: 0 !important; }
+    .rpt-doc-table thead { display: table-header-group; }
+    .rpt-doc-table tr { page-break-inside: avoid; }
+    .rpt-doc-foot {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+    }
+}
+
+/* ================================================================
+   Responsive
+   ================================================================ */
+@media (max-width: 1024px) {
+    .rpt-grid { grid-template-columns: 1fr; }
+    .rpt-card-chart .rpt-card-body { height: 260px; }
+}
+
+@media (max-width: 768px) {
+    .rpt-app { padding: 14px; }
+
+    .rpt-header { flex-direction: column; align-items: stretch; }
+    .rpt-header-actions { width: 100%; }
+    .rpt-header-actions .rpt-btn { flex: 1; justify-content: center; }
+
+    .rpt-filters {
+        grid-template-columns: 1fr;
+        padding: 14px;
+    }
+    .rpt-filter-btn { width: 100%; }
+
+    .rpt-kpis {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+    .rpt-kpi { padding: 14px; }
+    .rpt-kpi-value { font-size: 22px; }
+
+    .rpt-card-chart .rpt-card-body { height: 220px; padding: 12px; }
+    .rpt-card-body { padding: 14px; }
+
+    .rpt-table { font-size: 12px; }
+    .rpt-table th, .rpt-table td { padding: 9px 10px; }
+
+    .rpt-analysis-grid { grid-template-columns: 1fr; }
+
+    .rpt-print-modal { padding: 0; }
+    .rpt-print-box { max-height: 100vh; border-radius: 0; }
+    .rpt-print-body { padding: 14px; }
+    .rpt-doc { padding: 20px 16px; }
+    .rpt-doc-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .rpt-doc-summary { grid-template-columns: 1fr 1fr; }
+    .rpt-doc-summary-item .val { font-size: 16px; }
+    .rpt-doc-table { font-size: 10px; }
+    .rpt-doc-table th, .rpt-doc-table td { padding: 6px 5px; }
+}
+
+@media (max-width: 480px) {
+    .rpt-kpis { grid-template-columns: 1fr; }
+    .rpt-doc-summary { grid-template-columns: 1fr; }
+    .rpt-table th, .rpt-table td { padding: 7px 6px; font-size: 11px; }
+}
+
+/* ================================================================
+   إضافات: الربح والتكلفة
+   ================================================================ */
+
+/* أيقونات إضافية */
+.rpt-rose    { background: #ffe4e6; color: #e11d48; }
+.rpt-emerald { background: #d1fae5; color: #059669; }
+.rpt-violet  { background: #ede9fe; color: #7c3aed; }
+
+/* بطاقات الربح */
+.rpt-kpis-profit {
+    grid-template-columns: repeat(3, 1fr);
+}
+.rpt-kpi-profit::before {
+    background: linear-gradient(90deg, #10b981, #059669) !important;
+}
+
+/* ألوان الربح في الجدول */
+.rpt-profit-pos strong { color: #059669; }
+.rpt-profit-neg strong { color: #dc2626; }
+
+/* الطباعة: ملخص الربح */
+.rpt-doc-summary-profit {
+    grid-template-columns: repeat(3, 1fr) !important;
+    margin-top: -10px;
+}
+.rpt-doc-summary-profit .val-rose    { color: #e11d48; }
+.rpt-doc-summary-profit .val-emerald { color: #059669; }
+.rpt-doc-summary-profit .val-violet  { color: #7c3aed; }
+
+/* الطباعة: تفصيل النوع */
+.rpt-doc-types {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+.rpt-doc-type {
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #e8ecf1;
+}
+.rpt-doc-type-input {
+    background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+    border-color: #c7d2fe;
+}
+.rpt-doc-type-surplus {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border-color: #fde68a;
+}
+.rpt-doc-type .type-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.rpt-doc-type-input .type-title   { color: #4f46e5; }
+.rpt-doc-type-surplus .type-title { color: #b45309; }
+.rpt-doc-type .type-values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 11px;
+    color: #4b5563;
+}
+.rpt-doc-type .type-values strong {
+    color: #111827;
+    font-weight: 700;
+}
+
+/* الموبايل */
+@media (max-width: 768px) {
+    .rpt-kpis-profit {
+        grid-template-columns: 1fr 1fr;
+    }
+    .rpt-doc-types {
+        grid-template-columns: 1fr;
+    }
+    .rpt-doc-summary-profit {
+        grid-template-columns: 1fr 1fr !important;
+    }
+}
+@media (max-width: 480px) {
+    .rpt-kpis-profit { grid-template-columns: 1fr; }
+    .rpt-doc-summary-profit { grid-template-columns: 1fr !important; }
+}
+
+/* ============ KPI المصروفات ============ */
+.rpt-kpis-expenses {
+    grid-template-columns: repeat(4, 1fr);
+}
+.rpt-kpi-expense {
+    background: #fff;
+    border-right: 4px solid #6366f1;
+}
+.rpt-kpi-net-profit {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    border-right: 4px solid #059669;
+}
+.rpt-kpi-net-profit .rpt-kpi-value {
+    color: #047857;
+    font-weight: 800;
+}
+.rpt-indigo { background: #eef2ff; color: #4338ca; }
+.rpt-orange { background: #fff7ed; color: #c2410c; }
+
+/* ============ المخزون ============ */
+.rpt-inventory-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding: 15px 20px;
+    background: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+}
+.rpt-inv-item {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 14px;
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+}
+.rpt-inv-item span {
+    font-size: 11.5px;
+    color: #667085;
+    margin-bottom: 4px;
+}
+.rpt-inv-item strong {
+    font-size: 16px;
+    color: #1f2d3d;
+}
+.rpt-inv-sell strong { color: #059669; }
+.rpt-inv-cost strong { color: #b45309; }
+.rpt-inv-profit {
+    background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+    border-color: #c4b5fd;
+}
+.rpt-inv-profit strong { color: #6d28d9; }
+
+/* ============ الطباعة ============ */
+.rpt-doc-summary-expenses {
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+}
+.rpt-doc-net {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+}
+.rpt-doc-section {
+    margin-top: 20px;
+    page-break-inside: avoid;
+}
+.rpt-doc-section h4 {
+    background: #1f2d3d;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    font-size: 12px;
+}
+
+/* استجابة للشاشات الصغيرة */
+@media (max-width: 1200px) {
+    .rpt-kpis-expenses { grid-template-columns: repeat(2, 1fr); }
+    .rpt-inventory-summary { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+    .rpt-kpis-expenses { grid-template-columns: 1fr; }
+    .rpt-inventory-summary { grid-template-columns: 1fr; }
+}
+
+/* ============ KPI المصروفات ============ */
+.rpt-kpis-expenses {
+    grid-template-columns: repeat(4, 1fr);
+}
+.rpt-kpi-expense {
+    background: #fff;
+    border-right: 4px solid #6366f1;
+}
+.rpt-kpi-net-profit {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    border-right: 4px solid #059669;
+}
+.rpt-kpi-net-profit .rpt-kpi-value {
+    color: #047857;
+    font-weight: 800;
+}
+.rpt-indigo { background: #eef2ff; color: #4338ca; }
+.rpt-orange { background: #fff7ed; color: #c2410c; }
+
+/* ============ المخزون ============ */
+.rpt-inventory-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding: 15px 20px;
+    background: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+}
+.rpt-inv-item {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 14px;
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+}
+.rpt-inv-item span {
+    font-size: 11.5px;
+    color: #667085;
+    margin-bottom: 4px;
+}
+.rpt-inv-item strong {
+    font-size: 16px;
+    color: #1f2d3d;
+}
+.rpt-inv-sell strong { color: #059669; }
+.rpt-inv-cost strong { color: #b45309; }
+.rpt-inv-profit {
+    background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+    border-color: #c4b5fd;
+}
+.rpt-inv-profit strong { color: #6d28d9; }
+
+/* ============ الطباعة ============ */
+.rpt-doc-summary-expenses {
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+}
+.rpt-doc-net {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+}
+.rpt-doc-section {
+    margin-top: 20px;
+    page-break-inside: avoid;
+}
+.rpt-doc-section h4 {
+    background: #1f2d3d;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    font-size: 12px;
+}
+
+/* استجابة للشاشات الصغيرة */
+@media (max-width: 1200px) {
+    .rpt-kpis-expenses { grid-template-columns: repeat(2, 1fr); }
+    .rpt-inventory-summary { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+    .rpt-kpis-expenses { grid-template-columns: 1fr; }
+    .rpt-inventory-summary { grid-template-columns: 1fr; }
+}
+
+/* ============ KPI المصروفات ============ */
+.rpt-kpis-expenses {
+    grid-template-columns: repeat(4, 1fr);
+}
+.rpt-kpi-expense {
+    background: #fff;
+    border-right: 4px solid #6366f1;
+}
+.rpt-kpi-net-profit {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    border-right: 4px solid #059669;
+}
+.rpt-kpi-net-profit .rpt-kpi-value {
+    color: #047857;
+    font-weight: 800;
+}
+.rpt-indigo { background: #eef2ff; color: #4338ca; }
+.rpt-orange { background: #fff7ed; color: #c2410c; }
+
+/* ============ المخزون ============ */
+.rpt-inventory-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding: 15px 20px;
+    background: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+}
+.rpt-inv-item {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 14px;
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+}
+.rpt-inv-item span {
+    font-size: 11.5px;
+    color: #667085;
+    margin-bottom: 4px;
+}
+.rpt-inv-item strong {
+    font-size: 16px;
+    color: #1f2d3d;
+}
+.rpt-inv-sell strong { color: #059669; }
+.rpt-inv-cost strong { color: #b45309; }
+.rpt-inv-profit {
+    background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+    border-color: #c4b5fd;
+}
+.rpt-inv-profit strong { color: #6d28d9; }
+
+/* ملخص حسب المصدر */
+.rpt-inventory-by-source {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 12px 20px;
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+}
+.rpt-inv-src {
+    border-radius: 8px;
+    padding: 10px 14px;
+    border: 1px solid #e5e7eb;
+}
+.rpt-inv-src-input {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+}
+.rpt-inv-src-surplus {
+    background: #fef3c7;
+    border-color: #fde68a;
+}
+.rpt-inv-src .src-head {
+    font-weight: 700;
+    font-size: 13px;
+    color: #1f2d3d;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.rpt-inv-src-input .src-head { color: #1e40af; }
+.rpt-inv-src-surplus .src-head { color: #92400e; }
+.rpt-inv-src .src-meta {
+    display: flex;
+    gap: 14px;
+    font-size: 11.5px;
+    color: #667085;
+    flex-wrap: wrap;
+}
+.rpt-inv-src .src-meta strong {
+    color: #1f2d3d;
+    font-weight: 700;
+}
+
+/* ============ الطباعة ============ */
+.rpt-doc-summary-expenses {
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+}
+.rpt-doc-net {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+}
+.rpt-doc-section {
+    margin-top: 20px;
+    page-break-inside: avoid;
+}
+.rpt-doc-section h4 {
+    background: #1f2d3d;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    font-size: 12px;
+}
+.rpt-doc-summary-sources {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+}
+
+/* استجابة للشاشات الصغيرة */
+@media (max-width: 1200px) {
+    .rpt-kpis-expenses { grid-template-columns: repeat(2, 1fr); }
+    .rpt-inventory-summary { grid-template-columns: repeat(2, 1fr); }
+    .rpt-inventory-by-source { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+    .rpt-kpis-expenses { grid-template-columns: 1fr; }
+    .rpt-inventory-summary { grid-template-columns: 1fr; }
+}
+</style>
