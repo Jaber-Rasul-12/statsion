@@ -34,7 +34,7 @@ class Price extends Model
         'input_id' => 'required|integer|exists:statsion_statsion_inputs,id',
 
         // ✅ السعر: عدد صحيح، بدون كسور، سقف bigInteger
-        'selling_price' => 'required|integer|min:0|max:9223372036854775807',
+        'selling_price' => 'required|integer|max:9223372036854775807',
 
         // ✅ الحالة: boolean (0 أو 1)
         'status' => 'required|boolean',
