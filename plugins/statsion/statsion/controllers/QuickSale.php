@@ -103,53 +103,56 @@ class QuickSale extends Controller
     // ================================================================
     //  متبقي كل خزان
     // ================================================================
-    protected function getTanksWithResidual()
-    {
-        $tanks = Tank::all();
-        $result = [];
+protected function getTanksWithResidual()
+{
+    $tanks  = Tank::all();
+    $result = [];
 
-        foreach ($tanks as $tank) {
-            $inputsQt = Input::where('tank_id', $tank->id)->sum('qt') ?? 0;
+    foreach ($tanks as $tank) {
+        // MySQL يُرجع sum() كنص → نحوّله إلى float صراحةً
+        $inputsQt = (float) (Input::where('tank_id', $tank->id)->sum('qt') ?? 0);
 
-            $consumedQt = Point::whereNotNull('input_id')
-                ->whereHas('input', function ($q) use ($tank) {
-                    $q->where('tank_id', $tank->id);
-                })->sum('qt') ?? 0;
+        $consumedQt = (float) (Point::whereNotNull('input_id')
+            ->whereHas('input', function ($q) use ($tank) {
+                $q->where('tank_id', $tank->id);
+            })
+            ->sum('qt') ?? 0);
 
-            $surplusIn = Surplu::where('tank_to_id', $tank->id)->sum('qt') ?? 0;
+        $surplusIn = (float) (Surplu::where('tank_to_id', $tank->id)->sum('qt') ?? 0);
 
-            $surplusSold = Point::whereNotNull('surplus_id')
-                ->whereHas('surplu', function ($q) use ($tank) {
-                    $q->where('tank_to_id', $tank->id);
-                })->sum('qt') ?? 0;
+        $surplusSold = (float) (Point::whereNotNull('surplus_id')
+            ->whereHas('surplu', function ($q) use ($tank) {
+                $q->where('tank_to_id', $tank->id);
+            })
+            ->sum('qt') ?? 0);
 
-            $surplusOut = Surplu::where('tank_from_id', $tank->id)->sum('qt') ?? 0;
+        $surplusOut = (float) (Surplu::where('tank_from_id', $tank->id)->sum('qt') ?? 0);
 
-            $residual = $inputsQt - $consumedQt + $surplusIn - $surplusSold;
-
-            if ($residual < 0) {
-                $residual = 0;
-            }
-
-            $result[] = [
-                'tank_id'      => $tank->id,
-                'tank_name'    => $tank->name,
-                'capacity'     => $tank->capacity,
-                'inputs_qt'    => $inputsQt,
-                'consumed'     => $consumedQt,
-                'surplus_in'   => $surplusIn,
-                'surplus_sold' => $surplusSold,
-                'surplus_out'  => $surplusOut,
-                'residual'     => $residual,
-                'percent'      => $tank->capacity > 0
-                    ? round(($residual / $tank->capacity) * 100, 1)
-                    : 0,
-            ];
+        $residual = $inputsQt - $consumedQt + $surplusIn - $surplusSold;
+        if ($residual < 0) {
+            $residual = 0.0;
         }
 
-        return $result;
+        $capacity = (float) $tank->capacity;
+
+        $result[] = [
+            'tank_id'      => (int) $tank->id,
+            'tank_name'    => (string) $tank->name,
+            'capacity'     => $capacity,
+            'inputs_qt'    => $inputsQt,
+            'consumed'     => $consumedQt,
+            'surplus_in'   => $surplusIn,
+            'surplus_sold' => $surplusSold,
+            'surplus_out'  => $surplusOut,
+            'residual'     => $residual,
+            'percent'      => $capacity > 0
+                ? round(($residual / $capacity) * 100, 1)
+                : 0.0,
+        ];
     }
 
+    return $result;
+}
     // ================================================================
     //  الفوائض المتاحة (status = 1 وبها كمية متبقية)
     // ================================================================
