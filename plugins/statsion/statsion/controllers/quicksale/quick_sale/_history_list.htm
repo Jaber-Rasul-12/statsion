@@ -1,6 +1,13 @@
 <div class="history-items">
 
-    <?php foreach ($points as $point): ?>
+
+    <?php if($points->isEmpty()): ?>
+        <div class="empty-products">
+            <i class="fas fa-inbox fa-3x"></i>
+            <p>لا توجد عمليات بعد</p>
+        </div>
+    <?php else: ?>
+  <?php foreach ($points as $point): ?>
         <?php
             // تحديد النوع والسعر
             $isSurplus = !empty($point->surplus_id);
@@ -49,11 +56,8 @@
             </div>
         </div>
     <?php endforeach; ?>
-
-    <?php if (count($points) === 0): ?>
-        <div class="empty-products">
-            <i class="fas fa-inbox fa-3x"></i>
-            <p>لا توجد عمليات بعد</p>
-        </div>
+      
     <?php endif; ?>
+    
+  
 </div>
