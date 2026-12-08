@@ -43,6 +43,7 @@ return [
         'employee_contracts' => 'Employee Contracts',
 'create_and_new'=>'Create and new',
         'create_and_print'=>'Create and print',
+        'save_and_print'=>'Save and print'
     ],
     'tabs' => [
         'general' => 'General',

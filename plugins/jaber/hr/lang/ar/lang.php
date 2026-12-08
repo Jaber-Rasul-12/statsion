@@ -43,6 +43,8 @@ return [
         'employee_contracts' => 'عقود الموظفين',
         'create_and_new'=>'إنشاء و جديد',
         'create_and_print'=>'إنشاء و طباعة',
+        'save_and_print'=>'حفظ و طباعة'
+
     ],
     'tabs' => [
         'general' => 'عام',

@@ -38,14 +38,14 @@ class EmployeeContracts extends Controller
 
     public function preview($id = null)
 {
-    $this->addCss('/plugins/jaber/hr/assets/css/contract.css', 'Jaber.Hr');
+    // $this->addCss('/plugins/jaber/hr/assets/css/contract.css', 'Jaber.Hr');
     // نستخدم preview الافتراضي لعرض الصفحة، لكن القالب سيستدعي partial العقد
     return parent::preview($id);
 }
 
 public function printall($id = null)
 {
-    $this->addCss('/plugins/jaber/hr/assets/css/contract.css', 'Jaber.Hr');
+    // $this->addCss('/plugins/jaber/hr/assets/css/contract.css', 'Jaber.Hr');
     $this->pageTitle = 'طباعة العقود';
 
     $with = [
@@ -78,7 +78,7 @@ public function printall($id = null)
 public function print($id = null)
 {
 
-$this->addCss('/plugins/jaber/hr/assets/css/contract.css', 'Jaber.Hr');
+// $this->addCss('/plugins/jaber/hr/assets/css/contract.css', 'Jaber.Hr');
     if (!$id) {
         return \Backend::redirect('jaber/hr/employeecontracts');
     }
