@@ -310,7 +310,7 @@ $model->basic_salary = $level->amount;
 .header-center { text-align: center; }
 
 .logo-circle {
-    width: 82px; height: 82px; margin: 0 auto 10px; border-radius: 50%; position: relative;
+    width: 100px; height: 100px; margin: 0 auto 10px; border-radius: 50%; position: relative;
     display: flex; align-items: center; justify-content: center;
     background: radial-gradient(circle at 30% 30%, var(--gold-1) 0%, var(--gold-2) 35%, var(--gold-3) 70%, var(--gold-4) 100%);
     box-shadow:
@@ -504,6 +504,9 @@ $model->basic_salary = $level->amount;
 /* ============================================================
    Print — ضغط كامل لصفحة A4 واحدة مع الحفاظ على التصميم 3D
    ============================================================ */
+/* ============================================================
+   Print — خط أكبر + صفحة واحدة + التصميم 3D محفوظ
+   ============================================================ */
 @media print {
 
     /* 1) إخفاء عناصر الواجهة */
@@ -514,7 +517,7 @@ $model->basic_salary = $level->amount;
         display: none !important;
     }
 
-    /* 2) هوامش صفحة ضيقة جداً */
+    /* 2) هوامش صفحة ضيقة */
     @page { size: A4; margin: 4mm 5mm; }
     html, body {
         margin: 0 !important; padding: 0 !important;
@@ -554,14 +557,14 @@ $model->basic_salary = $level->amount;
         box-shadow: none !important; border-radius: 0 !important;
     }
 
-    /* 6) ===== العقد — ضغط شامل ===== */
+    /* 6) ===== العقد — خط أكبر + ضغط ذكي ===== */
     .contract-page {
         margin: 0 !important;
-        padding: 3.5mm 4mm 3mm !important;
+        padding: 4mm 4.5mm 3.5mm !important;
         max-width: 100% !important;
         width: 100% !important;
-        font-size: 7.5px !important;
-        line-height: 1.3 !important;
+        font-size: 8.5px !important;         /* ⬆ من 7.5 */
+        line-height: 1.35 !important;        /* ⬆ من 1.3 */
         border-radius: 4px !important;
         border: 1px solid rgba(212,175,55,.35) !important;
         box-shadow:
@@ -576,50 +579,50 @@ $model->basic_salary = $level->amount;
         box-shadow: 0 1px 3px rgba(212,175,55,.3) !important;
     }
 
-    /* 7) الترويسة — مصغّرة جداً */
+    /* 7) الترويسة */
     .contract-header {
-        padding: 5px 8px !important;
-        gap: 5px !important;
+        padding: 6px 10px !important;
+        gap: 6px !important;
         border-radius: 5px !important;
         box-shadow: 0 1px 3px rgba(31,45,61,.05), inset 0 1px 0 rgba(255,255,255,.9) !important;
     }
     .logo-circle {
-        width: 34px !important; height: 34px !important;
-        margin-bottom: 1px !important;
+        width: 45px !important; height: 45px !important;
+        margin-bottom: 2px !important;
         box-shadow:
             inset 0 1px 2px rgba(255,255,255,.85),
             inset 0 -1px 3px rgba(139,90,0,.3),
             0 1px 4px rgba(184,134,11,.25) !important;
     }
     .logo-circle::after { inset: 2px !important; border-width: 1px !important; }
-    .doc-title { font-size: 12px !important; letter-spacing: 1px !important; }
-    .company-name { font-size: 8.5px !important; }
-    .company-sub { font-size: 6.5px !important; margin-top: 1px !important; }
-    .meta-row { font-size: 6.5px !important; padding: 1px 0 !important; }
+    .doc-title { font-size: 14px !important; letter-spacing: 1.5px !important; }
+    .company-name { font-size: 12px !important; }
+    .company-sub { font-size: 10px !important; margin-top: 1px !important; }
+    .meta-row { font-size: 10px !important; padding: 1.5px 0 !important; }
 
     /* 8) الفاصل الذهبي */
-    .gold-divider { margin: 4px 0 5px !important; gap: 5px !important; }
+    .gold-divider { margin: 5px 0 6px !important; gap: 6px !important; }
     .gold-divider::before, .gold-divider::after { height: 1px !important; }
     .gold-divider span {
-        width: 6px !important; height: 6px !important;
+        width: 7px !important; height: 7px !important;
         box-shadow: inset 0 1px 1px rgba(255,255,255,.9), 0 1px 2px rgba(184,134,11,.4) !important;
     }
 
     /* 9) الأطراف */
-    .parties { gap: 4px !important; margin-bottom: 5px !important; }
+    .parties { gap: 5px !important; margin-bottom: 6px !important; }
     .party-card {
-        padding: 4px 6px !important;
+        padding: 5px 7px !important;
         border-radius: 5px !important;
         box-shadow: 0 1px 3px rgba(31,45,61,.05), inset 0 1px 0 rgba(255,255,255,.9) !important;
     }
     .party-label {
-        font-size: 6px !important; padding: 1px 5px !important;
+        font-size: 6.5px !important; padding: 1.5px 6px !important;
         box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 1px 2px rgba(31,45,61,.22) !important;
     }
-    .party-title { font-size: 7.5px !important; margin: 2px 0 3px !important; }
-    .party-list li { font-size: 6.5px !important; padding: 1px 0 !important; }
+    .party-title { font-size: 8.5px !important; margin: 2px 0 4px !important; }
+    .party-list li { font-size: 7.5px !important; padding: 1.5px 0 !important; }
     .party-divider {
-        width: 18px !important; height: 18px !important; font-size: 7px !important;
+        width: 20px !important; height: 20px !important; font-size: 8px !important;
         box-shadow:
             inset 0 1px 2px rgba(255,255,255,.18),
             inset 0 -1px 2px rgba(0,0,0,.4),
@@ -628,9 +631,9 @@ $model->basic_salary = $level->amount;
 
     /* 10) العناوين */
     .section-heading {
-        font-size: 8.5px !important;
-        margin: 5px 0 3px !important;
-        padding: 2px 7px !important;
+        font-size: 9.5px !important;
+        margin: 6px 0 4px !important;
+        padding: 3px 8px !important;
         border-radius: 3px 0 3px 0 !important;
         box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 1px 2px rgba(31,45,61,.04) !important;
     }
@@ -639,97 +642,110 @@ $model->basic_salary = $level->amount;
         box-shadow: 0 1px 2px rgba(184,134,11,.35) !important;
     }
 
-    /* 11) شبكة المعلومات — 3 أعمدة × صفين */
-    .info-grid { gap: 3px !important; }
+    /* 11) شبكة المعلومات */
+    .info-grid { gap: 4px !important; }
     .info-item {
-        padding: 3px 5px !important;
+        padding: 4px 6px !important;
         border-radius: 4px !important;
-        gap: 0 !important;
+        gap: 1px !important;
         box-shadow: 0 1px 2px rgba(31,45,61,.04), inset 0 1px 0 rgba(255,255,255,.9) !important;
     }
-    .info-item span { font-size: 6px !important; }
-    .info-item strong { font-size: 7.5px !important; }
+    .info-item span { font-size: 7px !important; }
+    .info-item strong { font-size: 8.5px !important; }
     .info-item.highlight {
         box-shadow:
             inset 0 1px 0 rgba(255,255,255,.9),
             0 1px 4px rgba(212,175,55,.22) !important;
     }
-    .info-item.highlight strong { font-size: 9px !important; }
+    .info-item.highlight strong { font-size: 10px !important; }
 
-    /* 12) البنود — ضغط شديد */
+    /* 12) البنود */
     .terms .clause {
-        grid-template-columns: 18px 1fr !important;
-        gap: 4px !important;
-        padding: 2px 0 !important;
+        grid-template-columns: 20px 1fr !important;
+        gap: 5px !important;
+        padding: 3px 0 !important;
         border-bottom: 1px dashed #ece6d6 !important;
     }
     .clause-num {
-        width: 18px !important; height: 18px !important; font-size: 6.5px !important;
+        width: 20px !important; height: 20px !important; font-size: 7.5px !important;
         box-shadow:
             inset 0 1px 1px rgba(255,255,255,.85),
             inset 0 -1px 1px rgba(139,90,0,.35),
             0 1px 2px rgba(184,134,11,.28) !important;
     }
-    .clause-body h3 { font-size: 7.5px !important; margin: 0 0 1px !important; }
+    .clause-body h3 { font-size: 8.5px !important; margin: 0 0 1.5px !important; }
     .clause-body p {
-        font-size: 6.8px !important;
-        line-height: 1.3 !important;
-        margin: 0 0 1px !important;
+        font-size: 7.5px !important;
+        line-height: 1.35 !important;
+        margin: 0 0 2px !important;
         text-align: justify !important;
     }
     .clause-body ul {
-        font-size: 6.8px !important;
-        line-height: 1.3 !important;
-        margin: 0 10px 0 0 !important;
+        font-size: 7.5px !important;
+        line-height: 1.35 !important;
+        margin: 1px 10px 0 0 !important;
         padding: 0 !important;
     }
-    .clause-body ul li { margin-bottom: 0 !important; }
+    .clause-body ul li { margin-bottom: 1px !important; }
 
     /* 13) الشروط الإضافية / الإنهاء / الإقرار */
     .extra-terms {
-        padding: 3px 6px !important; margin-top: 3px !important;
-        font-size: 6.8px !important; border-radius: 4px !important;
+        padding: 4px 7px !important; margin-top: 4px !important;
+        font-size: 7.5px !important; border-radius: 4px !important;
         box-shadow: 0 1px 2px rgba(31,45,61,.04) !important;
     }
-    .extra-terms h3 { font-size: 7.5px !important; margin-bottom: 1px !important; }
+    .extra-terms h3 { font-size: 8.5px !important; margin-bottom: 2px !important; }
 
     .termination-box {
-        padding: 3px 6px !important; margin-top: 3px !important;
-        font-size: 6.8px !important; border-radius: 4px !important;
+        padding: 4px 7px !important; margin-top: 4px !important;
+        font-size: 7.5px !important; border-radius: 4px !important;
         box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 1px 2px rgba(192,57,43,.12) !important;
     }
 
     .acknowledgement {
-        padding: 3px 6px !important; margin-top: 4px !important;
-        font-size: 6.8px !important; border-radius: 4px !important;
+        padding: 4px 7px !important; margin-top: 5px !important;
+        font-size: 7.5px !important; border-radius: 4px !important;
         box-shadow:
             inset 0 1px 0 rgba(255,255,255,.9),
             0 1px 3px rgba(184,134,11,.15) !important;
     }
 
-    /* 14) التوقيعات */
-    .signatures { gap: 4px !important; margin-top: 50px !important; margin-bottom: 50px !important; }
+    /* 14) التوقيعات — مساحة توقيع مريحة بدون فيضان */
+    .signatures {
+        gap: 6px !important;
+        margin-top: 12px !important;      /* ⬇ من 50px */
+        margin-bottom: 8px !important;    /* ⬇ من 50px */
+    }
     .sig-card {
-        padding: 10px 15px !important;
-        border-radius: 5px !important;
+        padding: 8px 10px !important;
+        border-radius: 6px !important;
         box-shadow: 0 1px 3px rgba(31,45,61,.05), inset 0 1px 0 rgba(255,255,255,.9) !important;
     }
     .sig-role {
-        font-size: 6px !important; padding: 10px 16px !important ; margin-bottom: 10px;
+        font-size: 7px !important;
+        padding: 4px 12px !important;     /* ⬇ من 10px 16px */
+        margin-bottom: 6px !important;
         box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 1px 2px rgba(31,45,61,.22) !important;
     }
-    .sig-name { font-size: 7px !important; margin: 2px 0 8px !important; min-height: 8px !important; }
-    .sig-line { height: 10px !important; margin: 0 4px 3px !important; }
-    .sig-caption { font-size: 10px !important; margin-bottom: 10px !important; }
-    .sig-date { font-size: 10px !important; }
+    .sig-name {
+        font-size: 8.5px !important;
+        margin: 4px 0 12px !important;    /* مساحة للتوقيع اليدوي */
+        min-height: 10px !important;
+    }
+    .sig-line {
+        height: 1.5px !important;
+        margin: 0 4px 4px !important;
+    }
+    .sig-caption { font-size: 8px !important; margin-bottom: 4px !important; }
+    .sig-date { font-size: 8px !important; }
 
     /* 15) التذييل */
     .contract-footer {
-        margin-top: 4px !important; padding-top: 2px !important;
-        font-size: 5.5px !important;
+        margin-top: 5px !important; padding-top: 3px !important;
+        font-size: 6.5px !important;
     }
 
-    /* 16) منع كسر العناصر الأساسية */
+    /* 16) منع كسر العناصر */
     .signatures, .parties, .info-grid,
     .extra-terms, .termination-box, .acknowledgement {
         page-break-inside: avoid !important;
