@@ -24,6 +24,7 @@ $fmtMoney = function ($v) use ($currency) {
 $today   = \Carbon\Carbon::now()->format('Y-m-d');
 $contractNo = 'jir-' . str_pad($model->id, 6, '0', STR_PAD_LEFT);
 $fullName   = trim($employee->first_name . ' ' . $employee->last_name);
+$model->basic_salary = $level->amount;
 ?>
 
 <div class="contract-page" dir="rtl">
