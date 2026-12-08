@@ -7,7 +7,10 @@ columns:
         type: text
     status:
         label: 'statsion.statsion::lang.model.price.status'
-        type: text
+        type: jaber-list-switch
+        icon: true
+        text-color: true
+        font-size: 20
     created_at:
         label: 'statsion.statsion::lang.model.price.created_at'
         type: datetime
