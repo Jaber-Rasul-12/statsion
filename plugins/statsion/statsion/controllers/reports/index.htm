@@ -979,10 +979,11 @@
    Print styles
    ================================================================ */
 @media print {
-    @page { size: A4; margin: 12mm 10mm; }
+    @page { size: A4; margin: 10mm 10mm; }
 
     body * { visibility: hidden; }
     .rpt-print-modal, .rpt-print-modal * { visibility: visible; }
+
     .rpt-print-modal {
         position: absolute !important;
         inset: 0 !important;
@@ -996,18 +997,276 @@
         box-shadow: none !important;
         border-radius: 0 !important;
         overflow: visible !important;
+        max-width: 100% !important;
+        width: 100% !important;
     }
     .rpt-print-bar { display: none !important; }
-    .rpt-print-body { padding: 0 !important; background: #fff !important; overflow: visible !important; }
-    .rpt-doc { box-shadow: none !important; padding: 0 !important; }
-    .rpt-doc-table thead { display: table-header-group; }
-    .rpt-doc-table tr { page-break-inside: avoid; }
-    .rpt-doc-foot {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
+    .rpt-print-body {
+        padding: 0 !important;
+        background: #fff !important;
+        overflow: visible !important;
     }
+    .rpt-doc {
+        padding: 0 !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+    }
+
+    /* منع كسر الأقسام المهمة */
+    .rpt-doc-section,
+    .rpt-doc-hero,
+    .rpt-doc-head {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* إجبار طباعة الخلفيات */
+    .rpt-doc,
+    .rpt-doc *,
+    .rpt-doc *::before,
+    .rpt-doc *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+    }
+
+    /* ================================================================
+   Print Document — تصميم احترافي
+   ================================================================ */
+.rpt-doc {
+    background: #fff;
+    color: #1f2937;
+    font-family: 'Segoe UI', 'Tahoma', system-ui, sans-serif;
+    padding: 32px 36px;
+    max-width: 210mm;
+    margin: 0 auto;
+    font-size: 11.5px;
+    line-height: 1.55;
+    direction: rtl;
+}
+
+/* ---------- الترويسة ---------- */
+.rpt-doc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 18px;
+    border-bottom: 2px solid #111827;
+    margin-bottom: 20px;
+    gap: 24px;
+    position: relative;
+}
+.rpt-doc-head::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; right: 0;
+    width: 100px; height: 2px;
+    background: linear-gradient(90deg, #d4af37, #b8860b);
+}
+.rpt-doc-brand {
+    display: flex; align-items: center; gap: 12px;
+}
+.rpt-doc-logo {
+    width: 48px; height: 48px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #111827 0%, #374151 100%);
+    color: #fbbf24;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(17,24,39,.15);
+}
+.rpt-doc-brand h2 {
+    margin: 0; font-size: 18px; font-weight: 800;
+    color: #111827; letter-spacing: -.01em;
+}
+.rpt-doc-brand p {
+    margin: 2px 0 0; font-size: 10px; color: #6b7280;
+    text-transform: uppercase; letter-spacing: .06em; font-weight: 600;
+}
+.rpt-doc-meta { text-align: left; }
+.rpt-doc-meta h3 {
+    margin: 0 0 6px; font-size: 15px; font-weight: 700; color: #111827;
+}
+.rpt-doc-meta-row {
+    display: flex; flex-direction: column; gap: 3px;
+    font-size: 10px; color: #6b7280;
+}
+.rpt-doc-meta-row span {
+    display: flex; align-items: center; gap: 5px; justify-content: flex-end;
+}
+.rpt-doc-meta-row i { font-size: 10px; color: #9ca3af; }
+
+/* ---------- Hero Banner (صافي الربح) ---------- */
+.rpt-doc-hero {
+    background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+    color: #fff;
+    padding: 20px 24px;
+    border-radius: 10px;
+    margin-bottom: 22px;
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 20px;
+}
+.rpt-doc-hero::before {
+    content: '';
+    position: absolute; top: -50%; right: -20%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(255,255,255,.08) 0%, transparent 70%);
+    border-radius: 50%;
+}
+.rpt-doc-hero.hero-neg {
+    background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
+}
+.rpt-doc-hero .hero-label {
+    font-size: 11px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .1em;
+    opacity: .85; margin-bottom: 4px;
+}
+.rpt-doc-hero .hero-value {
+    font-size: 28px; font-weight: 900;
+    letter-spacing: -.02em; line-height: 1.1;
+    position: relative; z-index: 1;
+}
+.rpt-doc-hero .hero-sub {
+    display: flex; gap: 20px;
+    font-size: 10.5px; position: relative; z-index: 1;
+}
+.rpt-doc-hero .hero-sub strong {
+    font-weight: 700;
+    background: rgba(255,255,255,.15);
+    padding: 2px 8px; border-radius: 4px;
+}
+.rpt-doc-hero > div:first-child { flex: 1; }
+
+/* ---------- الأقسام ---------- */
+.rpt-doc-section {
+    margin-bottom: 18px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+.rpt-doc-title {
+    display: flex; align-items: center; gap: 8px;
+    margin: 0 0 10px; padding-bottom: 6px;
+    border-bottom: 1.5px solid #e5e7eb;
+    font-size: 11.5px; font-weight: 800;
+    color: #111827;
+    text-transform: uppercase; letter-spacing: .05em;
+}
+.rpt-doc-title i { color: #b8860b; font-size: 12px; }
+
+/* ---------- شبكة KPI ---------- */
+.rpt-doc-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+.rpt-doc-kpis.kpis-3 { grid-template-columns: repeat(3, 1fr); }
+
+.rpt-kpi-card {
+    padding: 10px 12px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 7px;
+    border-right: 3px solid #6b7280;
+    display: flex; flex-direction: column; gap: 3px;
+}
+.rpt-kpi-card .kpi-lbl {
+    font-size: 9px; font-weight: 600; color: #6b7280;
+    text-transform: uppercase; letter-spacing: .04em;
+}
+.rpt-kpi-card .kpi-val {
+    font-size: 14px; font-weight: 800; color: #111827;
+    letter-spacing: -.01em; line-height: 1.15;
+}
+
+.rpt-kpi-card.kpi-info {
+    border-right-color: #3b82f6;
+    background: linear-gradient(135deg, #fff 0%, #f9fbff 100%);
+}
+.rpt-kpi-card.kpi-info .kpi-val { color: #1e3a8a; }
+
+.rpt-kpi-card.kpi-cost {
+    border-right-color: #dc2626;
+    background: linear-gradient(135deg, #fff 0%, #fef7f7 100%);
+}
+.rpt-kpi-card.kpi-cost .kpi-val { color: #991b1b; }
+
+.rpt-kpi-card.kpi-profit {
+    border-right-color: #059669;
+    background: linear-gradient(135deg, #fff 0%, #f0fdf4 100%);
+}
+.rpt-kpi-card.kpi-profit .kpi-val { color: #065f46; }
+
+.rpt-kpi-card.kpi-violet {
+    border-right-color: #7c3aed;
+    background: linear-gradient(135deg, #fff 0%, #faf5ff 100%);
+}
+.rpt-kpi-card.kpi-violet .kpi-val { color: #5b21b6; }
+
+.rpt-kpi-card.kpi-total-cost {
+    border-right-color: #111827;
+    background: linear-gradient(135deg, #fff 0%, #f3f4f6 100%);
+}
+.rpt-kpi-card.kpi-total-cost .kpi-val { color: #111827; }
+
+/* ---------- المصادر ---------- */
+.rpt-doc-sources {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+.source-card {
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid;
+}
+.source-card.source-input {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border-color: #93c5fd;
+}
+.source-card.source-surplus {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border-color: #fcd34d;
+}
+.source-head {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 11px; font-weight: 800; margin-bottom: 8px;
+    text-transform: uppercase; letter-spacing: .04em;
+}
+.source-input .source-head   { color: #1e40af; }
+.source-surplus .source-head { color: #92400e; }
+.source-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+}
+.source-input .source-dot   { background: #3b82f6; }
+.source-surplus .source-dot { background: #d97706; }
+.source-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4px 8px; font-size: 9.5px;
+}
+.source-grid > div {
+    display: flex; justify-content: space-between;
+    align-items: baseline; padding: 2px 0;
+    border-bottom: 1px dotted rgba(0,0,0,.08);
+}
+.source-grid span { color: #6b7280; font-weight: 500; }
+.source-grid strong { color: #111827; font-weight: 700; }
+.source-grid .src-profit strong {
+    color: #059669; font-size: 10.5px;
+}
+
+/* ---------- التذييل ---------- */
+.rpt-doc-foot {
+    display: flex; justify-content: space-between;
+    align-items: center;
+    margin-top: 20px; padding-top: 10px;
+    border-top: 1px solid #e5e7eb;
+    font-size: 9px; color: #9ca3af;
+}
+.rpt-doc-foot span:first-child {
+    font-weight: 700; color: #6b7280;
+}
 }
 
 /* ================================================================
@@ -1456,6 +1715,8 @@
     .rpt-kpis-expenses { grid-template-columns: 1fr; }
     .rpt-inventory-summary { grid-template-columns: 1fr; }
 }
+
+
 </style>
 
 
@@ -1869,187 +2130,331 @@ $(document).ready(function () {
         },
 
         // ============================================================
-        //  الطباعة
-        // ============================================================
-        printReport: function () {
-            var data = this.currentData;
+//  الطباعة — مبسّطة وواضحة
+// ============================================================
+// ============================================================
+//  الطباعة — احترافية مع Hero Banner
+// ============================================================
+// printReport: function () {
+//     var data = this.currentData;
 
-            if (!data || !data.points || data.points.length === 0) {
-                this.showError('لا توجد بيانات للطباعة');
-                return;
-            }
+//     if (!data || !data.points || data.points.length === 0) {
+//         this.showError('لا توجد بيانات للطباعة');
+//         return;
+//     }
 
-            var now = new Date().toLocaleString('ar-EG');
-            var typeLabel = this.getTypeLabel();
+//     var now           = new Date().toLocaleString('ar-EG');
+//     var typeLabel     = this.getTypeLabel();
+//     var s             = data.summary;
+//     var bt            = data.by_type;
+//     var showExpenses  = data.expenses && data.expenses.show;
+//     var hasInventory  = data.inventory && data.inventory.rows && data.inventory.rows.length > 0;
 
-            var html =
-                '<div class="rpt-doc">' +
+//     // الرقم الأهم: صافي الربح النهائي (أو العادي)
+//     var netProfit = showExpenses ? s.net_profit_after_expenses : s.total_profit;
+//     var netLabel  = showExpenses ? 'صافي الربح النهائي' : 'صافي الربح';
+//     var isNeg     = parseFloat(String(netProfit).replace(/,/g, '')) < 0;
 
-                    // ----- رأس -----
-                    '<div class="rpt-doc-head">' +
-                        '<div class="rpt-doc-brand">' +
-                            '<div class="rpt-doc-logo"><i class="icon icon-gas-pump"></i></div>' +
-                            '<div>' +
-                                '<h2>الكازية</h2>' +
-                                '<p>نظام إدارة المبيعات</p>' +
-                            '</div>' +
-                        '</div>' +
-                        '<div class="rpt-doc-head-right">' +
-                            '<h3>تقرير المبيعات والأرباح</h3>' +
-                            '<p>' + reports.escapeHtml(typeLabel) + '</p>' +
-                            '<p>' + reports.escapeHtml(now) + '</p>' +
-                        '</div>' +
+//     var html = '<div class="rpt-doc">';
+
+//     // ═════════════ 1) الترويسة ═════════════
+//     html +=
+//         '<header class="rpt-doc-head">' +
+//             '<div class="rpt-doc-brand">' +
+//                 '<div class="rpt-doc-logo"><i class="icon icon-gas-pump"></i></div>' +
+//                 '<div>' +
+//                     '<h2>الكازية</h2>' +
+//                     '<p>نظام إدارة المبيعات</p>' +
+//                 '</div>' +
+//             '</div>' +
+//             '<div class="rpt-doc-meta">' +
+//                 '<h3>تقرير المبيعات والأرباح</h3>' +
+//                 '<div class="rpt-doc-meta-row">' +
+//                     '<span><i class="icon icon-calendar"></i> ' + reports.escapeHtml(typeLabel) + '</span>' +
+//                     '<span><i class="icon icon-clock"></i> ' + reports.escapeHtml(now) + '</span>' +
+//                 '</div>' +
+//             '</div>' +
+//         '</header>';
+
+//     // ═════════════ 2) Hero — صافي الربح ═════════════
+//     html +=
+//         '<div class="rpt-doc-hero' + (isNeg ? ' hero-neg' : '') + '">' +
+//             '<div>' +
+//                 '<div class="hero-label">' + netLabel + '</div>' +
+//                 '<div class="hero-value">' + netProfit + '</div>' +
+//             '</div>' +
+//             '<div class="hero-sub">' +
+//                 '<span>هامش الربح: <strong>' + s.profit_margin + '%</strong></span>' +
+//             '</div>' +
+//         '</div>';
+
+
+//             // ═════════════ 3) الإيرادات ═════════════
+//     html +=
+//         '<section class="rpt-doc-section">' +
+//             '<h4 class="rpt-doc-title"><i class="icon icon-coins"></i> عمليات البيع </h4>' +
+//             '<div class="rpt-doc-kpis">' +
+//                 '<div class="rpt-kpi-card kpi-info"><span class="kpi-lbl">إجمالي الكمية</span><strong class="kpi-val">' + s.total_quantity + '</strong></div>' +
+//                 '<div class="rpt-kpi-card kpi-info"><span class="kpi-lbl">تكلفة البيع</span><strong class="kpi-val">' +  s.total_cost + '</strong></div>' +
+//                 '<div class="rpt-kpi-card kpi-info"><span class="kpi-lbl">إجمالي المبيعات</span><strong class="kpi-val">' + s.total_sales + '</strong></div>' +
+//                 '<div class="rpt-kpi-card kpi-info"><span class="kpi-lbl">الربح</span><strong class="kpi-val">' + s.total_profit + '</strong></div>' +
+//             '</div>' +
+//         '</section>';
+//         // ═════════════ 4) التكاليف والمصروفات ═════════════
+//         html +=
+//             '<section class="rpt-doc-section">' +
+//                 '<h4 class="rpt-doc-title"><i class="icon icon-wallet"></i> التكاليف والمصروفات</h4>' +
+//                 '<div class="rpt-doc-kpis">';
+    
+//         if (showExpenses) {
+//             html +=
+//                 '<div class="rpt-kpi-card kpi-cost"><span class="kpi-lbl">تكلفة المبيعات</span><strong class="kpi-val">' + s.total_cost + '</strong></div>' +
+//                 '<div class="rpt-kpi-card kpi-cost"><span class="kpi-lbl">الرواتب</span><strong class="kpi-val">' + s.total_salaries + '</strong></div>' +
+//                 '<div class="rpt-kpi-card kpi-cost"><span class="kpi-lbl">المشتريات</span><strong class="kpi-val">' + s.total_purchases + '</strong></div>' +
+//                 '<div class="rpt-kpi-card kpi-total-cost"><span class="kpi-lbl">إجمالي المصروفات</span><strong class="kpi-val">' + s.total_expenses + '</strong></div>';
+//         } else {
+//             html +=
+//                 '<div class="rpt-kpi-card kpi-cost"><span class="kpi-lbl">تكلفة المبيعات</span><strong class="kpi-val">' + s.total_cost + '</strong></div>' +
+//                 '<div class="rpt-kpi-card kpi-profit"><span class="kpi-lbl">صافي الربح</span><strong class="kpi-val">' + s.total_profit + '</strong></div>' +
+//                 '<div class="rpt-kpi-card kpi-info"><span class="kpi-lbl">هامش الربح</span><strong class="kpi-val">' + s.profit_margin + '%</strong></div>';
+//         }
+    
+//         html += '</div></section>';
+//     // ═════════════ 3) الإيرادات ═════════════
+//     html +=
+//         '<section class="rpt-doc-section">' +
+//             '<h4 class="rpt-doc-title"><i class="icon icon-coins"></i> الحساب النهائي </h4>' +
+//             '<div class="rpt-doc-kpis">' +
+//                 '<div class="rpt-kpi-card kpi-info"><span class="kpi-lbl"> المصروفات</span><strong class="kpi-val">' + s.total_expenses + '</strong></div>' +
+//                 '<div class="rpt-kpi-card kpi-info"><span class="kpi-lbl">الإيرادات</span><strong class="kpi-val">' +  s.total_sales + '</strong></div>' +
+//                 '<div class="rpt-kpi-card kpi-info"><span class="kpi-lbl">الربح النهائي</span><strong class="kpi-val">' + (netProfit) + '</strong></div>' +
+               
+//             '</div>' +
+//         '</section>';
+
+
+
+//     // ═════════════ 5) تفصيل حسب المصدر ═════════════
+//     html +=
+//         '<section class="rpt-doc-section">' +
+//             '<h4 class="rpt-doc-title"><i class="icon icon-layer-group"></i> تفصيل حسب المصدر</h4>' +
+//             '<div class="rpt-doc-sources">' +
+
+//                 // المدخلات
+//                 '<div class="source-card source-input">' +
+//                     '<div class="source-head"><span class="source-dot"></span> المدخلات</div>' +
+//                     '<div class="source-grid">' +
+//                         '<div><span>عمليات</span><strong>' + bt.input.count + '</strong></div>' +
+//                         '<div><span>كمية</span><strong>' + bt.input.qt + '</strong></div>' +
+//                         '<div><span>مبيعات</span><strong>' + bt.input.total + '</strong></div>' +
+//                         '<div><span>تكلفة</span><strong>' + bt.input.cost + '</strong></div>' +
+//                         '<div class="src-profit"><span>ربح</span><strong>' + bt.input.profit + '</strong></div>' +
+//                     '</div>' +
+//                 '</div>' +
+
+//                 // الفوائض
+//                 '<div class="source-card source-surplus">' +
+//                     '<div class="source-head"><span class="source-dot"></span> الفوائض</div>' +
+//                     '<div class="source-grid">' +
+//                         '<div><span>عمليات</span><strong>' + bt.surplus.count + '</strong></div>' +
+//                         '<div><span>كمية</span><strong>' + bt.surplus.qt + '</strong></div>' +
+//                         '<div><span>مبيعات</span><strong>' + bt.surplus.total + '</strong></div>' +
+//                         '<div><span>تكلفة</span><strong>' + bt.surplus.cost + '</strong></div>' +
+//                         '<div class="src-profit"><span>ربح</span><strong>' + bt.surplus.profit + '</strong></div>' +
+//                     '</div>' +
+//                 '</div>' +
+
+//             '</div>' +
+//         '</section>';
+
+//     // ═════════════ 6) المخزون ═════════════
+//     if (hasInventory) {
+//         html +=
+//             '<section class="rpt-doc-section">' +
+//                 '<h4 class="rpt-doc-title"><i class="icon icon-boxes-stacked"></i> المخزون المتبقي</h4>' +
+//                 '<div class="rpt-doc-kpis">' +
+//                     '<div class="rpt-kpi-card kpi-info"><span class="kpi-lbl">إجمالي الكمية</span><strong class="kpi-val">' + data.inventory.total_remaining + '</strong></div>' +
+//                     '<div class="rpt-kpi-card kpi-profit"><span class="kpi-lbl">قيمة بسعر البيع</span><strong class="kpi-val">' + data.inventory.total_value_sell + '</strong></div>' +
+//                     '<div class="rpt-kpi-card kpi-cost"><span class="kpi-lbl">قيمة بسعر التكلفة</span><strong class="kpi-val">' + data.inventory.total_value_cost + '</strong></div>' +
+//                     '<div class="rpt-kpi-card kpi-violet"><span class="kpi-lbl">الربح المحتمل</span><strong class="kpi-val">' + data.inventory.potential_profit + '</strong></div>' +
+//                 '</div>' +
+//             '</section>';
+//     }
+
+//     // ═════════════ 7) التذييل ═════════════
+//     html +=
+//         '<footer class="rpt-doc-foot">' +
+//             '<span>Statsion © ' + new Date().getFullYear() + '</span>' +
+//             '<span>' + data.points.length + ' عملية • ' + reports.escapeHtml(now) + '</span>' +
+//         '</footer>';
+
+//     html += '</div>';
+
+//     $('#printBody').html(html);
+//     $('#printModal').addClass('active');
+//     $('body').css('overflow', 'hidden');
+// },
+
+// ============================================================
+//  Çapkirin — Raporê Firotan û Feydan (Kurmancî)
+// ============================================================
+printReport: function () {
+    var data = this.currentData;
+
+    if (!data || !data.points || data.points.length === 0) {
+        this.showError('Daneyên ji bo çapê tune');
+        return;
+    }
+
+    var now           = new Date().toLocaleString('en-GB');
+    var typeLabel     = this.getTypeLabel();
+    var s             = data.summary;
+    var bt            = data.by_type;
+    var showExpenses  = data.expenses && data.expenses.show;
+    var hasInventory  = data.inventory && data.inventory.rows && data.inventory.rows.length > 0;
+
+    // Hejmar herî girîng: Feyda dawî
+    var netProfit = showExpenses ? s.net_profit_after_expenses : s.total_profit;
+    var netLabel  = showExpenses ? 'Feyda ya Dawî' : 'Feyda ';
+    var isNeg     = parseFloat(String(netProfit).replace(/,/g, '')) < 0;
+
+    var html = '<div class="rpt-doc" dir="ltr">';
+
+    // ═════════════ 1) Serpela ═════════════
+    html +=
+        '<header class="rpt-doc-head">' +
+            '<div class="rpt-doc-brand">' +
+                '<div class="rpt-doc-logo"><i class="icon icon-gas-pump"></i></div>' +
+                '<div>' +
+                    '<h2>Stasyona Petrolê</h2>' +
+                    '<p>Pergala Rêvebirina Firotan</p>' +
+                '</div>' +
+            '</div>' +
+            '<div class="rpt-doc-meta">' +
+                '<h3>Raporê Firotan û Feyda</h3>' +
+                '<div class="rpt-doc-meta-row">' +
+                    '<span><i class="icon icon-calendar"></i> ' + reports.escapeHtml(typeLabel) + '</span>' +
+                    '<span><i class="icon icon-clock"></i> ' + reports.escapeHtml(now) + '</span>' +
+                '</div>' +
+            '</div>' +
+        '</header>';
+
+    // ═════════════ 2) Hero — Feyda Dawî ═════════════
+    html +=
+        '<div class="rpt-doc-hero' + (isNeg ? ' hero-neg' : '') + '">' +
+            '<div>' +
+                '<div class="hero-label">' + netLabel + '</div>' +
+                '<div class="hero-value">' + netProfit + '</div>' +
+            '</div>' +
+            '<div class="hero-sub">' +
+                '<span>Rêjeya Feydeya: <strong>' + s.profit_margin + '%</strong></span>' +
+            '</div>' +
+        '</div>';
+
+    // ═════════════ 3) Kirariyên Firotanê ═════════════
+    html +=
+        '<section class="rpt-doc-section">' +
+            '<h4 class="rpt-doc-title"><i class="icon icon-coins"></i> Kirariyên Firotanê</h4>' +
+            '<div class="rpt-doc-kpis">' +
+                '<div class="rpt-kpi-card kpi-info"><span class="kpi-lbl">Hejmara Giştî</span><strong class="kpi-val">' + s.total_quantity + '</strong></div>' +
+                '<div class="rpt-kpi-card kpi-info"><span class="kpi-lbl">Mesrefa Firotanê</span><strong class="kpi-val">' + s.total_cost + '</strong></div>' +
+                '<div class="rpt-kpi-card kpi-info"><span class="kpi-lbl">Firotana Giştî</span><strong class="kpi-val">' + s.total_sales + '</strong></div>' +
+                '<div class="rpt-kpi-card kpi-info"><span class="kpi-lbl">Feyda</span><strong class="kpi-val">' + s.total_profit + '</strong></div>' +
+            '</div>' +
+        '</section>';
+
+    // ═════════════ 4) Mesref û Xerc ═════════════
+    html +=
+        '<section class="rpt-doc-section">' +
+            '<h4 class="rpt-doc-title"><i class="icon icon-wallet"></i> Mesref û Xerc</h4>' +
+            '<div class="rpt-doc-kpis">';
+
+    if (showExpenses) {
+        html +=
+            '<div class="rpt-kpi-card kpi-cost"><span class="kpi-lbl">Mesrefa Firotanê</span><strong class="kpi-val">' + s.total_cost + '</strong></div>' +
+            '<div class="rpt-kpi-card kpi-cost"><span class="kpi-lbl">Fon</span><strong class="kpi-val">' + s.total_salaries + '</strong></div>' +
+            '<div class="rpt-kpi-card kpi-cost"><span class="kpi-lbl">Kirîn</span><strong class="kpi-val">' + s.total_purchases + '</strong></div>' +
+            '<div class="rpt-kpi-card kpi-total-cost"><span class="kpi-lbl">Mesrefa Giştî</span><strong class="kpi-val">' + s.total_expenses + '</strong></div>';
+    } else {
+        html +=
+            '<div class="rpt-kpi-card kpi-cost"><span class="kpi-lbl">Mesrefa Firotanê</span><strong class="kpi-val">' + s.total_cost + '</strong></div>' +
+            '<div class="rpt-kpi-card kpi-profit"><span class="kpi-lbl">Feyda Netî</span><strong class="kpi-val">' + s.total_profit + '</strong></div>' +
+            '<div class="rpt-kpi-card kpi-info"><span class="kpi-lbl">Rêjeya Qezencê</span><strong class="kpi-val">' + s.profit_margin + '%</strong></div>';
+    }
+
+    html += '</div></section>';
+
+    // ═════════════ 5) Hesabê Dawî ═════════════
+    html +=
+        '<section class="rpt-doc-section">' +
+            '<h4 class="rpt-doc-title"><i class="icon icon-coins"></i> Hesabê Dawî</h4>' +
+            '<div class="rpt-doc-kpis">' +
+                '<div class="rpt-kpi-card kpi-info"><span class="kpi-lbl">Mesref</span><strong class="kpi-val">' + s.total_expenses + '</strong></div>' +
+                '<div class="rpt-kpi-card kpi-info"><span class="kpi-lbl">Dahat</span><strong class="kpi-val">' + s.total_sales + '</strong></div>' +
+                '<div class="rpt-kpi-card kpi-info"><span class="kpi-lbl">Feyda Dawî</span><strong class="kpi-val">' + netProfit + '</strong></div>' +
+            '</div>' +
+        '</section>';
+
+    // ═════════════ 6) Detay li gorî Çavkaniyê ═════════════
+    html +=
+        '<section class="rpt-doc-section">' +
+            '<h4 class="rpt-doc-title"><i class="icon icon-layer-group"></i> Detay li gorî Çavkaniyê</h4>' +
+            '<div class="rpt-doc-sources">' +
+
+                // Têketî
+                '<div class="source-card source-input">' +
+                    '<div class="source-head"><span class="source-dot"></span> Têketî</div>' +
+                    '<div class="source-grid">' +
+                        '<div><span>Kirarî</span><strong>' + bt.input.count + '</strong></div>' +
+                        '<div><span>Hejmar</span><strong>' + bt.input.qt + '</strong></div>' +
+                        '<div><span>Firotan</span><strong>' + bt.input.total + '</strong></div>' +
+                        '<div><span>Mesref</span><strong>' + bt.input.cost + '</strong></div>' +
+                        '<div class="src-profit"><span>Qezenc</span><strong>' + bt.input.profit + '</strong></div>' +
                     '</div>' +
+                '</div>' +
 
-                    // ----- ملخص المبيعات -----
-                    '<div class="rpt-doc-summary">' +
-                        '<div class="rpt-doc-summary-item"><div class="lbl">إجمالي المبيعات</div><div class="val">' + data.summary.total_sales + '</div></div>' +
-                        '<div class="rpt-doc-summary-item"><div class="lbl">إجمالي الكمية</div><div class="val">' + data.summary.total_quantity + '</div></div>' +
-                        '<div class="rpt-doc-summary-item"><div class="lbl">عدد العمليات</div><div class="val">' + data.summary.total_transactions + '</div></div>' +
-                        '<div class="rpt-doc-summary-item"><div class="lbl">متوسط البيع</div><div class="val">' + data.summary.average_sale + '</div></div>' +
+                // Zêde
+                '<div class="source-card source-surplus">' +
+                    '<div class="source-head"><span class="source-dot"></span> Zêde</div>' +
+                    '<div class="source-grid">' +
+                        '<div><span>Kirarî</span><strong>' + bt.surplus.count + '</strong></div>' +
+                        '<div><span>Hejmar</span><strong>' + bt.surplus.qt + '</strong></div>' +
+                        '<div><span>Firotan</span><strong>' + bt.surplus.total + '</strong></div>' +
+                        '<div><span>Mesref</span><strong>' + bt.surplus.cost + '</strong></div>' +
+                        '<div class="src-profit"><span>Qezenc</span><strong>' + bt.surplus.profit + '</strong></div>' +
                     '</div>' +
+                '</div>' +
 
-                    // ----- ملخص الربح -----
-                    '<div class="rpt-doc-summary rpt-doc-summary-profit">' +
-                        '<div class="rpt-doc-summary-item"><div class="lbl">التكلفة الإجمالية</div><div class="val val-rose">' + data.summary.total_cost + '</div></div>' +
-                        '<div class="rpt-doc-summary-item"><div class="lbl">صافي الربح</div><div class="val val-emerald">' + data.summary.total_profit + '</div></div>' +
-                        '<div class="rpt-doc-summary-item"><div class="lbl">هامش الربح</div><div class="val val-violet">' + data.summary.profit_margin + '%</div></div>' +
-                    '</div>';
+            '</div>' +
+        '</section>';
 
-            // ----- المصروفات (شهري/سنوي فقط) -----
-            if (data.expenses && data.expenses.show) {
-                html +=
-                    '<div class="rpt-doc-summary rpt-doc-summary-expenses">' +
-                        '<div class="rpt-doc-summary-item"><div class="lbl">الرواتب المصروفة</div><div class="val">' + data.summary.total_salaries + '</div></div>' +
-                        '<div class="rpt-doc-summary-item"><div class="lbl">المشتريات</div><div class="val">' + data.summary.total_purchases + '</div></div>' +
-                        '<div class="rpt-doc-summary-item"><div class="lbl">إجمالي المصروفات</div><div class="val">' + data.summary.total_expenses + '</div></div>' +
-                        '<div class="rpt-doc-summary-item rpt-doc-net"><div class="lbl">صافي الربح النهائي</div><div class="val val-emerald">' + data.summary.net_profit_after_expenses + '</div></div>' +
-                    '</div>';
-            }
+    // ═════════════ 7) Embarê Mayî ═════════════
+    if (hasInventory) {
+        html +=
+            '<section class="rpt-doc-section">' +
+                '<h4 class="rpt-doc-title"><i class="icon icon-boxes-stacked"></i> Embarê Mayî</h4>' +
+                '<div class="rpt-doc-kpis">' +
+                    '<div class="rpt-kpi-card kpi-info"><span class="kpi-lbl">Hejmara Giştî</span><strong class="kpi-val">' + data.inventory.total_remaining + '</strong></div>' +
+                    '<div class="rpt-kpi-card kpi-profit"><span class="kpi-lbl">Nirxa bi Bihayê Firotanê</span><strong class="kpi-val">' + data.inventory.total_value_sell + '</strong></div>' +
+                    '<div class="rpt-kpi-card kpi-cost"><span class="kpi-lbl">Nirxa bi Bihayê Mesrefê</span><strong class="kpi-val">' + data.inventory.total_value_cost + '</strong></div>' +
+                    '<div class="rpt-kpi-card kpi-violet"><span class="kpi-lbl">Feyda </span><strong class="kpi-val">' + data.inventory.potential_profit + '</strong></div>' +
+                '</div>' +
+            '</section>';
+    }
 
-            // ----- تفصيل حسب النوع -----
-            html +=
-                    '<div class="rpt-doc-types">' +
-                        '<div class="rpt-doc-type rpt-doc-type-input">' +
-                            '<div class="type-title"><i class="icon icon-database"></i> مبيعات من المدخلات</div>' +
-                            '<div class="type-values">' +
-                                '<span>عمليات: <strong>' + data.by_type.input.count + '</strong></span>' +
-                                '<span>كمية: <strong>' + data.by_type.input.qt + '</strong></span>' +
-                                '<span>مبيعات: <strong>' + data.by_type.input.total + '</strong></span>' +
-                                '<span>تكلفة: <strong>' + data.by_type.input.cost + '</strong></span>' +
-                                '<span>ربح: <strong style="color:#059669;">' + data.by_type.input.profit + '</strong></span>' +
-                            '</div>' +
-                        '</div>' +
-                        '<div class="rpt-doc-type rpt-doc-type-surplus">' +
-                            '<div class="type-title"><i class="icon icon-exchange-alt"></i> مبيعات من الفوائض</div>' +
-                            '<div class="type-values">' +
-                                '<span>عمليات: <strong>' + data.by_type.surplus.count + '</strong></span>' +
-                                '<span>كمية: <strong>' + data.by_type.surplus.qt + '</strong></span>' +
-                                '<span>مبيعات: <strong>' + data.by_type.surplus.total + '</strong></span>' +
-                                '<span>تكلفة: <strong>' + data.by_type.surplus.cost + '</strong></span>' +
-                                '<span>ربح: <strong style="color:#059669;">' + data.by_type.surplus.profit + '</strong></span>' +
-                            '</div>' +
-                        '</div>' +
-                    '</div>';
+    // ═════════════ 8) Jêrenot ═════════════
+    html +=
+        '<footer class="rpt-doc-foot">' +
+            '<span>Statsion © ' + new Date().getFullYear() + '</span>' +
+            '<span>' + data.points.length + ' Kirarî • ' + reports.escapeHtml(now) + '</span>' +
+        '</footer>';
 
-            // ----- المخزون المتبقي -----
-            if (data.inventory && data.inventory.rows && data.inventory.rows.length > 0) {
-                html +=
-                    '<div class="rpt-doc-section">' +
-                        '<h4>المخزون المتبقي وقيمته</h4>' +
-                        '<div class="rpt-doc-summary">' +
-                            '<div class="rpt-doc-summary-item"><div class="lbl">إجمالي الكمية</div><div class="val">' + data.inventory.total_remaining + '</div></div>' +
-                            '<div class="rpt-doc-summary-item"><div class="lbl">قيمة البيع</div><div class="val val-emerald">' + data.inventory.total_value_sell + '</div></div>' +
-                            '<div class="rpt-doc-summary-item"><div class="lbl">قيمة التكلفة</div><div class="val">' + data.inventory.total_value_cost + '</div></div>' +
-                            '<div class="rpt-doc-summary-item"><div class="lbl">الربح المحتمل</div><div class="val val-violet">' + data.inventory.potential_profit + '</div></div>' +
-                        '</div>';
+    html += '</div>';
 
-                // ملخص حسب المصدر
-                if (data.inventory.by_source) {
-                    var src = data.inventory.by_source;
-                    html +=
-                        '<div class="rpt-doc-summary rpt-doc-summary-sources">' +
-                            '<div class="rpt-doc-summary-item"><div class="lbl">المدخلات (عدد)</div><div class="val">' + src.input.count + '</div></div>' +
-                            '<div class="rpt-doc-summary-item"><div class="lbl">المدخلات (كمية)</div><div class="val">' + src.input.remaining + '</div></div>' +
-                            '<div class="rpt-doc-summary-item"><div class="lbl">الفوائض (عدد)</div><div class="val">' + src.surplus.count + '</div></div>' +
-                            '<div class="rpt-doc-summary-item"><div class="lbl">الفوائض (كمية)</div><div class="val">' + src.surplus.remaining + '</div></div>' +
-                        '</div>';
-                }
-
-                html +=
-                        '<table class="rpt-doc-table">' +
-                            '<thead><tr>' +
-                                '<th>#</th><th>المصدر</th><th>المنتج</th><th>الخزان</th><th>السعة</th><th>الكمية</th>' +
-                                '<th>سعر البيع</th><th>سعر التكلفة</th><th>قيمة البيع</th><th>قيمة التكلفة</th>' +
-                            '</tr></thead><tbody>';
-
-                $.each(data.inventory.rows, function (i, row) {
-                    html +=
-                        '<tr>' +
-                            '<td>' + (i + 1) + '</td>' +
-                            '<td>' + reports.escapeHtml(row.source_label) + '</td>' +
-                            '<td>' + reports.escapeHtml(row.product_name) + '</td>' +
-                            '<td>' + reports.escapeHtml(row.tank_name) + '</td>' +
-                            '<td>' + (row.tank_capacity || 0) + '</td>' +
-                            '<td>' + row.remaining + '</td>' +
-                            '<td>' + row.selling_price + '</td>' +
-                            '<td>' + row.buying_price + '</td>' +
-                            '<td>' + row.value_sell + '</td>' +
-                            '<td>' + row.value_cost + '</td>' +
-                        '</tr>';
-                });
-
-                html += '</tbody></table></div>';
-            }
-
-            // ----- الجدول -----
-            html +=
-                    '<table class="rpt-doc-table">' +
-                        '<thead>' +
-                            '<tr>' +
-                                '<th>#</th>' +
-                                '<th>النوع</th>' +
-                                '<th>العنصر</th>' +
-                                '<th>المنتج</th>' +
-                                '<th>الكمية</th>' +
-                                '<th>السعر</th>' +
-                                '<th>التكلفة</th>' +
-                                '<th>الربح</th>' +
-                                '<th>التاريخ</th>' +
-                            '</tr>' +
-                        '</thead>' +
-                        '<tbody>';
-
-            $.each(data.points, function (i, p) {
-                html +=
-                    '<tr>' +
-                        '<td>' + (i + 1) + '</td>' +
-                        '<td>' + reports.escapeHtml(p.type_label) + '</td>' +
-                        '<td>' + reports.escapeHtml(p.item_name) + '</td>' +
-                        '<td>' + reports.escapeHtml(p.product_name) + '</td>' +
-                        '<td>' + p.qt + '</td>' +
-                        '<td>' + p.price + ' ' + reports.escapeHtml(p.currency_label) + '</td>' +
-                        '<td>' + p.cost + '</td>' +
-                        '<td>' + p.profit + '</td>' +
-                        '<td>' + reports.escapeHtml(p.created_at) + '</td>' +
-                    '</tr>';
-            });
-
-            html +=
-                        '</tbody>' +
-                    '</table>' +
-
-                    '<div class="rpt-doc-foot">' +
-                        '<span>تم إنشاء التقرير بواسطة نظام Statsion</span>' +
-                        '<span>' + data.points.length + ' عملية</span>' +
-                    '</div>' +
-
-                '</div>';
-
-            $('#printBody').html(html);
-            $('#printModal').addClass('active');
-            $('body').css('overflow', 'hidden');
-        },
+    $('#printBody').html(html);
+    $('#printModal').addClass('active');
+    $('body').css('overflow', 'hidden');
+},
 
         // ============================================================
         //  نص نوع التقرير
