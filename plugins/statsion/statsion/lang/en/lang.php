@@ -32,6 +32,8 @@ return [
         'purchases' => 'Purchases',
         'selling_price_require' => 'Selling price is required',
         'error_status_save' => 'Cannot save because there is another active element',
+        'create_and_print'=>'Create and print',
+        'save_and_print'=>'Save and print'
     ],
     'model' => [
 

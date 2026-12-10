@@ -32,6 +32,8 @@ return [
         'purchases' => 'المشتريات',
         'selling_price_require' => 'سعر البيع مطلوب',
         'error_status_save' => 'لا يمكن الحفظ لوجود عنصر نشط آخر',
+        'create_and_print'=>'إنشاء وطباعة',
+        'save_and_print'=>'حفظ وطباعة'
     ],
     'model' => [
         'purchase' => [
