@@ -220,6 +220,7 @@ class Reports extends Controller
         // ------------------------------------------------------------
         $chartData   = $this->getChartData($points, $type);
         $productData = $this->getProductData($points);
+        $priceData   = $this->getPriceData($points);
 
         // ------------------------------------------------------------
         // 6) تنسيق النقاط
@@ -318,6 +319,7 @@ class Reports extends Controller
                 'inventory'    => $inventory,
                 'chart'        => $chartData,
                 'product_data' => $productData,
+                'price_data'   => $priceData,
             ]
         ];
     }
@@ -455,7 +457,7 @@ class Reports extends Controller
             }
 
             $sellingPrice = (float) ($surplus->selling_price ?? 0);
-            $buyingPrice  = 0; // تكلفة الفائض = 0 (تحويل داخلي)
+            $buyingPrice  = 0;
 
             $valueSell = $remaining * $sellingPrice;
             $valueCost = $remaining * $buyingPrice;
@@ -606,6 +608,50 @@ class Reports extends Controller
         }
 
         return array_values($grouped);
+    }
+
+    // ================================================================
+    //  تجميع المبيعات حسب سعر البيع
+    // ================================================================
+    protected function getPriceData($points)
+    {
+        $grouped = [];
+
+        foreach ($points as $point) {
+            $price    = (float) $point->price;
+            $currency = $point->currency ?? 'USD';
+            $key      = number_format($price, 2, '.', '') . '|' . $currency;
+
+            if (!isset($grouped[$key])) {
+                $grouped[$key] = [
+                    'price'          => $price,
+                    'currency'       => $currency,
+                    'currency_label' => trans('statsion.statsion::lang.model.input.' . $currency),
+                    'quantity'       => 0,
+                    'transactions'   => 0,
+                    'total'          => 0,
+                ];
+            }
+
+            $grouped[$key]['quantity']     += (float) $point->qt;
+            $grouped[$key]['transactions'] += 1;
+            $grouped[$key]['total']        += $price;
+        }
+
+        // ترتيب تنازلي حسب السعر
+        usort($grouped, function ($a, $b) {
+            return $b['price'] <=> $a['price'];
+        });
+
+        // تنسيق
+        foreach ($grouped as &$row) {
+            $row['price']    = number_format($row['price'], 2);
+            $row['quantity'] = number_format($row['quantity'], 2);
+            $row['total']    = number_format($row['total'], 2);
+        }
+        unset($row);
+
+        return $grouped;
     }
 
     // ================================================================
