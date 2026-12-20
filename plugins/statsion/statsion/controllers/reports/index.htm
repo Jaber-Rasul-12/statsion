@@ -151,7 +151,7 @@
         </div>
     </section>
 
-    <!-- ============ KPIs (المصروفات والأرباح النهائية) ============ -->
+    <!-- ============ KPIs (المصروفات) ============ -->
     <section class="rpt-kpis rpt-kpis-expenses" id="expensesSection">
         <div class="rpt-kpi rpt-kpi-expense">
             <div class="rpt-kpi-top">
@@ -164,7 +164,7 @@
 
         <div class="rpt-kpi rpt-kpi-expense">
             <div class="rpt-kpi-top">
-                <span class="rpt-kpi-label">المشتريات (الفواتير)</span>
+                <span class="rpt-kpi-label">المشتريات</span>
                 <span class="rpt-kpi-icon rpt-orange"><i class="icon icon-shopping-cart"></i></span>
             </div>
             <div class="rpt-kpi-value" id="totalPurchases">0.00</div>
@@ -190,7 +190,7 @@
         </div>
     </section>
 
-    <!-- ============ Split: Chart + Type breakdown ============ -->
+    <!-- ============ Split: Chart + Type ============ -->
     <section class="rpt-grid">
         <div class="rpt-card rpt-card-chart">
             <div class="rpt-card-head">
@@ -235,6 +235,17 @@
         </div>
     </section>
 
+    <!-- ============ الكميات حسب سعر البيع (بطاقات) ============ -->
+    <section class="rpt-card" id="priceAnalysis" style="display:none;">
+        <div class="rpt-card-head">
+            <h3><i class="icon icon-tags"></i> الكمية المباعة لكل سعر</h3>
+            <span class="rpt-pill" id="priceCount">0 سعر</span>
+        </div>
+        <div class="rpt-card-body">
+            <div class="rpt-price-grid" id="priceBody"></div>
+        </div>
+    </section>
+
     <!-- ============ المخزون المتبقي ============ -->
     <section class="rpt-card" id="inventorySection">
         <div class="rpt-card-head">
@@ -242,7 +253,6 @@
             <span class="rpt-pill" id="inventoryCount">0 عنصر</span>
         </div>
 
-        <!-- ملخص المخزون -->
         <div class="rpt-inventory-summary">
             <div class="rpt-inv-item">
                 <span>إجمالي الكمية المتبقية</span>
@@ -262,7 +272,6 @@
             </div>
         </div>
 
-        <!-- ملخص حسب المصدر -->
         <div class="rpt-inventory-by-source">
             <div class="rpt-inv-src rpt-inv-src-input">
                 <div class="src-head"><i class="icon icon-database"></i> المدخلات</div>
@@ -343,31 +352,6 @@
         </div>
     </section>
 
-    <!-- ============ توزيع الأسعار ============ -->
-    <section class="rpt-card" id="priceAnalysis" style="display:none;">
-        <div class="rpt-card-head">
-            <h3><i class="icon icon-tags"></i> توزيع المبيعات حسب سعر البيع</h3>
-            <span class="rpt-pill" id="priceCount">0 سعر</span>
-        </div>
-        <div class="rpt-table-wrap">
-            <table class="rpt-table" id="priceTable">
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>سعر البيع</th>
-                        <th>العملة</th>
-                        <th>الكمية المباعة</th>
-                        <th>عدد العمليات</th>
-                        <th>إجمالي المبيعات</th>
-                    </tr>
-                </thead>
-                <tbody id="priceBody">
-                    <tr><td colspan="6" class="rpt-empty">لا توجد بيانات</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </section>
-
 </div>
 
 <!-- ============ Print modal ============ -->
@@ -390,7 +374,7 @@
 
 
 <style>
-    /* ================================================================
+/* ================================================================
    Reports Dashboard — Modern Design
    ================================================================ */
 :root {
@@ -429,20 +413,11 @@
     flex-wrap: wrap;
     gap: 16px;
 }
-.rpt-header-left {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
+.rpt-header-left { display: flex; align-items: center; gap: 14px; }
 .rpt-header-icon {
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
+    width: 52px; height: 52px; border-radius: 14px;
     background: linear-gradient(135deg, var(--rpt-primary), #8b5cf6);
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    color: #fff; display: flex; align-items: center; justify-content: center;
     font-size: 22px;
     box-shadow: 0 8px 20px rgba(99,102,241,.35);
 }
@@ -452,17 +427,10 @@
 
 /* Buttons */
 .rpt-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 18px;
-    border-radius: var(--rpt-radius-sm);
-    border: 1px solid transparent;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all .18s ease;
-    white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: var(--rpt-radius-sm);
+    border: 1px solid transparent; font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: all .18s ease; white-space: nowrap;
 }
 .rpt-btn-primary { background: var(--rpt-primary); color: #fff; box-shadow: 0 4px 14px rgba(99,102,241,.3); }
 .rpt-btn-primary:hover { background: var(--rpt-primary-dark); transform: translateY(-1px); }
@@ -485,30 +453,19 @@
     align-items: end;
 }
 .rpt-filter label {
-    display: block;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--rpt-muted);
-    margin-bottom: 6px;
-    text-transform: uppercase;
-    letter-spacing: .03em;
+    display: block; font-size: 12px; font-weight: 600;
+    color: var(--rpt-muted); margin-bottom: 6px;
+    text-transform: uppercase; letter-spacing: .03em;
 }
 .rpt-input {
-    width: 100%;
-    padding: 10px 12px;
-    background: #f9fafb;
-    border: 1.5px solid var(--rpt-border);
-    border-radius: var(--rpt-radius-sm);
-    font-size: 14px;
-    color: var(--rpt-text);
-    transition: all .15s;
-    font-family: inherit;
+    width: 100%; padding: 10px 12px;
+    background: #f9fafb; border: 1.5px solid var(--rpt-border);
+    border-radius: var(--rpt-radius-sm); font-size: 14px;
+    color: var(--rpt-text); transition: all .15s; font-family: inherit;
 }
 .rpt-input:focus {
-    outline: none;
-    border-color: var(--rpt-primary);
-    background: #fff;
-    box-shadow: 0 0 0 4px rgba(99,102,241,.1);
+    outline: none; border-color: var(--rpt-primary);
+    background: #fff; box-shadow: 0 0 0 4px rgba(99,102,241,.1);
 }
 .rpt-range { display: flex; align-items: center; gap: 8px; }
 .rpt-range span { color: var(--rpt-muted); font-size: 12px; }
@@ -529,17 +486,12 @@
     padding: 18px 20px;
     box-shadow: var(--rpt-shadow);
     transition: transform .2s, box-shadow .2s;
-    position: relative;
-    overflow: hidden;
+    position: relative; overflow: hidden;
 }
 .rpt-kpi::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--rpt-primary), #8b5cf6);
-    opacity: 0;
-    transition: opacity .2s;
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: linear-gradient(90deg, var(--rpt-primary), #8b5cf6);
+    opacity: 0; transition: opacity .2s;
 }
 .rpt-kpi:hover { transform: translateY(-2px); box-shadow: var(--rpt-shadow-lg); }
 .rpt-kpi:hover::before { opacity: 1; }
@@ -570,19 +522,12 @@
 }
 .rpt-grid .rpt-card { margin-bottom: 0; }
 .rpt-card-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 16px 20px;
-    border-bottom: 1px solid var(--rpt-border);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 20px; border-bottom: 1px solid var(--rpt-border);
 }
 .rpt-card-head h3 {
-    margin: 0;
-    font-size: 15px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    margin: 0; font-size: 15px; font-weight: 700;
+    display: flex; align-items: center; gap: 8px;
 }
 .rpt-card-head h3 i { color: var(--rpt-primary); }
 .rpt-card-body { padding: 20px; }
@@ -605,44 +550,30 @@
 .rpt-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 .rpt-table thead { background: #f9fafb; }
 .rpt-table th {
-    padding: 12px 16px;
-    text-align: right;
-    font-weight: 600;
-    font-size: 12px;
-    color: var(--rpt-muted);
-    text-transform: uppercase;
-    letter-spacing: .04em;
-    white-space: nowrap;
-    border-bottom: 1px solid var(--rpt-border);
+    padding: 12px 16px; text-align: right; font-weight: 600;
+    font-size: 12px; color: var(--rpt-muted);
+    text-transform: uppercase; letter-spacing: .04em;
+    white-space: nowrap; border-bottom: 1px solid var(--rpt-border);
 }
 .rpt-table td {
-    padding: 12px 16px;
-    border-bottom: 1px solid #f3f5f8;
-    color: var(--rpt-text);
-    vertical-align: middle;
+    padding: 12px 16px; border-bottom: 1px solid #f3f5f8;
+    color: var(--rpt-text); vertical-align: middle;
 }
 .rpt-table tbody tr:hover { background: #fafbfc; }
 .rpt-table tbody tr:last-child td { border-bottom: none; }
 .rpt-empty { text-align: center !important; padding: 40px !important; color: var(--rpt-muted); }
 
 .rpt-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 3px 9px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 600;
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 9px; border-radius: 999px;
+    font-size: 11px; font-weight: 600;
 }
 .rpt-badge-input { background: #eef2ff; color: var(--rpt-primary-dark); }
 .rpt-badge-surplus { background: #fef3c7; color: #92400e; }
 .rpt-pill {
-    background: #f1f5f9;
-    color: var(--rpt-muted);
-    padding: 4px 12px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 600;
+    background: #f1f5f9; color: var(--rpt-muted);
+    padding: 4px 12px; border-radius: 999px;
+    font-size: 12px; font-weight: 600;
 }
 
 /* Products analysis */
@@ -652,53 +583,141 @@
     gap: 12px;
 }
 .rpt-analysis-item {
-    background: #f9fafb;
-    border: 1px solid var(--rpt-border);
-    border-radius: var(--rpt-radius-sm);
-    padding: 14px 16px;
+    background: #f9fafb; border: 1px solid var(--rpt-border);
+    border-radius: var(--rpt-radius-sm); padding: 14px 16px;
     transition: transform .15s, box-shadow .15s;
 }
 .rpt-analysis-item:hover {
-    transform: translateY(-1px);
-    box-shadow: var(--rpt-shadow);
-    background: #fff;
+    transform: translateY(-1px); box-shadow: var(--rpt-shadow); background: #fff;
 }
 .rpt-analysis-item .name { font-weight: 700; color: var(--rpt-text); margin-bottom: 8px; font-size: 14px; }
 .rpt-analysis-item .row { display: flex; justify-content: space-between; font-size: 12px; color: var(--rpt-muted); padding: 2px 0; }
 .rpt-analysis-item .row strong { color: var(--rpt-text); font-weight: 700; }
 
+/* ================================================================
+   بطاقات الكميات حسب سعر البيع
+   ================================================================ */
+.rpt-price-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+}
+
+.rpt-price-card {
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    border: 1.5px solid #86efac;
+    border-radius: 12px;
+    padding: 18px 20px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.rpt-price-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(16,185,129,.18);
+}
+
+.rpt-price-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #10b981, #059669);
+}
+
+.rpt-price-card .price-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #059669;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.rpt-price-card .price-value {
+    font-size: 24px;
+    font-weight: 900;
+    color: #065f46;
+    letter-spacing: -.02em;
+    line-height: 1.1;
+    margin-bottom: 4px;
+}
+
+.rpt-price-card .price-currency {
+    font-size: 12px;
+    font-weight: 600;
+    color: #047857;
+    margin-bottom: 14px;
+}
+
+.rpt-price-card .price-qty-box {
+    background: #fff;
+    border-radius: 8px;
+    padding: 10px 12px;
+    border: 1px solid #bbf7d0;
+}
+
+.rpt-price-card .qty-label {
+    font-size: 11px;
+    color: #667085;
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+.rpt-price-card .qty-value {
+    font-size: 22px;
+    font-weight: 900;
+    color: #10b981;
+    letter-spacing: -.02em;
+    line-height: 1.1;
+}
+
+.rpt-price-card .qty-unit {
+    font-size: 12px;
+    color: #667085;
+    font-weight: 600;
+    margin-left: 4px;
+}
+
+.rpt-price-card .price-meta {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #6b7280;
+}
+
+.rpt-price-card .price-meta strong {
+    color: #065f46;
+    font-weight: 700;
+}
+
 /* Print modal */
 .rpt-print-modal {
-    position: fixed;
-    inset: 0;
+    position: fixed; inset: 0;
     background: rgba(16,24,40,.65);
     backdrop-filter: blur(3px);
     z-index: 99999;
     display: none;
-    align-items: center;
-    justify-content: center;
+    align-items: center; justify-content: center;
     padding: 24px;
 }
 .rpt-print-modal.active { display: flex; }
 .rpt-print-box {
-    background: #fff;
-    border-radius: 16px;
-    max-width: 1000px;
-    width: 100%;
-    max-height: 92vh;
-    display: flex;
-    flex-direction: column;
+    background: #fff; border-radius: 16px;
+    max-width: 1000px; width: 100%; max-height: 92vh;
+    display: flex; flex-direction: column;
     box-shadow: 0 32px 64px rgba(0,0,0,.25);
     overflow: hidden;
 }
 .rpt-print-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 14px 20px;
-    border-bottom: 1px solid var(--rpt-border);
-    background: #f9fafb;
-    flex-shrink: 0;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 20px; border-bottom: 1px solid var(--rpt-border);
+    background: #f9fafb; flex-shrink: 0;
 }
 .rpt-print-bar h3 { margin: 0; font-size: 15px; display: flex; align-items: center; gap: 8px; }
 .rpt-print-btns { display: flex; gap: 8px; }
@@ -706,39 +725,26 @@
 
 /* Print document */
 .rpt-doc {
-    background: #fff;
-    color: #1f2937;
+    background: #fff; color: #1f2937;
     font-family: 'Segoe UI', 'Tahoma', system-ui, sans-serif;
-    padding: 32px 36px;
-    max-width: 210mm;
-    margin: 0 auto;
-    font-size: 11.5px;
-    line-height: 1.55;
+    padding: 32px 36px; max-width: 210mm;
+    margin: 0 auto; font-size: 11.5px; line-height: 1.55;
 }
 .rpt-doc-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    padding-bottom: 18px;
-    border-bottom: 2px solid #111827;
-    margin-bottom: 20px;
-    gap: 24px;
-    position: relative;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding-bottom: 18px; border-bottom: 2px solid #111827;
+    margin-bottom: 20px; gap: 24px; position: relative;
 }
 .rpt-doc-head::after {
-    content: '';
-    position: absolute;
-    bottom: -2px; right: 0;
+    content: ''; position: absolute; bottom: -2px; right: 0;
     width: 100px; height: 2px;
     background: linear-gradient(90deg, #d4af37, #b8860b);
 }
 .rpt-doc-brand { display: flex; align-items: center; gap: 12px; }
 .rpt-doc-logo {
-    width: 48px; height: 48px;
-    border-radius: 10px;
+    width: 48px; height: 48px; border-radius: 10px;
     background: linear-gradient(135deg, #111827 0%, #374151 100%);
-    color: #fbbf24;
-    display: flex; align-items: center; justify-content: center;
+    color: #fbbf24; display: flex; align-items: center; justify-content: center;
     font-size: 22px; flex-shrink: 0;
     box-shadow: 0 2px 6px rgba(17,24,39,.15);
 }
@@ -752,17 +758,12 @@
 
 .rpt-doc-hero {
     background: linear-gradient(135deg, #065f46 0%, #047857 100%);
-    color: #fff;
-    padding: 20px 24px;
-    border-radius: 10px;
-    margin-bottom: 22px;
-    position: relative; overflow: hidden;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 20px;
+    color: #fff; padding: 20px 24px; border-radius: 10px;
+    margin-bottom: 22px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
 }
 .rpt-doc-hero::before {
-    content: '';
-    position: absolute; top: -50%; right: -20%;
+    content: ''; position: absolute; top: -50%; right: -20%;
     width: 300px; height: 300px;
     background: radial-gradient(circle, rgba(255,255,255,.08) 0%, transparent 70%);
     border-radius: 50%;
@@ -779,18 +780,15 @@
     display: flex; align-items: center; gap: 8px;
     margin: 0 0 10px; padding-bottom: 6px;
     border-bottom: 1.5px solid #e5e7eb;
-    font-size: 11.5px; font-weight: 800;
-    color: #111827;
+    font-size: 11.5px; font-weight: 800; color: #111827;
     text-transform: uppercase; letter-spacing: .05em;
 }
 .rpt-doc-title i { color: #b8860b; font-size: 12px; }
 
 .rpt-doc-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .rpt-kpi-card {
-    padding: 10px 12px;
-    background: #fff;
-    border: 1px solid #e5e7eb;
-    border-radius: 7px;
+    padding: 10px 12px; background: #fff;
+    border: 1px solid #e5e7eb; border-radius: 7px;
     border-right: 3px solid #6b7280;
     display: flex; flex-direction: column; gap: 3px;
 }
@@ -824,8 +822,7 @@
 .source-grid .src-profit strong { color: #059669; font-size: 10.5px; }
 
 .rpt-doc-foot {
-    display: flex; justify-content: space-between;
-    align-items: center;
+    display: flex; justify-content: space-between; align-items: center;
     margin-top: 20px; padding-top: 10px;
     border-top: 1px solid #e5e7eb;
     font-size: 9px; color: #9ca3af;
@@ -833,30 +830,20 @@
 .rpt-doc-foot span:first-child { font-weight: 700; color: #6b7280; }
 
 .rpt-doc-detail {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 10px;
-    border: 1px solid #e5e7eb;
-    border-radius: 7px;
-    overflow: hidden;
-    margin-top: 4px;
+    width: 100%; border-collapse: collapse; font-size: 10px;
+    border: 1px solid #e5e7eb; border-radius: 7px;
+    overflow: hidden; margin-top: 4px;
 }
 .rpt-doc-detail thead { background: #111827; }
 .rpt-doc-detail thead th {
-    padding: 7px 9px;
-    text-align: left;
-    font-size: 8.5px;
-    font-weight: 700;
-    color: #fbbf24;
-    text-transform: uppercase;
-    letter-spacing: .04em;
+    padding: 7px 9px; text-align: left;
+    font-size: 8.5px; font-weight: 700; color: #fbbf24;
+    text-transform: uppercase; letter-spacing: .04em;
     white-space: nowrap;
 }
 .rpt-doc-detail tbody td {
-    padding: 9px;
-    color: #1f2937;
-    border-bottom: 1px solid #f3f4f6;
-    font-size: 10.5px;
+    padding: 9px; color: #1f2937;
+    border-bottom: 1px solid #f3f4f6; font-size: 10.5px;
 }
 .rpt-doc-detail tbody tr:last-child td { border-bottom: none; }
 .rpt-doc-detail tbody tr { background: #fafbfc; }
@@ -865,29 +852,19 @@
 .rpt-doc-detail tbody td.cell-neg { color: #dc2626; font-weight: 700; }
 
 .rpt-doc-final {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 10.5px;
-    border: 2px solid #111827;
-    border-radius: 7px;
-    overflow: hidden;
-    margin-top: 4px;
+    width: 100%; border-collapse: collapse; font-size: 10.5px;
+    border: 2px solid #111827; border-radius: 7px;
+    overflow: hidden; margin-top: 4px;
 }
 .rpt-doc-final thead { background: #111827; }
 .rpt-doc-final thead th {
-    padding: 8px 10px;
-    text-align: left;
-    font-size: 9px;
-    font-weight: 700;
-    color: #fbbf24;
-    text-transform: uppercase;
-    letter-spacing: .05em;
+    padding: 8px 10px; text-align: left;
+    font-size: 9px; font-weight: 700; color: #fbbf24;
+    text-transform: uppercase; letter-spacing: .05em;
 }
 .rpt-doc-final tbody td {
-    padding: 8px 10px;
-    color: #1f2937;
-    border-bottom: 1px solid #e5e7eb;
-    font-size: 10.5px;
+    padding: 8px 10px; color: #1f2937;
+    border-bottom: 1px solid #e5e7eb; font-size: 10.5px;
 }
 .rpt-doc-final tbody tr:nth-child(even) { background: #fafbfc; }
 .rpt-doc-final tbody td.cell-pos { color: #059669; font-weight: 600; }
@@ -897,23 +874,15 @@
 .rpt-doc-final tbody td.cell-final { color: #065f46; font-size: 13px; font-weight: 900; }
 
 .rpt-doc-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 9.5px;
-    border: 1px solid #e5e7eb;
-    border-radius: 7px;
-    overflow: hidden;
-    margin-top: 4px;
+    width: 100%; border-collapse: collapse; font-size: 9.5px;
+    border: 1px solid #e5e7eb; border-radius: 7px;
+    overflow: hidden; margin-top: 4px;
 }
 .rpt-doc-table thead { background: #111827; display: table-header-group; }
 .rpt-doc-table thead th {
-    padding: 7px 9px;
-    text-align: left;
-    font-size: 8.5px;
-    font-weight: 700;
-    color: #fbbf24;
-    text-transform: uppercase;
-    letter-spacing: .04em;
+    padding: 7px 9px; text-align: left;
+    font-size: 8.5px; font-weight: 700; color: #fbbf24;
+    text-transform: uppercase; letter-spacing: .04em;
     white-space: nowrap;
 }
 .rpt-doc-table tbody tr { border-bottom: 1px solid #f3f4f6; page-break-inside: avoid; break-inside: avoid; }
@@ -926,6 +895,28 @@
 .rpt-doc-table .type-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 8.5px; font-weight: 700; letter-spacing: .03em; }
 .rpt-doc-table .type-badge.type-input { background: #dbeafe; color: #1e40af; }
 .rpt-doc-table .type-badge.type-surplus { background: #fef3c7; color: #92400e; }
+
+/* بطاقات الطباعة للأسعار */
+.rpt-price-print-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+.rpt-price-print-card {
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    border: 1px solid #86efac;
+    border-radius: 8px;
+    padding: 12px 14px;
+    text-align: center;
+}
+.rpt-ppc-price { font-size: 16px; font-weight: 900; color: #065f46; line-height: 1.1; }
+.rpt-ppc-currency { font-size: 9px; font-weight: 600; color: #047857; margin-bottom: 8px; }
+.rpt-ppc-qty {
+    font-size: 18px; font-weight: 900; color: #10b981;
+    background: #fff; border-radius: 6px; padding: 6px 8px;
+    border: 1px solid #bbf7d0;
+}
+.rpt-ppc-meta { font-size: 9px; color: #6b7280; margin-top: 6px; font-weight: 600; }
 
 /* Responsive */
 @media (max-width: 1024px) {
@@ -947,6 +938,10 @@
     .rpt-table { font-size: 12px; }
     .rpt-table th, .rpt-table td { padding: 9px 10px; }
     .rpt-analysis-grid { grid-template-columns: 1fr; }
+    .rpt-price-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+    .rpt-price-card { padding: 14px 16px; }
+    .rpt-price-card .price-value { font-size: 20px; }
+    .rpt-price-card .qty-value { font-size: 18px; }
     .rpt-print-modal { padding: 0; }
     .rpt-print-box { max-height: 100vh; border-radius: 0; }
     .rpt-print-body { padding: 14px; }
@@ -954,10 +949,12 @@
     .rpt-doc-head { flex-direction: column; align-items: flex-start; gap: 10px; }
     .rpt-doc-table { font-size: 10px; }
     .rpt-doc-table th, .rpt-doc-table td { padding: 6px 5px; }
+    .rpt-price-print-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 480px) {
     .rpt-kpis { grid-template-columns: 1fr; }
     .rpt-table th, .rpt-table td { padding: 7px 6px; font-size: 11px; }
+    .rpt-price-print-grid { grid-template-columns: 1fr; }
 }
 
 /* إضافات: الربح والتكلفة */
@@ -994,12 +991,9 @@
     border-bottom: 1px solid #e5e7eb;
 }
 .rpt-inv-item {
-    display: flex;
-    flex-direction: column;
-    padding: 10px 14px;
-    background: #fff;
-    border-radius: 8px;
-    border: 1px solid #e5e7eb;
+    display: flex; flex-direction: column;
+    padding: 10px 14px; background: #fff;
+    border-radius: 8px; border: 1px solid #e5e7eb;
 }
 .rpt-inv-item span { font-size: 11.5px; color: #667085; margin-bottom: 4px; }
 .rpt-inv-item strong { font-size: 16px; color: #1f2d3d; }
@@ -1009,24 +1003,16 @@
 .rpt-inv-profit strong { color: #6d28d9; }
 
 .rpt-inventory-by-source {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    padding: 12px 20px;
-    background: #fff;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    padding: 12px 20px; background: #fff;
     border-bottom: 1px solid #e5e7eb;
 }
 .rpt-inv-src { border-radius: 8px; padding: 10px 14px; border: 1px solid #e5e7eb; }
 .rpt-inv-src-input { background: #eff6ff; border-color: #bfdbfe; }
 .rpt-inv-src-surplus { background: #fef3c7; border-color: #fde68a; }
 .rpt-inv-src .src-head {
-    font-weight: 700;
-    font-size: 13px;
-    color: #1f2d3d;
-    margin-bottom: 6px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    font-weight: 700; font-size: 13px; color: #1f2d3d;
+    margin-bottom: 6px; display: flex; align-items: center; gap: 6px;
 }
 .rpt-inv-src-input .src-head { color: #1e40af; }
 .rpt-inv-src-surplus .src-head { color: #92400e; }
@@ -1171,18 +1157,15 @@ $(document).ready(function () {
         // ============================================================
         renderReport: function (data) {
 
-            // ---------- KPIs المبيعات ----------
             $('#totalSales').text(data.summary.total_sales);
             $('#totalQuantity').text(data.summary.total_quantity);
             $('#totalTransactions').text(data.summary.total_transactions);
             $('#averageSale').text(data.summary.average_sale);
 
-            // ---------- KPIs الربح ----------
             $('#totalCost').text(data.summary.total_cost);
             $('#totalProfit').text(data.summary.total_profit);
             $('#profitMargin').text(data.summary.profit_margin + '%');
 
-            // ---------- KPI المصروفات ----------
             if (data.summary) {
                 $('#totalSalaries').text(data.summary.total_salaries || '0.00');
                 $('#totalPurchases').text(data.summary.total_purchases || '0.00');
@@ -1193,7 +1176,6 @@ $(document).ready(function () {
                 $('#expensesSection').toggle(!!showExpenses);
             }
 
-            // ---------- حسب النوع ----------
             if (data.by_type) {
                 $('#inputCount').text(data.by_type.input.count);
                 $('#inputQt').text(data.by_type.input.qt);
@@ -1206,23 +1188,13 @@ $(document).ready(function () {
                 $('#surplusProfit').text(parseFloat(data.by_type.surplus.profit || 0).toFixed(2));
             }
 
-            // ---------- عدد السجلات ----------
             $('#recordCount').text(data.points.length + ' سجل');
 
-            // ---------- الجدول ----------
             this.renderTable(data.points);
-
-            // ---------- الرسم البياني ----------
             this.renderChart(data.chart);
-
-            // ---------- تحليل المنتجات ----------
             this.renderProductAnalysis(data.product_data);
             $('#productAnalysis').toggle(data.product_data && data.product_data.length > 0);
-
-            // ---------- المخزون ----------
             this.renderInventory(data.inventory);
-
-            // ---------- توزيع الأسعار ----------
             this.renderPriceData(data.price_data);
         },
 
@@ -1260,7 +1232,7 @@ $(document).ready(function () {
         },
 
         // ============================================================
-        //  المخزون المتبقي (مدخلات + فوائض)
+        //  المخزون المتبقي
         // ============================================================
         renderInventory: function (inventory) {
             if (!inventory) {
@@ -1320,11 +1292,11 @@ $(document).ready(function () {
         },
 
         // ============================================================
-        //  توزيع الأسعار
+        //  توزيع الأسعار (بطاقات)
         // ============================================================
         renderPriceData: function (priceData) {
             var section = $('#priceAnalysis');
-            var tbody   = $('#priceBody');
+            var body    = $('#priceBody');
 
             if (!priceData || priceData.length === 0) {
                 section.hide();
@@ -1337,17 +1309,24 @@ $(document).ready(function () {
             var html = '';
             $.each(priceData, function (index, row) {
                 html +=
-                    '<tr>' +
-                        '<td>' + (index + 1) + '</td>' +
-                        '<td><strong>' + reports.escapeHtml(row.price) + '</strong></td>' +
-                        '<td>' + reports.escapeHtml(row.currency_label) + '</td>' +
-                        '<td><strong style="color:#059669;">' + reports.escapeHtml(row.quantity) + '</strong></td>' +
-                        '<td>' + row.transactions + '</td>' +
-                        '<td>' + reports.escapeHtml(row.total) + '</td>' +
-                    '</tr>';
+                    '<div class="rpt-price-card">' +
+                        '<div class="price-label">' +
+                            '<i class="icon icon-tag"></i> سعر البيع' +
+                        '</div>' +
+                        '<div class="price-value">' + reports.escapeHtml(row.price) + '</div>' +
+                        '<div class="price-currency">' + reports.escapeHtml(row.currency_label) + '</div>' +
+                        '<div class="price-qty-box">' +
+                            '<div class="qty-label">الكمية المباعة</div>' +
+                            '<div class="qty-value">' + reports.escapeHtml(row.quantity) + '<span class="qty-unit">L</span></div>' +
+                        '</div>' +
+                        '<div class="price-meta">' +
+                            '<span>العمليات: <strong>' + row.transactions + '</strong></span>' +
+                            '<span>الإجمالي: <strong>' + reports.escapeHtml(row.total) + '</strong></span>' +
+                        '</div>' +
+                    '</div>';
             });
 
-            tbody.html(html);
+            body.html(html);
         },
 
         // ============================================================
@@ -1510,12 +1489,6 @@ $(document).ready(function () {
             var netLabel  = showExpenses ? 'Feyda ya Dawî' : 'Feyda';
             var isNeg     = parseFloat(String(netProfit).replace(/,/g, '')) < 0;
 
-            var inputQt        = parseFloat(String(bt.input.qt).replace(/,/g, ''))    || 0;
-            var inputTotal     = parseFloat(String(bt.input.total).replace(/,/g, '')) || 0;
-            var inputCost      = parseFloat(String(bt.input.cost).replace(/,/g, ''))  || 0;
-            var inputPrice     = inputQt > 0 ? (inputTotal / inputQt) : 0;
-            var inputCostPerLt = inputQt > 0 ? (inputCost / inputQt)  : 0;
-
             var surQt    = parseFloat(String(bt.surplus.qt).replace(/,/g, ''))    || 0;
             var surTotal = parseFloat(String(bt.surplus.total).replace(/,/g, '')) || 0;
             var surPrice = surQt > 0 ? (surTotal / surQt) : 0;
@@ -1643,35 +1616,23 @@ $(document).ready(function () {
                     '</table>' +
                 '</section>';
 
-            // 6) Firot li gorî Bihayê
+            // 6) Firot li gorî Bihayê (بطاقات)
             if (hasPrices) {
-                var priceRows = '';
+                var priceCards = '';
                 $.each(data.price_data, function (i, row) {
-                    priceRows +=
-                        '<tr>' +
-                            '<td>' + (i + 1) + '</td>' +
-                            '<td><strong>' + reports.escapeHtml(row.price) + '</strong></td>' +
-                            '<td>' + reports.escapeHtml(row.currency_label) + '</td>' +
-                            '<td class="cell-pos"><strong>' + reports.escapeHtml(row.quantity) + '</strong></td>' +
-                            '<td>' + row.transactions + '</td>' +
-                            '<td>' + reports.escapeHtml(row.total) + '</td>' +
-                        '</tr>';
+                    priceCards +=
+                        '<div class="rpt-price-print-card">' +
+                            '<div class="rpt-ppc-price">' + reports.escapeHtml(row.price) + '</div>' +
+                            '<div class="rpt-ppc-currency">' + reports.escapeHtml(row.currency_label) + '</div>' +
+                            '<div class="rpt-ppc-qty">' + reports.escapeHtml(row.quantity) + ' L</div>' +
+                            '<div class="rpt-ppc-meta">' + row.transactions + ' عملیات</div>' +
+                        '</div>';
                 });
 
                 html +=
                     '<section class="rpt-doc-section">' +
                         '<h4 class="rpt-doc-title"><i class="icon icon-tags"></i> Firot li gorî Bihayê</h4>' +
-                        '<table class="rpt-doc-table rpt-doc-detail">' +
-                            '<thead><tr>' +
-                                '<th>#</th>' +
-                                '<th>Bihayê Firotanê</th>' +
-                                '<th>Drav</th>' +
-                                '<th>Hejmara Hat</th>' +
-                                '<th>Hejmara Kirariyan</th>' +
-                                '<th>Firotana Giştî</th>' +
-                            '</tr></thead>' +
-                            '<tbody>' + priceRows + '</tbody>' +
-                        '</table>' +
+                        '<div class="rpt-price-print-grid">' + priceCards + '</div>' +
                     '</section>';
             }
 
@@ -1698,7 +1659,6 @@ $(document).ready(function () {
 
             html += '</div>';
 
-            // فتح نافذة الطباعة
             var printWindow = window.open('', '_blank', 'width=900,height=700,scrollbars=yes,resizable=yes');
 
             if (!printWindow) {
@@ -1739,217 +1699,75 @@ $(document).ready(function () {
             return [
                 '@page { size: A4; margin: 10mm; }',
                 '* { box-sizing: border-box; }',
-                'body {',
-                '  margin: 0;',
-                '  padding: 0;',
-                '  background: #fff;',
-                '  font-family: "Segoe UI", Tahoma, system-ui, sans-serif;',
-                '  color: #1f2937;',
-                '}',
-                '.rpt-doc {',
-                '  background: #fff;',
-                '  color: #1f2937;',
-                '  font-family: "Segoe UI", Tahoma, system-ui, sans-serif;',
-                '  padding: 10px;',
-                '  max-width: 210mm;',
-                '  margin: 0 auto;',
-                '  font-size: 11.5px;',
-                '  line-height: 1.55;',
-                '}',
-                '.rpt-doc-head {',
-                '  display: flex; justify-content: space-between; align-items: flex-start;',
-                '  padding-bottom: 18px; border-bottom: 2px solid #111827;',
-                '  margin-bottom: 20px; gap: 24px; position: relative;',
-                '}',
-                '.rpt-doc-head::after {',
-                '  content: ""; position: absolute; bottom: -2px; right: 0;',
-                '  width: 100px; height: 2px;',
-                '  background: linear-gradient(90deg, #d4af37, #b8860b);',
-                '}',
+                'body { margin: 0; padding: 0; background: #fff; font-family: "Segoe UI", Tahoma, system-ui, sans-serif; color: #1f2937; }',
+                '.rpt-doc { background: #fff; color: #1f2937; font-family: "Segoe UI", Tahoma, system-ui, sans-serif; padding: 10px; max-width: 210mm; margin: 0 auto; font-size: 11.5px; line-height: 1.55; }',
+                '.rpt-doc-head { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 18px; border-bottom: 2px solid #111827; margin-bottom: 20px; gap: 24px; position: relative; }',
+                '.rpt-doc-head::after { content: ""; position: absolute; bottom: -2px; right: 0; width: 100px; height: 2px; background: linear-gradient(90deg, #d4af37, #b8860b); }',
                 '.rpt-doc-brand { display: flex; align-items: center; gap: 12px; }',
-                '.rpt-doc-logo {',
-                '  width: 48px; height: 48px; border-radius: 10px;',
-                '  background: linear-gradient(135deg, #111827 0%, #374151 100%);',
-                '  color: #fbbf24; display: flex; align-items: center; justify-content: center;',
-                '  font-size: 22px; flex-shrink: 0;',
-                '  box-shadow: 0 2px 6px rgba(17,24,39,.15);',
-                '}',
-                '.rpt-doc-brand h2 {',
-                '  margin: 0; font-size: 18px; font-weight: 800;',
-                '  color: #111827; letter-spacing: -.01em;',
-                '}',
-                '.rpt-doc-brand p {',
-                '  margin: 2px 0 0; font-size: 10px; color: #6b7280;',
-                '  text-transform: uppercase; letter-spacing: .06em; font-weight: 600;',
-                '}',
+                '.rpt-doc-logo { width: 48px; height: 48px; border-radius: 10px; background: linear-gradient(135deg, #111827 0%, #374151 100%); color: #fbbf24; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 2px 6px rgba(17,24,39,.15); }',
+                '.rpt-doc-brand h2 { margin: 0; font-size: 18px; font-weight: 800; color: #111827; letter-spacing: -.01em; }',
+                '.rpt-doc-brand p { margin: 2px 0 0; font-size: 10px; color: #6b7280; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }',
                 '.rpt-doc-meta { text-align: left; }',
-                '.rpt-doc-meta h3 {',
-                '  margin: 0 0 6px; font-size: 15px; font-weight: 700; color: #111827;',
-                '}',
-                '.rpt-doc-meta-row {',
-                '  display: flex; flex-direction: column; gap: 3px;',
-                '  font-size: 10px; color: #6b7280;',
-                '}',
-                '.rpt-doc-meta-row span {',
-                '  display: flex; align-items: center; gap: 5px; justify-content: flex-end;',
-                '}',
-                '.rpt-doc-hero {',
-                '  background: linear-gradient(135deg, #065f46 0%, #047857 100%);',
-                '  color: #fff; padding: 20px 24px; border-radius: 10px;',
-                '  margin-bottom: 22px; position: relative; overflow: hidden;',
-                '  display: flex; align-items: center; justify-content: space-between; gap: 20px;',
-                '}',
-                '.rpt-doc-hero.hero-neg {',
-                '  background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);',
-                '}',
-                '.rpt-doc-hero .hero-label {',
-                '  font-size: 11px; font-weight: 600;',
-                '  text-transform: uppercase; letter-spacing: .1em;',
-                '  opacity: .85; margin-bottom: 4px;',
-                '}',
-                '.rpt-doc-hero .hero-value {',
-                '  font-size: 28px; font-weight: 900;',
-                '  letter-spacing: -.02em; line-height: 1.1;',
-                '  position: relative; z-index: 1;',
-                '}',
-                '.rpt-doc-hero .hero-sub {',
-                '  display: flex; gap: 20px;',
-                '  font-size: 10.5px; position: relative; z-index: 1;',
-                '}',
-                '.rpt-doc-hero .hero-sub strong {',
-                '  font-weight: 700;',
-                '  background: rgba(255,255,255,.15);',
-                '  padding: 2px 8px; border-radius: 4px;',
-                '}',
-                '.rpt-doc-section {',
-                '  margin-bottom: 18px;',
-                '  page-break-inside: avoid; break-inside: avoid;',
-                '}',
-                '.rpt-doc-title {',
-                '  display: flex; align-items: center; gap: 8px;',
-                '  margin: 0 0 10px; padding-bottom: 6px;',
-                '  border-bottom: 1.5px solid #e5e7eb;',
-                '  font-size: 11.5px; font-weight: 800;',
-                '  color: #111827;',
-                '  text-transform: uppercase; letter-spacing: .05em;',
-                '}',
+                '.rpt-doc-meta h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; color: #111827; }',
+                '.rpt-doc-meta-row { display: flex; flex-direction: column; gap: 3px; font-size: 10px; color: #6b7280; }',
+                '.rpt-doc-meta-row span { display: flex; align-items: center; gap: 5px; justify-content: flex-end; }',
+                '.rpt-doc-hero { background: linear-gradient(135deg, #065f46 0%, #047857 100%); color: #fff; padding: 20px 24px; border-radius: 10px; margin-bottom: 22px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 20px; }',
+                '.rpt-doc-hero.hero-neg { background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%); }',
+                '.rpt-doc-hero .hero-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; opacity: .85; margin-bottom: 4px; }',
+                '.rpt-doc-hero .hero-value { font-size: 28px; font-weight: 900; letter-spacing: -.02em; line-height: 1.1; position: relative; z-index: 1; }',
+                '.rpt-doc-hero .hero-sub { display: flex; gap: 20px; font-size: 10.5px; position: relative; z-index: 1; }',
+                '.rpt-doc-hero .hero-sub strong { font-weight: 700; background: rgba(255,255,255,.15); padding: 2px 8px; border-radius: 4px; }',
+                '.rpt-doc-section { margin-bottom: 18px; page-break-inside: avoid; break-inside: avoid; }',
+                '.rpt-doc-title { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 1.5px solid #e5e7eb; font-size: 11.5px; font-weight: 800; color: #111827; text-transform: uppercase; letter-spacing: .05em; }',
                 '.rpt-doc-title i { color: #b8860b; font-size: 12px; }',
-                '.rpt-doc-kpis {',
-                '  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;',
-                '}',
-                '.rpt-kpi-card {',
-                '  padding: 10px 12px; background: #fff;',
-                '  border: 1px solid #e5e7eb; border-radius: 7px;',
-                '  border-right: 3px solid #6b7280;',
-                '  display: flex; flex-direction: column; gap: 3px;',
-                '}',
-                '.rpt-kpi-card .kpi-lbl {',
-                '  font-size: 9px; font-weight: 600; color: #6b7280;',
-                '  text-transform: uppercase; letter-spacing: .04em;',
-                '}',
-                '.rpt-kpi-card .kpi-val {',
-                '  font-size: 14px; font-weight: 800; color: #111827;',
-                '  letter-spacing: -.01em; line-height: 1.15;',
-                '}',
-                '.rpt-kpi-card.kpi-info {',
-                '  border-right-color: #3b82f6;',
-                '  background: linear-gradient(135deg, #fff 0%, #f9fbff 100%);',
-                '}',
+                '.rpt-doc-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }',
+                '.rpt-kpi-card { padding: 10px 12px; background: #fff; border: 1px solid #e5e7eb; border-radius: 7px; border-right: 3px solid #6b7280; display: flex; flex-direction: column; gap: 3px; }',
+                '.rpt-kpi-card .kpi-lbl { font-size: 9px; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: .04em; }',
+                '.rpt-kpi-card .kpi-val { font-size: 14px; font-weight: 800; color: #111827; letter-spacing: -.01em; line-height: 1.15; }',
+                '.rpt-kpi-card.kpi-info { border-right-color: #3b82f6; background: linear-gradient(135deg, #fff 0%, #f9fbff 100%); }',
                 '.rpt-kpi-card.kpi-info .kpi-val { color: #1e3a8a; }',
-                '.rpt-kpi-card.kpi-cost {',
-                '  border-right-color: #dc2626;',
-                '  background: linear-gradient(135deg, #fff 0%, #fef7f7 100%);',
-                '}',
+                '.rpt-kpi-card.kpi-cost { border-right-color: #dc2626; background: linear-gradient(135deg, #fff 0%, #fef7f7 100%); }',
                 '.rpt-kpi-card.kpi-cost .kpi-val { color: #991b1b; }',
-                '.rpt-kpi-card.kpi-profit {',
-                '  border-right-color: #059669;',
-                '  background: linear-gradient(135deg, #fff 0%, #f0fdf4 100%);',
-                '}',
+                '.rpt-kpi-card.kpi-profit { border-right-color: #059669; background: linear-gradient(135deg, #fff 0%, #f0fdf4 100%); }',
                 '.rpt-kpi-card.kpi-profit .kpi-val { color: #065f46; }',
-                '.rpt-kpi-card.kpi-violet {',
-                '  border-right-color: #7c3aed;',
-                '  background: linear-gradient(135deg, #fff 0%, #faf5ff 100%);',
-                '}',
+                '.rpt-kpi-card.kpi-violet { border-right-color: #7c3aed; background: linear-gradient(135deg, #fff 0%, #faf5ff 100%); }',
                 '.rpt-kpi-card.kpi-violet .kpi-val { color: #5b21b6; }',
-                '.rpt-kpi-card.kpi-total-cost {',
-                '  border-right-color: #111827;',
-                '  background: linear-gradient(135deg, #fff 0%, #f3f4f6 100%);',
-                '}',
-                '.rpt-kpi-card.kpi-total-cost .kpi-val { color: #111827; }',
-                '.rpt-doc-detail {',
-                '  width: 100%; border-collapse: collapse; font-size: 10px;',
-                '  border: 1px solid #e5e7eb; border-radius: 7px;',
-                '  overflow: hidden; margin-top: 4px;',
-                '}',
+                '.rpt-doc-detail { width: 100%; border-collapse: collapse; font-size: 10px; border: 1px solid #e5e7eb; border-radius: 7px; overflow: hidden; margin-top: 4px; }',
                 '.rpt-doc-detail thead { background: #111827; }',
-                '.rpt-doc-detail thead th {',
-                '  padding: 7px 9px; text-align: left;',
-                '  font-size: 8.5px; font-weight: 700; color: #fbbf24;',
-                '  text-transform: uppercase; letter-spacing: .04em;',
-                '  white-space: nowrap;',
-                '}',
-                '.rpt-doc-detail tbody td {',
-                '  padding: 9px; color: #1f2937;',
-                '  border-bottom: 1px solid #f3f4f6; font-size: 10.5px;',
-                '}',
+                '.rpt-doc-detail thead th { padding: 7px 9px; text-align: left; font-size: 8.5px; font-weight: 700; color: #fbbf24; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }',
+                '.rpt-doc-detail tbody td { padding: 9px; color: #1f2937; border-bottom: 1px solid #f3f4f6; font-size: 10.5px; }',
                 '.rpt-doc-detail tbody tr:last-child td { border-bottom: none; }',
                 '.rpt-doc-detail tbody tr { background: #fafbfc; }',
                 '.rpt-doc-detail tbody tr td:first-child { border-left: 3px solid #3b82f6; }',
                 '.rpt-doc-detail tbody td.cell-pos { color: #059669; font-weight: 700; }',
                 '.rpt-doc-detail tbody td.cell-neg { color: #dc2626; font-weight: 700; }',
-                '.rpt-doc-final {',
-                '  width: 100%; border-collapse: collapse; font-size: 10.5px;',
-                '  border: 2px solid #111827; border-radius: 7px;',
-                '  overflow: hidden; margin-top: 4px;',
-                '}',
+                '.rpt-doc-final { width: 100%; border-collapse: collapse; font-size: 10.5px; border: 2px solid #111827; border-radius: 7px; overflow: hidden; margin-top: 4px; }',
                 '.rpt-doc-final thead { background: #111827; }',
-                '.rpt-doc-final thead th {',
-                '  padding: 8px 10px; text-align: left;',
-                '  font-size: 9px; font-weight: 700; color: #fbbf24;',
-                '  text-transform: uppercase; letter-spacing: .05em;',
-                '}',
-                '.rpt-doc-final tbody td {',
-                '  padding: 8px 10px; color: #1f2937;',
-                '  border-bottom: 1px solid #e5e7eb; font-size: 10.5px;',
-                '}',
+                '.rpt-doc-final thead th { padding: 8px 10px; text-align: left; font-size: 9px; font-weight: 700; color: #fbbf24; text-transform: uppercase; letter-spacing: .05em; }',
+                '.rpt-doc-final tbody td { padding: 8px 10px; color: #1f2937; border-bottom: 1px solid #e5e7eb; font-size: 10.5px; }',
                 '.rpt-doc-final tbody tr:nth-child(even) { background: #fafbfc; }',
                 '.rpt-doc-final tbody td.cell-pos { color: #059669; font-weight: 600; }',
                 '.rpt-doc-final tbody td.cell-neg { color: #dc2626; font-weight: 600; }',
-                '.rpt-doc-final tbody tr.row-total {',
-                '  background: #f0fdf4; border-top: 2px solid #111827;',
-                '}',
-                '.rpt-doc-final tbody tr.row-total td {',
-                '  font-size: 11.5px; padding: 10px;',
-                '}',
-                '.rpt-doc-final tbody td.cell-final {',
-                '  color: #065f46; font-size: 13px; font-weight: 900;',
-                '}',
-                '.rpt-doc-table {',
-                '  width: 100%; border-collapse: collapse; font-size: 9.5px;',
-                '  border: 1px solid #e5e7eb; border-radius: 7px;',
-                '  overflow: hidden; margin-top: 4px;',
-                '}',
-                '.rpt-doc-table thead {',
-                '  background: #111827; display: table-header-group;',
-                '}',
-                '.rpt-doc-table thead th {',
-                '  padding: 7px 9px; text-align: left;',
-                '  font-size: 8.5px; font-weight: 700; color: #fbbf24;',
-                '  text-transform: uppercase; letter-spacing: .04em;',
-                '  white-space: nowrap;',
-                '}',
-                '.rpt-doc-table tbody tr {',
-                '  border-bottom: 1px solid #f3f4f6;',
-                '  page-break-inside: avoid; break-inside: avoid;',
-                '}',
+                '.rpt-doc-final tbody tr.row-total { background: #f0fdf4; border-top: 2px solid #111827; }',
+                '.rpt-doc-final tbody tr.row-total td { font-size: 11.5px; padding: 10px; }',
+                '.rpt-doc-final tbody td.cell-final { color: #065f46; font-size: 13px; font-weight: 900; }',
+                '.rpt-doc-table { width: 100%; border-collapse: collapse; font-size: 9.5px; border: 1px solid #e5e7eb; border-radius: 7px; overflow: hidden; margin-top: 4px; }',
+                '.rpt-doc-table thead { background: #111827; display: table-header-group; }',
+                '.rpt-doc-table thead th { padding: 7px 9px; text-align: left; font-size: 8.5px; font-weight: 700; color: #fbbf24; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }',
+                '.rpt-doc-table tbody tr { border-bottom: 1px solid #f3f4f6; page-break-inside: avoid; break-inside: avoid; }',
                 '.rpt-doc-table tbody tr:last-child { border-bottom: none; }',
                 '.rpt-doc-table tbody tr:nth-child(even) { background: #fafbfc; }',
-                '.rpt-doc-table tbody tr.row-surplus { background: #fffbeb !important; }',
-                '.rpt-doc-table tbody td {',
-                '  padding: 6px 9px; color: #1f2937; vertical-align: middle;',
-                '}',
+                '.rpt-doc-table tbody td { padding: 6px 9px; color: #1f2937; vertical-align: middle; }',
                 '.rpt-doc-table .cell-pos { color: #059669; font-weight: 700; }',
                 '.rpt-doc-table .cell-neg { color: #dc2626; font-weight: 700; }',
+                '.rpt-doc-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding-top: 10px; border-top: 1px solid #e5e7eb; font-size: 9px; color: #9ca3af; }',
+                '.rpt-doc-foot span:first-child { font-weight: 700; color: #6b7280; }',
+                '.rpt-price-print-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }',
+                '.rpt-price-print-card { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 1px solid #86efac; border-radius: 8px; padding: 12px 14px; text-align: center; }',
+                '.rpt-ppc-price { font-size: 16px; font-weight: 900; color: #065f46; line-height: 1.1; }',
+                '.rpt-ppc-currency { font-size: 9px; font-weight: 600; color: #047857; margin-bottom: 8px; }',
+                '.rpt-ppc-qty { font-size: 18px; font-weight: 900; color: #10b981; background: #fff; border-radius: 6px; padding: 6px 8px; border: 1px solid #bbf7d0; }',
+                '.rpt-ppc-meta { font-size: 9px; color: #6b7280; margin-top: 6px; font-weight: 600; }',
                 '@media print {',
                 '  body { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }',
                 '  .rpt-doc { padding: 0; }',
@@ -2092,7 +1910,6 @@ $(document).ready(function () {
         }
     };
 
-    // التهيئة
     reports.init();
 
 });

@@ -49,9 +49,7 @@ class Reports extends Controller
         $endDate   = post('end_date');
         $productId = post('product_id');
 
-        // ------------------------------------------------------------
         // 1) جلب نقاط البيع
-        // ------------------------------------------------------------
         $query = Point::with(['product', 'input', 'surplu']);
 
         switch ($type) {
@@ -81,9 +79,7 @@ class Reports extends Controller
 
         $points = $query->orderBy('created_at', 'desc')->get();
 
-        // ------------------------------------------------------------
         // 2) حسابات المبيعات والتكلفة والربح الإجمالي
-        // ------------------------------------------------------------
         $totalSales  = 0;
         $totalCost   = 0;
         $totalProfit = 0;
@@ -125,9 +121,7 @@ class Reports extends Controller
         $totalQuantity     = $points->sum('qt');
         $averageSale       = $totalTransactions > 0 ? $totalSales / $totalTransactions : 0;
 
-        // ------------------------------------------------------------
         // 3) الرواتب والمصروفات (شهري / سنوي فقط)
-        // ------------------------------------------------------------
         $totalSalaries    = 0;
         $totalPurchases   = 0;
         $salariesDetails  = [];
@@ -135,7 +129,6 @@ class Reports extends Controller
 
         if (in_array($type, ['monthly', 'yearly'])) {
 
-            // --- الرواتب ---
             $payrollQuery = $this->getPayrollQueryByPeriod($type, $type === 'monthly'
                 ? post('month', date('Y-m'))
                 : post('year', date('Y'))
@@ -172,7 +165,6 @@ class Reports extends Controller
                 }
             }
 
-            // --- المشتريات ---
             $purchaseQuery = Purchase::query();
 
             if ($type === 'monthly') {
@@ -201,30 +193,22 @@ class Reports extends Controller
             }
         }
 
-        // صافي الربح النهائي بعد خصم الرواتب والمشتريات
         $netProfitAfterExpenses = $totalProfit - $totalSalaries - $totalPurchases;
 
-        // هامش الربح النهائي
         $totalExpenses = $totalCost + $totalSalaries + $totalPurchases;
         $finalProfitMargin = $totalExpenses > 0
             ? ($netProfitAfterExpenses / $totalExpenses) * 100
             : ($netProfitAfterExpenses > 0 ? 100 : 0);
 
-        // ------------------------------------------------------------
-        // 4) المخزون المتبقي وقيمته (مدخلات + فوائض)
-        // ------------------------------------------------------------
+        // 4) المخزون المتبقي
         $inventory = $this->getInventoryData($productId);
 
-        // ------------------------------------------------------------
-        // 5) بيانات الرسم البياني وتحليل المنتجات
-        // ------------------------------------------------------------
+        // 5) الرسم + تحليل المنتجات + توزيع الأسعار
         $chartData   = $this->getChartData($points, $type);
         $productData = $this->getProductData($points);
         $priceData   = $this->getPriceData($points);
 
-        // ------------------------------------------------------------
         // 6) تنسيق النقاط
-        // ------------------------------------------------------------
         $pointsData = $points->map(function ($point) {
             $isSurplus = !empty($point->surplus_id);
 
@@ -325,7 +309,7 @@ class Reports extends Controller
     }
 
     // ================================================================
-    //  استعلام الرواتب حسب الفترة (شهري / سنوي)
+    //  استعلام الرواتب
     // ================================================================
     protected function getPayrollQueryByPeriod($type, $period)
     {
@@ -336,17 +320,13 @@ class Reports extends Controller
             $month = (int) substr($period, 5, 2);
 
             $yearRow = DB::table('jaber_hr_years')->where('name', (string) $year)->first();
-            if (!$yearRow) {
-                return null;
-            }
+            if (!$yearRow) return null;
 
             $monthRow = DB::table('jaber_hr_months')
                 ->where('name', (string) $month)
                 ->where('year_id', $yearRow->id)
                 ->first();
-            if (!$monthRow) {
-                return null;
-            }
+            if (!$monthRow) return null;
 
             return $query->where('year_id', $yearRow->id)
                          ->where('month_id', $monthRow->id);
@@ -355,9 +335,7 @@ class Reports extends Controller
         if ($type === 'yearly') {
             $year = (int) $period;
             $yearRow = DB::table('jaber_hr_years')->where('name', (string) $year)->first();
-            if (!$yearRow) {
-                return null;
-            }
+            if (!$yearRow) return null;
 
             return $query->where('year_id', $yearRow->id);
         }
@@ -366,7 +344,7 @@ class Reports extends Controller
     }
 
     // ================================================================
-    //  المخزون المتبقي وقيمته (مدخلات + فوائض)
+    //  المخزون المتبقي
     // ================================================================
     protected function getInventoryData($productId = null)
     {
@@ -375,13 +353,9 @@ class Reports extends Controller
         $totalValueSell = 0;
         $totalValueCost = 0;
 
-        // ============================================================
-        // 1) المدخلات (inputs)
-        // ============================================================
+        // المدخلات
         $inputQuery = Input::with(['product', 'tank', 'prices']);
-        if ($productId) {
-            $inputQuery->where('product_id', $productId);
-        }
+        if ($productId) $inputQuery->where('product_id', $productId);
         $inputs = $inputQuery->get();
 
         $usedInputQtMap = Point::query()
@@ -396,9 +370,7 @@ class Reports extends Controller
             $usedQt    = (float) ($usedInputQtMap[$input->id] ?? 0);
             $remaining = $totalQt - $usedQt;
 
-            if ($remaining <= 0) {
-                continue;
-            }
+            if ($remaining <= 0) continue;
 
             $activePrice  = $input->prices()->where('status', 1)->first();
             $sellingPrice = $activePrice ? (float) $activePrice->selling_price : 0;
@@ -431,13 +403,9 @@ class Reports extends Controller
             ];
         }
 
-        // ============================================================
-        // 2) الفوائض (surplus)
-        // ============================================================
+        // الفوائض
         $surplusQuery = Surplu::with(['product', 'tank_from', 'tank_to']);
-        if ($productId) {
-            $surplusQuery->where('product_id', $productId);
-        }
+        if ($productId) $surplusQuery->where('product_id', $productId);
         $surpluses = $surplusQuery->get();
 
         $usedSurplusQtMap = Point::query()
@@ -452,9 +420,7 @@ class Reports extends Controller
             $usedQt    = (float) ($usedSurplusQtMap[$surplus->id] ?? 0);
             $remaining = $totalQt - $usedQt;
 
-            if ($remaining <= 0) {
-                continue;
-            }
+            if ($remaining <= 0) continue;
 
             $sellingPrice = (float) ($surplus->selling_price ?? 0);
             $buyingPrice  = 0;
@@ -489,22 +455,9 @@ class Reports extends Controller
             ];
         }
 
-        // ============================================================
-        // 3) ملخص حسب المصدر
-        // ============================================================
         $bySource = [
-            'input' => [
-                'count'      => 0,
-                'remaining'  => 0,
-                'value_sell' => 0,
-                'value_cost' => 0,
-            ],
-            'surplus' => [
-                'count'      => 0,
-                'remaining'  => 0,
-                'value_sell' => 0,
-                'value_cost' => 0,
-            ],
+            'input'   => ['count' => 0, 'remaining' => 0, 'value_sell' => 0, 'value_cost' => 0],
+            'surplus' => ['count' => 0, 'remaining' => 0, 'value_sell' => 0, 'value_cost' => 0],
         ];
 
         foreach ($rows as $row) {
@@ -573,7 +526,7 @@ class Reports extends Controller
     }
 
     // ================================================================
-    //  تجميع حسب المنتج (مع الربح)
+    //  تجميع حسب المنتج
     // ================================================================
     protected function getProductData($points)
     {
@@ -638,12 +591,10 @@ class Reports extends Controller
             $grouped[$key]['total']        += $price;
         }
 
-        // ترتيب تنازلي حسب السعر
         usort($grouped, function ($a, $b) {
             return $b['price'] <=> $a['price'];
         });
 
-        // تنسيق
         foreach ($grouped as &$row) {
             $row['price']    = number_format($row['price'], 2);
             $row['quantity'] = number_format($row['quantity'], 2);
