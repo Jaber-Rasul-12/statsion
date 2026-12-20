@@ -235,10 +235,10 @@
         </div>
     </section>
 
-    <!-- ============ الكميات حسب سعر البيع (بطاقات) ============ -->
+    <!-- ============ الكميات حسب سعر اللتر ============ -->
     <section class="rpt-card" id="priceAnalysis" style="display:none;">
         <div class="rpt-card-head">
-            <h3><i class="icon icon-tags"></i> الكمية المباعة لكل سعر</h3>
+            <h3><i class="icon icon-tags"></i> الكمية المباعة حسب سعر اللتر</h3>
             <span class="rpt-pill" id="priceCount">0 سعر</span>
         </div>
         <div class="rpt-card-body">
@@ -595,7 +595,7 @@
 .rpt-analysis-item .row strong { color: var(--rpt-text); font-weight: 700; }
 
 /* ================================================================
-   بطاقات الكميات حسب سعر البيع
+   بطاقات الكميات حسب سعر اللتر
    ================================================================ */
 .rpt-price-grid {
     display: grid;
@@ -1034,7 +1034,7 @@
 <script>
 /**
  * نظام التقارير - Statsion
- * يشمل: المبيعات + التكلفة + الربح + الفوائض + الرواتب + المشتريات + المخزون + توزيع الأسعار
+ * يشمل: المبيعات + التكلفة + الربح + الفوائض + الرواتب + المشتريات + المخزون + سعر اللتر
  */
 
 $(document).ready(function () {
@@ -1292,7 +1292,7 @@ $(document).ready(function () {
         },
 
         // ============================================================
-        //  توزيع الأسعار (بطاقات)
+        //  توزيع الأسعار (بطاقات) — سعر اللتر
         // ============================================================
         renderPriceData: function (priceData) {
             var section = $('#priceAnalysis');
@@ -1311,9 +1311,9 @@ $(document).ready(function () {
                 html +=
                     '<div class="rpt-price-card">' +
                         '<div class="price-label">' +
-                            '<i class="icon icon-tag"></i> سعر البيع' +
+                            '<i class="icon icon-tag"></i> سعر اللتر' +
                         '</div>' +
-                        '<div class="price-value">' + reports.escapeHtml(row.price) + '</div>' +
+                        '<div class="price-value">' + reports.escapeHtml(row.price_per_liter) + '</div>' +
                         '<div class="price-currency">' + reports.escapeHtml(row.currency_label) + '</div>' +
                         '<div class="price-qty-box">' +
                             '<div class="qty-label">الكمية المباعة</div>' +
@@ -1616,14 +1616,14 @@ $(document).ready(function () {
                     '</table>' +
                 '</section>';
 
-            // 6) Firot li gorî Bihayê (بطاقات)
+            // 6) Firot li gorî Bihayê (بطاقات) — سعر اللتر
             if (hasPrices) {
                 var priceCards = '';
                 $.each(data.price_data, function (i, row) {
                     priceCards +=
                         '<div class="rpt-price-print-card">' +
-                            '<div class="rpt-ppc-price">' + reports.escapeHtml(row.price) + '</div>' +
-                            '<div class="rpt-ppc-currency">' + reports.escapeHtml(row.currency_label) + '</div>' +
+                            '<div class="rpt-ppc-price">' + reports.escapeHtml(row.price_per_liter) + '</div>' +
+                            '<div class="rpt-ppc-currency">' + reports.escapeHtml(row.currency_label) + ' / L</div>' +
                             '<div class="rpt-ppc-qty">' + reports.escapeHtml(row.quantity) + ' L</div>' +
                             '<div class="rpt-ppc-meta">' + row.transactions + ' عملیات</div>' +
                         '</div>';
@@ -1631,7 +1631,7 @@ $(document).ready(function () {
 
                 html +=
                     '<section class="rpt-doc-section">' +
-                        '<h4 class="rpt-doc-title"><i class="icon icon-tags"></i> Firot li gorî Bihayê</h4>' +
+                        '<h4 class="rpt-doc-title"><i class="icon icon-tags"></i> Firot li gorî Bihayê (سعر اللتر)</h4>' +
                         '<div class="rpt-price-print-grid">' + priceCards + '</div>' +
                     '</section>';
             }

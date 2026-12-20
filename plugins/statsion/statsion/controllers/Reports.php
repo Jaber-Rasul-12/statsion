@@ -79,7 +79,7 @@ class Reports extends Controller
 
         $points = $query->orderBy('created_at', 'desc')->get();
 
-        // 2) حسابات المبيعات والتكلفة والربح الإجمالي
+        // 2) حسابات المبيعات والتكلفة والربح
         $totalSales  = 0;
         $totalCost   = 0;
         $totalProfit = 0;
@@ -121,7 +121,7 @@ class Reports extends Controller
         $totalQuantity     = $points->sum('qt');
         $averageSale       = $totalTransactions > 0 ? $totalSales / $totalTransactions : 0;
 
-        // 3) الرواتب والمصروفات (شهري / سنوي فقط)
+        // 3) الرواتب والمصروفات
         $totalSalaries    = 0;
         $totalPurchases   = 0;
         $salariesDetails  = [];
@@ -564,41 +564,51 @@ class Reports extends Controller
     }
 
     // ================================================================
-    //  تجميع المبيعات حسب سعر البيع
+    //  تجميع المبيعات حسب سعر البيع للتر الواحد
     // ================================================================
     protected function getPriceData($points)
     {
         $grouped = [];
 
         foreach ($points as $point) {
-            $price    = (float) $point->price;
-            $currency = $point->currency ?? 'USD';
-            $key      = number_format($price, 2, '.', '') . '|' . $currency;
+            $totalPrice = (float) $point->price;   // إجمالي سعر العملية
+            $qty        = (float) $point->qt;      // الكمية (لتر)
+            $currency   = $point->currency ?? 'USD';
+
+            if ($qty <= 0) continue;               // تجنب القسمة على صفر
+
+            // سعر البيع للتر الواحد
+            $pricePerLiter = $totalPrice / $qty;
+
+            // المفتاح: سعر اللتر (مقرّب لخانتين) + العملة
+            $key = number_format($pricePerLiter, 2, '.', '') . '|' . $currency;
 
             if (!isset($grouped[$key])) {
                 $grouped[$key] = [
-                    'price'          => $price,
-                    'currency'       => $currency,
-                    'currency_label' => trans('statsion.statsion::lang.model.input.' . $currency),
-                    'quantity'       => 0,
-                    'transactions'   => 0,
-                    'total'          => 0,
+                    'price_per_liter' => $pricePerLiter,
+                    'currency'        => $currency,
+                    'currency_label'  => trans('statsion.statsion::lang.model.input.' . $currency),
+                    'quantity'        => 0,
+                    'transactions'    => 0,
+                    'total'           => 0,
                 ];
             }
 
-            $grouped[$key]['quantity']     += (float) $point->qt;
+            $grouped[$key]['quantity']     += $qty;
             $grouped[$key]['transactions'] += 1;
-            $grouped[$key]['total']        += $price;
+            $grouped[$key]['total']        += $totalPrice;
         }
 
+        // ترتيب تنازلي حسب سعر اللتر
         usort($grouped, function ($a, $b) {
-            return $b['price'] <=> $a['price'];
+            return $b['price_per_liter'] <=> $a['price_per_liter'];
         });
 
+        // تنسيق
         foreach ($grouped as &$row) {
-            $row['price']    = number_format($row['price'], 2);
-            $row['quantity'] = number_format($row['quantity'], 2);
-            $row['total']    = number_format($row['total'], 2);
+            $row['price_per_liter'] = number_format($row['price_per_liter'], 2);
+            $row['quantity']        = number_format($row['quantity'], 2);
+            $row['total']           = number_format($row['total'], 2);
         }
         unset($row);
 
